@@ -1,0 +1,46 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T10:02:33.755Z（UTC）
+individuals:
+  01M8RGWPCV2QHS9XRREWRVZFGK:
+    is: model_utterance
+    display: 発言 6009
+    val:
+      order: 6009
+      text: |
+        説明が足りませんでした。ここで言う「展開」は、式の中に出てくる別の概念の名前を、その概念の式で置き換えていくことです。
+
+        承認と入金を例にします（#981 の前の main の式です）。
+
+        ```
+        approval: {extends: process, mod: {of: [v_approve, to]}}
+        payment:  {extends: process, mod: {of: [v_pay, to]}}
+        ```
+
+        **展開しない（1 段だけ見る）とき**
+        - 名前を伏せると、どちらも「process の一種で、ある動詞 X の到達点になるもの」です。
+        - X が承認するなのか入金するなのかは、名前を伏せたら見えません。なので二つは同じ式になります。#963 で 759 の概念が 511 通りにしかならなかったのは、この見方で比べたからです。
+
+        **1 段展開するとき**
+        - X を、その動詞の式で置き換えます。
+
+        ```
+        v_approve: {extends: v_perform, from: agent, to: approval}
+        v_pay:     {extends: v_perform, from: agent, to: payment}
+        ```
+
+        - これでもまだ同じです。どちらも「v_perform の一種で、agent から、自分を指す名詞へ」で、互いを指し合っているだけで、中身が増えません。
+
+        **#981 のあと**
+        - 入金するの式に `new_kind: money`, `post: [...]`（お金が生まれ、行う者のものになる）を足しました。
+        - そのため、入金の中の X を 1 段展開した時点で、承認との違いが出ます。
+
+        **#331・#981 の数え方**
+        - 上の置き換えを、違いが出なくなるまで全部の概念で繰り返しました（類を割り直す手順）。
+        - 「796 類に分かれた」は、この意味で「奥まで展開すれば、どの二つも違いが出る」ということです。逆に言うと、違いが何段も奥にしかない組もあり得ます。
+        - モデルが文を読むときに、この置き換えを頭の中で何段までしているかは分かりません。1 段しかしていないなら、モデルにとって承認と入金は（#981 の前は）同じものに見えていたかもしれません。これがさっき「どこまで深く読むか」と書いた中身で、仮説 #972 と h_region_by_expression が問うところです。
+facts:
+- {is: v_say, from: session_model, to: 01M8RGWPCV2QHS9XRREWRVZFGK}
+- {is: exp.v_answer, from: 01M8RGWPCV2QHS9XRREWRVZFGK, to: 01M8RGWDMPPA0Z76ZRFMTK1R6N}
+- {is: v_refer, from: 01M8RGWPCV2QHS9XRREWRVZFGK, to: subj.v_approve}
+- {is: v_refer, from: 01M8RGWPCV2QHS9XRREWRVZFGK, to: subj.v_pay}
+- {is: v_refer, from: 01M8RGWPCV2QHS9XRREWRVZFGK, to: ontology.v_perform}
+- {is: v_refer, from: 01M8RGWPCV2QHS9XRREWRVZFGK, to: syntax.new_kind}
