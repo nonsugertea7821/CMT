@@ -1,0 +1,39 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T15:04:46.634Z（UTC）
+individuals:
+  01M8S2629ANENPED60X7935CR3:
+    is: model_utterance
+    display: 発言 6178
+    val:
+      order: 6178
+      text: |
+        ある程度は区別していますが、ほかの違いより弱く、組によってはほぼ区別できていません。測ったのは、これまでと同じモデルが最後の語のあと、最も深い層（28 層目）で持つベクトルの近さ（余弦）です。
+
+        **測った事実（#1009）**
+        - **向きだけが違う組**（from と to を入れ替えただけの 13 組）は、平均の余弦が 0.978 でした。
+        - **名前が一つ違うだけの組**（356 組）は、平均 0.915 でした。向きの組の方が近く、偶然でこの差が出る見込みは小さいです（並べ替えた 2000 回のうち、この差以上になったのは 0 回）。
+        - 組ごとの差は大きいです。
+          - 名詞の定義の中で向きが入れ替わる組は、0.984〜0.9999 でした。いちばん近い context_depth と distance_to_question は 0.99992 で、ほぼ同じ点です。
+          - 動詞の組は、v_come_after / v_come_before が 0.907、v_not_after / v_not_before が 0.927 でした。これは「名前が一つ違う組」の平均くらいの離れ方です。
+
+        **ここから言えること・言えないこと**
+        - 言えるのは、この書き方の式では、向きの違いがモデルの点を分ける力が弱い、ということです。
+        - 「区別がついていない」とまでは言えません。理由は三つあります。
+          - 余弦が測るのは全体の近さだけで、向きの違いがベクトルのどこかに小さく残っていても見えません。0.978 は 1 ではありません。
+          - 入れ替わる from と to は文の途中の深いところにあり、読んでいる最後の語から遠い組が多いです。
+          - 式の中の from / to は、モデルにとって「する側・される側」を示す語として働いていないかもしれません。弱いのが、モデルが役割を区別する力なのか、この書き方の伝わり方なのかは、まだ分けられていません。
+
+        **これを確かめる次の実験**
+        #1010 で登録した仮説（h_direction_reaches_point_by_display）が、ちょうどこれを確かめるものです。from / to の代わりに、表示語で向きを書いた式で同じ比べ方をします。
+        - 向きの組が離れるようになれば、弱さの原因は書き方の側にあったことになります。
+        - 離れないままなら、このモデルがこの形の文で役割を区別する力が弱い、という読みに寄ります。
+
+        この実験は 15:10Z の定期確認で始めます。
+facts:
+- {is: v_say, from: session_model, to: 01M8S2629ANENPED60X7935CR3}
+- {is: exp.v_answer, from: 01M8S2629ANENPED60X7935CR3, to: 01M8S25JN2N82XV74HBCPN5968}
+- {is: v_refer, from: 01M8S2629ANENPED60X7935CR3, to: exp.context_depth}
+- {is: v_refer, from: 01M8S2629ANENPED60X7935CR3, to: exp.distance_to_question}
+- {is: v_refer, from: 01M8S2629ANENPED60X7935CR3, to: ontology.v_come_after}
+- {is: v_refer, from: 01M8S2629ANENPED60X7935CR3, to: ontology.v_come_before}
+- {is: v_refer, from: 01M8S2629ANENPED60X7935CR3, to: ontology.v_not_after}
+- {is: v_refer, from: 01M8S2629ANENPED60X7935CR3, to: ontology.v_not_before}
