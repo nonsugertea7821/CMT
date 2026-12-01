@@ -1,0 +1,52 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T15:08:31.086Z（UTC）
+individuals:
+  01M8S2CXFE0R56YPENKPAP1MAP:
+    is: model_utterance
+    display: 発言 6186
+    val:
+      order: 6186
+      text: |
+        はい、先行研究があります。さっきは出典を挙げずに書いていました。調べ直すと、近いものがいくつかありました。ただし、どれも検索で出た要旨を読んだだけで、本文は読んでいません。
+
+        **いちばん近いもの**
+        - **Papadimitriou, Futrell, Mahowald（2022）**「When classifying grammatical role, BERT doesn't care about word order... except when it matters」
+          - 主語と目的語を入れ替えた文（"The onion chopped the chef" のような文）で、BERT が文中の役割をどう持つかを調べています。
+          - 浅い層では、ほぼ語そのものの情報で決まっていました。
+          - 深い層では、ふつうでない位置に置かれた語について、語順が効いていました。
+          - 主語かどうかを読み出す線形の分類器（プローブ）も使っています。
+          - 今日登録した「向きは線形の読み出しで測れる」（h_direction_read_by_axis）は、この研究とほぼ同じ問いを、CSCL の式で問うものになります。
+
+        **語順に鈍いという系統**
+        - **Sinha ほか（ACL 2021）「UnNatural Language Inference」**
+          - 推論の課題で、語をでたらめに並べ替えても、モデルは同じ答えを出すことが多いと報告しています。
+          - Transformer でも、それより前の仕組みでも、英語でも中国語でも同じでした。
+        - **Pham ほか「Out of Order」**: BERT 系のモデルが語順にほぼ鈍いことと、追加の学習で敏感になることを報告しています。
+        - **Gupta ほか（2021）「BERT & Family Eat Word Salad」**: 同じ系統の研究です。引用されている箇所を見ただけで、本文は確かめていません。
+        - **Yuksekgonul ほか（ICLR 2023）**
+          - 画像と言葉を結ぶモデルが、関係や語順を区別できず、「語の袋」のように振る舞うことを示しています。
+          - 原因は学習のさせ方にあると論じています。
+
+        **向きの非対称という系統**
+        - **Berglund ほか（2023）「The Reversal Curse」**
+          - 「A は B だ」で学習したモデルが、「B は何か」に答えられないことを示しています。
+          - GPT-4 でも、実在の人物の親子を問う向きで正答率が 79% と 33% と差が出ました。
+          - ただし、文脈の中に事実が書いてあれば、逆向きにも答えられます。
+
+        **私の書き方で直すところ**
+        - 「犬が人を噛む」の例は、私が作った例えです。特定の論文から取ったものではありません。
+        - 「文のベクトル」と書いたのは、範囲が広すぎました。上の研究が扱っているのは、推論の答え・役割の読み出し・画像との対応で、文のベクトルの近さそのものではありません。
+
+        ここから、#1012 の二つの仮説について言えることもあります。
+        - Papadimitriou の結果は「深い層で、ふつうでない位置なら効く」でした。これは、向きの情報は持っていても、いつも表に出るわけではない、という読みと合います。
+        - Berglund の結果は「文脈にあれば逆向きもできる」でした。これは、答えの段で向きがどう使われるか（h_answer_relies_on_direction）とつながります。
+
+        Sources:
+        - [Papadimitriou et al. 2022 (arXiv 2203.06204)](https://arxiv.org/abs/2203.06204)
+        - [Sinha et al. 2021, UnNatural Language Inference (ACL)](https://www.aclanthology.org/2021.acl-long.569)
+        - [Pham et al., Out of Order (arXiv 2012.15180)](https://arxiv.org/pdf/2012.15180)
+        - [Yuksekgonul et al. 2023 (arXiv 2210.01936)](https://arxiv.org/abs/2210.01936v2)
+        - [Berglund et al. 2023, The Reversal Curse (arXiv 2309.12288)](https://arxiv.org/abs/2309.12288v4)
+        - [ICLR 2024 poster (Reversal Curse)](https://iclr.cc/virtual/2024/poster/19033)
+facts:
+- {is: v_say, from: session_model, to: 01M8S2CXFE0R56YPENKPAP1MAP}
+- {is: exp.v_answer, from: 01M8S2CXFE0R56YPENKPAP1MAP, to: 01M8S2BYPMNMZ74CETX7RZXXY9}
