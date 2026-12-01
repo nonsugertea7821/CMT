@@ -1,0 +1,27 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T20:28:31.015Z（UTC）
+individuals:
+  01M8SMPVD7G92G9MCV5Q1M18X4:
+    is: model_utterance
+    display: 発言 6302
+    val:
+      order: 6302
+      text: |
+        The experiment #1030 is done, and the hypothesis that answers follow the direction of the formula parts is refuted.
+
+        - **Result:** I swapped the top-level `from` and `to` in the formula and asked "which one goes in from?". The answer changed for only 3 of 61 concepts.
+          - Mean t was 0.016 (p 0.49).
+          - Accuracy was 0.39 on the original and 0.62 on the swapped version, and only 2 concepts were answered correctly both ways.
+        - **Implication (not yet verified):**
+          - The model seems to ignore the direction and pick roughly the same display word for each concept, leaning toward the display word of the `to` type.
+          - So the direction information that #1020 could read from the hidden states does not reach the answer to this question. This fits your intuition about the model mixing up "what does it" and "what is it done to".
+        - **New hypotheses:** from the refutation I registered a pair of alternative fixes in registration PR #1031:
+          - writing the formula with display words (`h_answer_direction_by_display`);
+          - showing one example before the question (`h_answer_direction_by_teaching`).
+        - **Status:** the results are recorded in the system and pushed as commit 59aea04. CI on that commit is still running, and I'll take #1030 out of Draft once it passes. #1027 is still waiting for your review.
+
+        Roadmap: on the region road (`d_road_region`), the step "do the readable differences reach the answer?" came out as a refutation, and the next step is choosing which way of writing carries the direction through to the answer.
+facts:
+- {is: v_say, from: session_model, to: 01M8SMPVD7G92G9MCV5Q1M18X4}
+- {is: exp.v_answer, from: 01M8SMPVD7G92G9MCV5Q1M18X4, to: 01M8S2SAHTJEF1HFRNNPTK8QZY}
+- {is: v_refer, from: 01M8SMPVD7G92G9MCV5Q1M18X4, to: syntax.from}
+- {is: v_refer, from: 01M8SMPVD7G92G9MCV5Q1M18X4, to: syntax.to}
