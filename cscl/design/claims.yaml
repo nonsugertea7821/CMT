@@ -285,8 +285,12 @@ individuals:
   b_identifier_by_genus_differentia: {is: exp.item_done}
   h_same_by_structure: {is: exp.hyp_supported}
   b_same_by_structure: {is: exp.item_done}
-  h_identifier_unique_by_law: {is: exp.hyp_untested}
-  b_identifier_unique_by_law: {is: exp.item_queued}
+  h_rewrite_same_by_structure: {is: exp.hyp_untested}
+  b_rewrite_same_by_structure: {is: exp.item_queued}
+  h_identifier_unique_by_law: {is: exp.hyp_supported}
+  b_identifier_unique_by_law: {is: exp.item_done}
+  h_sig_class_by_rules: {is: exp.hyp_untested}
+  b_sig_class_by_rules: {is: exp.item_queued}
   h_identifier_unique_within_domain: {is: exp.hyp_untested}
   b_identifier_unique_within_domain: {is: exp.item_queued}
   h_identifier_by_residue_differentia: {is: exp.hyp_refuted}
@@ -745,6 +749,12 @@ individuals:
   o_sys_sbs_d1_name: {is: exp.observation}
   o_sys_sbs_d1_struct: {is: exp.observation}
   o_sys_sbs_d1_false: {is: exp.observation}
+  o_sys_iul_base_errors: {is: exp.observation}
+  o_sys_iul_d0_caught: {is: exp.observation}
+  o_sys_iul_d1_caught: {is: exp.observation}
+  o_sys_iul_d1_verbs: {is: exp.observation}
+  o_sys_iul_d1_false: {is: exp.observation}
+  o_sys_iul_d1_name: {is: exp.observation}
   o_sys_roles_frame_passes: {is: exp.observation}
   o_sys_roles_frame_passes_ec: {is: exp.observation}
   o_sys_roles_frame_read_back: {is: exp.observation}
@@ -1497,10 +1507,18 @@ facts:
   - {is: v_refer, from: h_same_by_structure, to: {is: v_depend, from: ontology.same, to: signature_class}}
   - {is: exp.v_check, from: b_same_by_structure, to: h_same_by_structure}
   - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_same_by_structure}
+  - {is: v_refer, from: h_rewrite_same_by_structure, to: {is: v_depend, from: steps_definition, to: ontology.same}}
+  - {is: v_refer, from: h_rewrite_same_by_structure, to: {is: v_not_depend, from: steps_definition, to: name_choice}}
+  - {is: exp.v_check, from: b_rewrite_same_by_structure, to: h_rewrite_same_by_structure}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_rewrite_same_by_structure}
   - {is: v_refer, from: h_identifier_unique_by_law, to: {is: v_not_depend, from: syntax.identifier, to: name_choice}}
   - {is: v_refer, from: h_identifier_unique_by_law, to: {is: v_depend, from: syntax.identifier, to: syntax.law_rule}}
   - {is: exp.v_check, from: b_identifier_unique_by_law, to: h_identifier_unique_by_law}
   - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_identifier_unique_by_law}
+  - {is: v_refer, from: h_sig_class_by_rules, to: {is: v_depend, from: signature_class, to: syntax.law_rule}}
+  - {is: v_refer, from: h_sig_class_by_rules, to: {is: v_not_depend, from: signature_class, to: type_checker}}
+  - {is: exp.v_check, from: b_sig_class_by_rules, to: h_sig_class_by_rules}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_sig_class_by_rules}
   - {is: v_refer, from: h_identifier_unique_within_domain, to: {is: ontology.v_rely, from: syntax.identifier, to: syntax.domain}}
   - {is: exp.v_check, from: b_identifier_unique_within_domain, to: h_identifier_unique_within_domain}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_unique_within_domain}
@@ -1604,6 +1622,17 @@ facts:
   - {is: exp.v_support, from: o_sys_sbs_d1_name, to: h_same_by_structure}
   - {is: exp.v_support, from: o_sys_sbs_d1_struct, to: h_same_by_structure}
   - {is: exp.v_support, from: o_sys_sbs_d1_false, to: h_same_by_structure}
+  - {is: v_refer, from: o_sys_iul_base_errors, to: {is: v_level, from: sys_identifier_unique_by_law_base.base_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_iul_d0_caught, to: {is: v_level, from: sys_identifier_unique_by_law_d0.law_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_iul_d1_caught, to: {is: v_level, from: sys_identifier_unique_by_law_d1.law_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_iul_d1_verbs, to: {is: v_level, from: sys_identifier_unique_by_law_d1.law_caught_verbs.mean_value, to: 16.0}}
+  - {is: v_refer, from: o_sys_iul_d1_false, to: {is: v_level, from: sys_identifier_unique_by_law_d1.law_false.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_iul_d1_name, to: {is: v_level, from: sys_identifier_unique_by_law_d1.name_caught.mean_value, to: 0.0}}
+  - {is: exp.v_support, from: o_sys_iul_base_errors, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d0_caught, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d1_caught, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d1_verbs, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d1_false, to: h_identifier_unique_by_law}
   - {is: v_refer, from: o_sys_roles_frame_passes, to: {is: v_level, from: sys_rule_roles_by_frame.errors.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_roles_frame_passes_ec, to: {is: v_level, from: sys_rule_roles_by_frame.ec_errors.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_roles_frame_read_back, to: {is: v_level, from: sys_rule_roles_by_frame.role_match.mean_value, to: 3.0}}

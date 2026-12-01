@@ -284,6 +284,7 @@ individuals:
   differ_left: {is: law_rule, display: 自分が相手の式を欠くなら、2つは違う}
   differ_right: {is: law_rule, display: 相手が自分の式を欠くなら、2つは違う}
   one_name: {is: law_rule, display: 互いに相手の式を（含意によっても）持つ組は、同じものの別の名前なので置かない}
+  one_structure: {is: law_rule, display: 式を最後まで展開して同じになる二つは、同じ名前で書く}
   specific_candidate: {is: law_rule, display: 上位の下にあり、互いに上下でない別の概念}
   qualified_by_neg: {is: law_rule, display: 否定の付いた限定}
   qualified_by_quant: {is: law_rule, display: 数量の付いた限定}
@@ -316,6 +317,7 @@ individuals:
   truth_only: {is: law_rule, display: 真偽の軸の値は true か false}
   mod_by_name: {is: law_relation, display: 修飾を名前で書いた}
   mod_content: {is: law_relation, display: 名前を付けた修飾語の中身である}
+  sig_class: {is: law_relation, display: 式を最後まで展開した類である}
   r_named_content: {is: law_relation, display: 名前のある中身である}
   named_content: {is: law_rule, display: 名前を付けた修飾語の中身には名前がある}
   named_mod_use: {is: law_rule, display: 名前のある中身は名前で書く}
@@ -727,6 +729,9 @@ facts:
   - {is: v_derive, from: differ_right, to: {is: r_differ, from: var1, to: var2}}
   - {is: v_assume, from: one_name, to: {is: r_pair, from: var1, to: var2}}
   - {is: v_require, from: one_name, to: {is: r_differ, from: var1, to: var2}}
+  - {is: v_assume, from: one_structure, to: {is: sig_class, from: var1, to: var3}}
+  - {is: v_assume, from: one_structure, to: {is: sig_class, from: var2, to: var3}}
+  - {is: v_require, from: one_structure, to: {is: same, from: var1, to: var2}}
   - {is: v_assume, from: specific_candidate, to: {is: r_parent, from: var1, to: var3}}
   - {is: v_assume, from: specific_candidate, to: {is: r_ancestor, from: var2, to: var3}}
   - {is: v_assume, from: specific_candidate, to: {is: r_concept, from: var1}}
