@@ -589,6 +589,31 @@ def compile_atoms(atoms):
     return sorted(out, key=lambda a: 0 if a[0] is False else 1)
 
 
+def sig_classes(N):
+    """ノードを、表示語と注釈を落とした式を最後まで展開して、類に分ける（分割の細分）。
+    類の番号は式の正規形の並びで決まり、名前に依らない。{ノード: 類の番号} を返す。"""
+    drop = ("display", "gloss")
+    cls = {q: 0 for q in N}
+
+    def canon(x):
+        if isinstance(x, str):
+            return f"<{cls[x]}>" if x in N else json.dumps(x, ensure_ascii=False)
+        if isinstance(x, dict):
+            return "{" + ",".join(f"{json.dumps(k)}:{canon(v)}" for k, v in sorted(x.items())) + "}"
+        if isinstance(x, list):
+            return "[" + ",".join(sorted(canon(v) for v in x)) + "]"
+        return json.dumps(x, default=str)
+
+    n = 1
+    while True:
+        keys = {q: (cls[q], canon({k: v for k, v in N[q].items() if k not in drop})) for q in N}
+        ids = {k: i for i, k in enumerate(sorted(set(keys.values())))}
+        cls = {q: ids[keys[q]] for q in N}
+        if len(ids) == n:
+            return cls
+        n = len(ids)
+
+
 def matches(atoms, F, V, b=None):
     """前提の並びを満たす束縛を挙げる。肯定の前提を先に、否定の前提をあとに見る。
     否定の前提は、書かれていない（導かれていない）こと。束縛されていない変数は「どれでも」と読む。same は名前が同じこと。"""
@@ -1005,6 +1030,8 @@ class Ontology:
             add("of", t, "syntax.v_collect")
             add("from", t, c)
             add("to", t, k)
+        for nid, c in sig_classes(self.N).items():   # 式を最後まで展開した類（法則 one_structure が読む）
+            add("sig_class", nid, f"class {c}")
         for i in self.I:
             if isinstance(self.I[i], str):
                 add("is", i, self.I[i])
