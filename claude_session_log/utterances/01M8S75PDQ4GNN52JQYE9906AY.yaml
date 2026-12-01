@@ -1,0 +1,250 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T16:31:57.367Z（UTC）
+individuals:
+  01M8S75PDQ4GNN52JQYE9906AY:
+    is: session_summary
+    display: 発言 6223
+    val:
+      order: 6223
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent:
+
+           **Standing rules (all still apply)**
+           - Repo and tools:
+             - nonsugertea7821/CMT at /home/user/CMT.
+             - Python is /home/user/venv/bin/python. CPU only. Use Qwen models, not Claude.
+           - Language and writing:
+             - Write conversation and PR bodies in plain Japanese.
+             - Don't overclaim. Separate fact from interpretation.
+             - Label side paths わき道.
+             - Cite sources when citing prior work. The user asked 「その一般にある知見って出典は？先行研究じゃないか？」.
+           - Git:
+             - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+             - Commit trailer:
+               ```
+               Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+               Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+               ```
+             - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+             - Create PRs via `gh api -X POST repos/nonsugertea7821/CMT/pulls` with body "x" (add `-F draft=true` for experiments), then PATCH the real body (a scratchpad file passed as `-F body=@file`).
+             - No personal info or model IDs in pushed artifacts.
+             - Claude never merges.
+           - For every PR I open:
+             - subscribe_pr_activity;
+             - set the assignee: `gh api -X POST .../issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+           - System YAML:
+             - Add no comments.
+             - Edit, `git add` and `git commit` are separate Bash calls.
+             - Verified hypotheses: h_ becomes hyp_supported or hyp_refuted, b_ becomes item_done.
+             - Link observations with v_support or v_contradict.
+             - A refuted hypothesis must have only v_contradict.
+             - Unlinked observations are fine.
+           - Experiments:
+             - Pre-register in a commit touching only the script (`git add -f`), push, then run as a tracked background task with run_in_background and `timeout: 7200000` (the default 30-minute limit killed one run).
+             - Add results in a later commit with `git add -f`.
+             - Never rerun a recorded script.
+             - Don't run tc or ec locally.
+             - While a heavy experiment runs, place a send_later check every 9 minutes.
+           - Register unverified proposals as hypotheses (h_, b_, v_refer, v_check, v_ground) before conveying them.
+             - Experiment claims go in exp/src/exp.yaml, grounded on d_road_region and similar.
+             - If a claim needs a new concept, log it in the commit or PR instead; adding concepts needs manual review.
+           - Conflicts: merge origin/main and keep both sides.
+           - Worktrees go in /home/user/CMT/.wt_*. Remove the worktree and the local branch after merge (from /home/user/CMT).
+           - Don't reopen a closed PR.
+           - Stop hook "Wait—turn that observation into a hypothesis?":
+             - classify each flagged sentence as fact, unverified (→ register) or progress;
+             - reply briefly in Japanese, one line each.
+           - Roadmap block (ロードマップの位置): in PR bodies in plain language; in conversation only when asked.
+           - Old Drafts remain open: #1003, #914, #908, #903, #830, #827, #819, #808, #790, #782, #742, #736, #289, #287, #286, #282.
+
+           **GitHub tooling**
+           - Only `gh api` REST works.
+             - Undraft: `gh api -X POST repos/nonsugertea7821/CMT/pulls/N/ccr/ready_for_review`.
+             - CI: `gh api repos/.../commits/<sha>/check-runs`.
+
+           **Security constraints (verbatim)**
+           - 「Pagesに出すなら脆弱性気を付けてね」
+           - 「あとsession_logは読まないように」
+           - Later clarified:
+             - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+             - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+             - 「あとブランチ切れば消えるってのもある」
+           - Never expose claude/session-log-* in Pages or the ledger.
+           - The user's GPU offer is conditional: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」.
+             - Train from scratch; never download model weights.
+             - No pickle, no trust_remote_code.
+
+           **Other standing direction**
+           - 「d_road_regionは掘り続けるべきだ」
+           - Identifier-ization is top priority.
+
+           **Heartbeat**
+           - Trigger trig_01L92Xn7LSTHrmqt7enEcCPG; next run 2026-12-01T17:14:00Z.
+           - At each firing:
+             - update_trigger run_once_at to about 61 minutes later with enabled true;
+             - check PRs and merges;
+             - run one heavy experiment at a time;
+             - read results for implications and register them;
+             - report briefly with one roadmap line.
+
+        2. Key Technical Concepts:
+           - Region and point tests:
+             - Qwen2.5-1.5B-Instruct reads d3 renders (geo_region_by_depth.render(N, q, 3)) of 760 concepts, prefixed with 「.
+             - Reads: the last token, or the mean of the text tokens, at layers 20 and 28.
+             - Vectors are centered over all texts before taking cosines.
+           - #1009 pairs (vs.pairs from geo_point_by_verb_side.py): side pairs S (only from/to swaps, 13) and control pairs C (one non-side difference, 356).
+           - The system's display words: syntax.yaml defines `from: {display: 始点の位置}` and `to: {display: 終点の位置}`.
+           - Prior literature found:
+             - Papadimitriou et al. 2022 (BERT role, word order, probes, arXiv 2203.06204);
+             - Sinha et al. ACL 2021 UnNatural Language Inference;
+             - Pham et al. Out of Order (2012.15180);
+             - Yuksekgonul et al. ICLR 2023 (VLMs act like a bag of words);
+             - Berglund et al. 2023 Reversal Curse (GPT-4 79% vs 33%);
+             - Gupta et al. 2021 Word Salad (only seen as cited).
+           - Remote Control: the desktop app (Settings → Claude Code → Remote Control) adds folders; then request_computer_folder.
+             - list_computer_folders currently returns empty.
+
+        3. Files and Code Sections:
+
+           **exp/src/exp.yaml registrations (all merged)**
+           - #1010 h_direction_reaches_point_by_display (issue #1011).
+           - #1012 (four hypotheses, issues #1014–#1017):
+             ```
+             h_direction_read_by_axis: {is: v_measure, from: axis_readout, to: formula_part_direction}
+             h_answer_relies_on_direction: {is: ontology.v_rely, from: task_performance, to: formula_part_direction}
+             h_direction_reaches_point_by_teaching: {is: ontology.v_rely, from: formula_part_direction, to: teaching}
+             h_direction_reaches_point_by_learned_disposition: {is: ontology.v_rely, from: formula_part_direction, to: disposition_learned}
+             ```
+           - #1018 (issue #1019):
+             ```
+             h_direction_display_by_occurrent: {is: ontology.v_rely, from: formula_part_direction, to: [syntax.display, ontology.occurrent]}
+             ```
+           - All are grounded on d_road_region.
+           - The registration pattern: h_/b_ lines inserted after the previous b_ line; the v_refer, v_check and v_ground lines inserted after the previous v_ground line.
+
+           **#1009 (merged)**
+           - Merged after a conflict that I resolved in .wt_vs (merge commit bc0734e, keeping supported status plus the #1010 lines).
+
+           **exp/experiments/geo_point_by_direction_display.py (#1013, merged, supported)**
+           - Pre-registration f40258d.
+           - Replaces from/to tokens with their display words, read from syntax.yaml.
+           - Statistic: stat = mean Δ_S − mean Δ_C, where Δ = cos_disp − cos_orig. Permutation p is one-sided (≤ obs).
+           - Judgment: support if stat < 0 and p ≤ 0.05; refute if stat ≥ 0.
+           - Results:
+
+             | read | stat | p | note |
+             |---|---|---|---|
+             | L28 last (judged) | −0.067 | 0 | orig diff 0.063 reproduced; disp diff −0.004; disp side 0.938, control 0.942 |
+             | L20 last | +0.008 | 0.958 | |
+             | mean L28 | −0.032 | 0.001 | |
+
+           - Noun pairs separated a lot; context_depth / distance_to_question stayed at 0.99983; 5 of 6 verb pairs got closer (come_after/before 0.907 → 0.967).
+           - Recorded:
+             - family geo_point_by_direction_display, with axis values for 12 keys;
+             - observations o_geo_pdd_{stat, p} carry v_support;
+             - observations disp_diff, orig_diff, disp_side, disp_control, stat_L20, p_L20, stat_mean_L28, side_pairs and control_pairs are unlinked.
+           - The run was killed at 1340/1517 by the 30-minute limit and resumed from the partial (disclosed).
+
+           **exp/experiments/geo_direction_readout.py (#1020, worktree /home/user/CMT/.wt_dra, branch claude/h_direction_read_by_axis)**
+           - Pre-registered (head 61b63ea, CI passed).
+           - render(dp, N, q, depth, swap) swaps the from/to values in every dict that has both; key order is kept.
+           - Uses the 317 concepts whose text changes.
+           - D = A − B: the original minus the swapped vector per concept, after centering over both.
+           - Readout: 10 folds (default_rng(0) permutation, fold = idx % 10); w = the train mean of D; a hit when D_test·w > 0.
+           - Null: random sign flips, 2000 times (rng 0); p = share of null accuracies ≥ observed.
+           - Judgment at L28 last: support if acc ≥ 0.6 and p ≤ 0.05; refute if p > 0.05; otherwise none.
+           - The JSON has rows {"summary 要約": summary} and judgment {"h_direction_read_by_axis": verdict}.
+           - Results (all p values 0.0):
+
+             | read | acc | cos |
+             |---|---|---|
+             | last L28 (judged) | 0.7192 | 0.9615 |
+             | last L20 | 0.7350 | 0.9621 |
+             | mean L28 | 0.7003 | 0.9814 |
+             | mean L20 | 0.7224 | 0.9731 |
+
+           - n_concepts 317. Verdict: support.
+
+        4. Errors and fixes:
+           - #1009 conflicted with main after #1010 merged. I merged origin/main and kept both sides.
+           - #1013's background task hit the default 30-minute timeout. I resumed from the partial with timeout 7200000.
+           - Worktree removal needed --force when untracked partial.pt files were present.
+
+        5. Problem Solving:
+           - Chain of findings:
+             - #1009: direction weakly separates points.
+             - #1013: display words separate noun pairs, but verb pairs get closer.
+             - #1020: direction is linearly readable (acc 0.72) despite cos 0.96.
+           - Interpretation:
+             - The information exists but does not show up in point closeness.
+             - Disclosed caveat: the axis may reflect plausibility, i.e. whether the original reads as the likelier sentence.
+
+        6. All user messages:
+           - 「やっぱり動詞の適用する対象とされる対象の区別がついてないのか」
+           - 「まあ私がClaudeのモデルを使っていて感じている直観と一致しているんだよな どうも「何が」「何を」の区別がついてない、主体と述語を混同する傾向にあるように感じられるから」
+           - 「その一般にある知見って出典は？先行研究じゃないか？」
+           - 「あー……こうしてみると本当にデータセットをCSCLに置換して学習させたモデルが欲しくなってくるな」
+           - 「いやまあ事前学習の影響かどうかを測るなら0->1したほうが良いと思うんだよ、小スケールでもトランスフォーマー型で とは言え教材と環境が足りないか？　まあ0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではないけど」
+           - 「リモートコントロールでつなぐ？　そんなことが可能なのか？」
+           - Earlier in this segment: 「日本語で」. Earlier sessions' messages are listed in the prior summary (e.g. 「988結構重要じゃない？」 and the polysemy discussion).
+
+        7. Pending Tasks:
+           - Record the #1020 results:
+             - add the results JSON with `git add -f`;
+             - write exp.yaml entries: family geo_direction_readout with axis values and observations o_geo_pdr_*;
+             - link acc_last_L28 (v_near 0.719) and p_last_L28 (v_level 0) with v_support;
+             - leave the other layers and cos unlinked;
+             - set h_direction_read_by_axis to hyp_supported and b_ to item_done;
+             - commit, push, write the PR body with the roadmap block, and undraft after CI passes.
+           - Read #1020 for implications and register them in a registration-only PR. Candidate: the readout axis reflects plausibility vs. direction itself.
+           - On merge, remove .wt_dra and the branch claude/h_direction_read_by_axis.
+           - A stale send_later (trig_011rZRXiEyrwUMWZdNdYaY1Z at 16:34) will fire; reply that the experiment is done.
+           - Later plan:
+             - a small from-scratch transformer trained on a CSCL-only corpus on CPU (h_direction_reaches_point_by_learned_disposition);
+             - GPU via Remote Control only when needed, after the user adds a dedicated folder;
+             - h_answer_relies_on_direction and h_direction_display_by_occurrent.
+           - Heartbeat at 17:14Z.
+
+        8. Current Work:
+           - The #1020 experiment (geo_direction_readout.py) just completed with verdict support:
+             - L28 last acc 0.719, p 0;
+             - cos 0.9615 between the original and swapped vectors.
+           - The results file exp/experiments/results/geo_direction_readout.json exists in .wt_dra but is not yet committed.
+
+        9. Optional Next Step:
+           - Record the #1020 results in exp.yaml, following the pattern used for #1013:
+             - family keys: n_concepts, acc_last_L28, p_last_L28, cos_last_L28, acc_last_L20, p_last_L20, acc_mean_L28, p_mean_L28;
+             - observations o_geo_pdr_*, with v_support on acc and p at L28 last;
+             - h_direction_read_by_axis set to hyp_supported, b_direction_read_by_axis to item_done.
+           - Commit with an interpretation and disclosure: acc 0.72 while cos 0.96, so the information is present but the points stay close; the axis may reflect plausibility.
+           - Push, update the #1020 body with the roadmap, and undraft after CI passes.
+           - Then report briefly to the user in Japanese.
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8S75PDQ4GNN52JQYE9906AY}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.item_done}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.v_support}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.v_contradict}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: ontology.v_refer}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.v_check}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.v_ground}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: syntax.v_measure}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.task_performance}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.disposition_learned}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: syntax.display}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: ontology.occurrent}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.context_depth}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.distance_to_question}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: exp.v_near}
+- {is: v_refer, from: 01M8S75PDQ4GNN52JQYE9906AY, to: ontology.v_level}
