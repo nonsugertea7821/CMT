@@ -1,0 +1,226 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T19:22:50.182Z（UTC）
+individuals:
+  01M8SGYJY6WFWESAQV2CQQGXX0:
+    is: session_summary
+    display: 発言 6268
+    val:
+      order: 6268
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent:
+
+           **Standing rules (all still apply)**
+           - Repo and tools:
+             - nonsugertea7821/CMT at /home/user/CMT.
+             - Python is /home/user/venv/bin/python. CPU only. Use Qwen models, not Claude.
+           - Language and writing:
+             - Write conversation and PR bodies in plain Japanese. Several recent replies slipped into English; reply in Japanese.
+             - Don't overclaim. Separate fact from interpretation.
+             - Label side paths わき道.
+             - Cite sources when citing prior work.
+           - Git:
+             - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+             - Commit trailer:
+               ```
+               Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+               Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+               ```
+             - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+             - Create PRs via `gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x` (add `-F draft=true` for experiments), then PATCH the body with `-F body=@scratchpad file`.
+             - No personal info or model IDs in pushed artifacts.
+             - Claude never merges.
+           - For every PR I open:
+             - set the assignee: `gh api -X POST repos/nonsugertea7821/CMT/issues/N/assignees -f 'assignees[]=nonsugertea7821'`;
+             - subscribe_pr_activity.
+           - System YAML:
+             - Add no comments.
+             - Edit, `git add` and `git commit` are separate Bash calls.
+             - Verified hypotheses: h_ becomes hyp_supported or hyp_refuted, b_ becomes item_done.
+             - Link observations with v_support or v_contradict.
+             - A refuted hypothesis must have only v_contradict.
+             - Unlinked observations are fine.
+           - Experiments:
+             - Pre-register in a commit touching only the script (`git add -f`), push, then run as a tracked background task with run_in_background and `timeout: 7200000`.
+             - While it runs, place a send_later check every 9 minutes.
+             - Add results in a later commit with `git add -f`.
+             - Never rerun a recorded script.
+             - Don't run tc or ec locally.
+           - Register unverified proposals as hypotheses (h_, b_, v_refer, v_check, v_ground to d_road_region etc.) in a registration-only PR, which auto-merges.
+             - If a claim needs a new concept, log it in the commit or PR instead.
+           - Conflicts: merge origin/main and keep both sides.
+           - Worktrees go in /home/user/CMT/.wt_*. After merge, run `git worktree remove --force .wt_X && git branch -D <branch>` from /home/user/CMT.
+           - Stop hook "Wait—turn that observation into a hypothesis?":
+             - classify each flagged sentence as fact, unverified (→ register) or progress;
+             - reply briefly in Japanese, one line each.
+           - Roadmap block (ロードマップの位置): in PR bodies in plain language; in conversation only when asked.
+           - Undraft: `gh api -X POST repos/nonsugertea7821/CMT/pulls/N/ccr/ready_for_review`.
+           - CI: `gh api repos/nonsugertea7821/CMT/commits/<sha>/check-runs`.
+           - Old Drafts remain open: #1003, #914, #908, #903, #830, #827, #819, #808, #790, #782, #742, #736, #289, #287, #286, #282.
+
+           **Security constraints (verbatim)**
+           - 「Pagesに出すなら脆弱性気を付けてね」
+           - 「あとsession_logは読まないように」
+           - Later clarified:
+             - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+             - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+             - 「あとブランチ切れば消えるってのもある」
+           - Never expose claude/session-log-* in Pages or the ledger.
+           - The user's GPU offer is conditional: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」.
+             - Train from scratch; never download model weights.
+             - No pickle, no trust_remote_code.
+
+           **Other standing direction**
+           - 「d_road_regionは掘り続けるべきだ」
+           - Identifier-ization is top priority.
+
+           **Heartbeat**
+           - Trigger trig_01L92Xn7LSTHrmqt7enEcCPG; next run 2026-12-01T20:19:00Z.
+           - At each firing:
+             - update_trigger run_once_at to about 61 minutes later with enabled true;
+             - check PRs and merges;
+             - run one heavy experiment at a time;
+             - read results for implications and register them;
+             - report briefly in Japanese with one roadmap line.
+
+        2. Key Technical Concepts:
+           - Region tests read Qwen2.5-1.5B-Instruct on d3 renders (geo_region_by_depth.render) of 760 concepts, prefixed with 「.
+             - Reads: the last token or the mean, at layers 20 and 28 (judged at L28 last).
+           - Readout method (#1020 onward): 10-fold CV.
+             - Folds: default_rng(0) permutation, fold = idx % 10.
+             - Axis w = the mean of the training-fold D; a hit when the test D·w > 0.
+             - Null: random sign flips, 2000 times; p = share of null accuracies ≥ observed.
+             - Transfer variant: the axis comes from one difference set, the test uses another.
+           - render variants: swap from/to; drop a key; blank a key's value with "〓" × the token count of the rendered value. Codes X01… are assigned in the original order.
+           - Results chain:
+
+             | PR | test | result |
+             |---|---|---|
+             | #1020 | direction readable | acc 0.72, cos 0.96 |
+             | #1021 | pre/post/neg drop vs mod drop | acc 1.0 (ceiling) |
+             | #1024 | blanking part values transfers onto the drop axis | 0.91–0.98, but mean-direction cos ~0.15 |
+
+             - #1024 caveat: "〓" may add a generic "disruption" direction. No such concept exists in the system (grep found only axis value noise and the hypothesis h_noise_cost_follows_band_genus).
+
+        3. Files and Code Sections:
+           - **exp/experiments/geo_state_by_identifier_parts.py** (#1021, merged)
+             - Pre-registration fa34a8a; results 7838b05.
+             - Statistic: D = x(drop mod) − x(drop k) for k in pre, post, neg, form.
+             - Counts: pre 147, post 150, neg 259, form 8 (form recorded only).
+             - Family geo_state_by_identifier_parts; observations o_geo_sip_* (acc and p per part carry v_support).
+           - **exp/experiments/geo_part_axis_by_label_tokens.py** (#1024, merged)
+             - Pre-registration c1ce361; results 49afd57.
+             - Axis from D_drop = orig − drop_k; test D_blank = orig − blank_k.
+             - Judgment: acc ≥ 0.8 and p ≤ 0.05 = tokens; acc < 0.6 or p > 0.05 = not.
+             - Counts: pre 183, post 186, neg 304; 1637 texts.
+             - Results: acc L28 last 0.913 / 0.978 / 0.951; tokdiff +2.09 / +1.05 / +1.23.
+             - Family geo_part_axis_by_label_tokens; observations o_geo_pat_* (acc and p carry v_support).
+           - **exp/src/exp.yaml registrations (merged)**
+             - h_part_axis_by_label_tokens (#1022, issue #1023):
+               `{is: ontology.v_rely, from: axis_readout, to: label_token_positions}`
+             - h_part_axis_specific_to_part (#1025):
+               `{is: ontology.v_rely, from: axis_readout, to: [label_token_positions, syntax.pre, syntax.post, syntax.neg]}`
+               - Inserted after `b_part_axis_by_label_tokens: {is: item_done}`.
+               - Its v_refer, v_check and v_ground lines are after `- {is: v_ground, from: d_road_region, to: h_part_axis_by_label_tokens}`.
+               - Grounded on d_road_region.
+           - **Scratchpad draft `/tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/pas_src.py`**
+             - The next experiment, geo_part_axis_specific_to_part.py.
+             - Texts per concept: orig, drop_k, blank_mod, blank_k. Uses concepts where drop_k ≠ orig and bmod ≠ orig.
+             - Axis: Wd = O − Dr. Tests: (O − M) as acc_mod, which is judged; (O − B) as acc_k, recorded only.
+             - Judgment at L28 last, per part:
+               - specific: acc_mod < 0.6 or p > 0.05;
+               - shared: acc_mod ≥ 0.8 and p ≤ 0.05;
+               - otherwise none.
+             - Verdict: support if all three are specific; refute if all three are shared; otherwise mixed.
+             - The JSON has rows, parts and judgment {"h_part_axis_specific_to_part": verdict}.
+             - Counts noted in the docstring: pre 147, post 150, neg 259; 1614 texts; bmod tokdiff +4.35 / +4.39 / +5.04.
+             - The docstring says "#1026" as a guessed issue number; fix it to the real one.
+           - Results recording pattern (a Python script editing exp.yaml):
+             - family lines inserted after the last axis_value of the previous family;
+             - observation declarations after the last o_geo_* declaration;
+             - v_file_of, v_rows_of, v_axis_of, v_value_of, v_spell, v_entry_of '{m}' and v_metric_of mean_value after the previous family's v_metric_of line;
+             - v_refer to v_near (with new: 0.001) or v_level, plus v_support, after the previous v_support line;
+             - flip h_ to hyp_supported and b_ to item_done.
+             - Latest anchors: `o_geo_pat_neg_n` (last observation) and `v_metric_of, from: geo_part_axis_by_label_tokens`.
+
+        4. Errors and fixes:
+           - delete_trigger on a stale send_later was denied by the auto-mode classifier. I left the stale triggers to fire and answered them briefly.
+           - Some replies were in English; switch back to Japanese.
+           - In one reply I stated that CI hadn't finished without checking. I acknowledged that in the hook reply.
+
+        5. Problem Solving:
+           - The chain shows the readout axes are largely carried by value-word tokens.
+           - Open question: is the axis part-specific, or a generic "disruption" direction? The h_part_axis_specific_to_part test (blanking mod) addresses it.
+
+        6. All user messages:
+           - No new user-typed messages in this segment. All inputs were system notifications, scheduled triggers and stop-hook feedback.
+           - Earlier user messages, from the prior summary:
+             - 「やっぱり動詞の適用する対象とされる対象の区別がついてないのか」
+             - 「まあ私がClaudeのモデルを使っていて感じている直観と一致しているんだよな…」
+             - 「その一般にある知見って出典は？先行研究じゃないか？」
+             - 「あー……こうしてみると本当にデータセットをCSCLに置換して学習させたモデルが欲しくなってくるな」
+             - 「いやまあ事前学習の影響かどうかを測るなら0->1したほうが良いと思うんだよ…GPU環境を貸すのもやぶさかではないけど」
+             - 「リモートコントロールでつなぐ？　そんなことが可能なのか？」
+             - 「日本語で」
+
+        7. Pending Tasks:
+           - Run the h_part_axis_specific_to_part experiment, PR #1025 merged:
+             - get the issue number;
+             - create the worktree .wt_pas on branch claude/h_part_axis_specific_to_part from origin/main;
+             - copy pas_src.py to exp/experiments/geo_part_axis_specific_to_part.py and fix the issue number in the docstring;
+             - `git add -f`, commit the pre-registration, push, open a Draft PR with the assignee and the roadmap body, subscribe;
+             - run in the background (timeout 7200000) with send_later every 9 minutes;
+             - record results in exp.yaml (family geo_part_axis_specific_to_part, observations o_geo_pas_*);
+             - undraft after CI passes;
+             - read the results for implications.
+           - Heartbeat at 20:19Z.
+           - Later candidates:
+             - h_answer_relies_on_direction;
+             - h_direction_display_by_occurrent;
+             - a from-scratch small transformer (h_direction_reaches_point_by_learned_disposition);
+             - GPU only via Remote Control with no downloaded weights.
+
+        8. Current Work:
+           - #1025 (registration of h_part_axis_specific_to_part) has just merged.
+           - I removed .wt_reg2 and the branch claude/register-part-axis-specific, then queried open issues.
+           - The newest open issues shown were #1019, #1017 and #1016; the issue for h_part_axis_specific_to_part had not appeared yet (the sync may lag).
+           - The script draft is ready at scratchpad/pas_src.py.
+
+        9. Optional Next Step:
+           - Re-query issues, e.g. `gh api 'repos/nonsugertea7821/CMT/issues?state=open&per_page=5&sort=created'`, until the h_part_axis_specific_to_part issue appears. Expect #1026, but verify.
+           - Then create the worktree and branch claude/h_part_axis_specific_to_part, place the script with the correct issue number, pre-register (commit only the script), open a Draft PR, and start the background run.
+           - This follows my last stated plan: 「#1025 が自動でマージされるのを待っています。実験のスクリプトは書き上がっていて、読む文字列は 1614 個です。マージされたら issue 番号を入れて事前登録し、実行します。」
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8SGYJY6WFWESAQV2CQQGXX0}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.item_done}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_support}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_contradict}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: ontology.v_refer}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_check}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_ground}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.label_token_positions}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: syntax.pre}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: syntax.post}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: syntax.neg}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.axis_value}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_file_of}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_rows_of}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_axis_of}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_value_of}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_spell}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_entry_of}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_metric_of}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.mean_value}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: exp.v_near}
+- {is: v_refer, from: 01M8SGYJY6WFWESAQV2CQQGXX0, to: ontology.v_level}
