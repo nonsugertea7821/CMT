@@ -3308,6 +3308,18 @@ individuals:
   geo_part_axis_by_label_tokens_m_p_neg_last_L28: {is: axis_value, val: {text: p_neg_last_L28}}
   geo_part_axis_by_label_tokens_m_acc_drop_neg_last_L28: {is: axis_value, val: {text: acc_drop_neg_last_L28}}
   geo_part_axis_by_label_tokens_m_cos_neg_last_L28: {is: axis_value, val: {text: cos_neg_last_L28}}
+  geo_answer_relies_on_direction: {is: measurement_family}
+  geo_answer_relies_on_direction_m: {is: family_axis, val: {text: m}}
+  geo_answer_relies_on_direction_m_n_concepts: {is: axis_value, val: {text: n_concepts}}
+  geo_answer_relies_on_direction_m_mean_t: {is: axis_value, val: {text: mean_t}}
+  geo_answer_relies_on_direction_m_p_t: {is: axis_value, val: {text: p_t}}
+  geo_answer_relies_on_direction_m_acc_orig: {is: axis_value, val: {text: acc_orig}}
+  geo_answer_relies_on_direction_m_acc_swap: {is: axis_value, val: {text: acc_swap}}
+  geo_answer_relies_on_direction_m_both_ok: {is: axis_value, val: {text: both_ok}}
+  geo_answer_relies_on_direction_m_changed: {is: axis_value, val: {text: changed}}
+  geo_answer_relies_on_direction_m_margin_orig: {is: axis_value, val: {text: margin_orig}}
+  geo_answer_relies_on_direction_m_margin_swap: {is: axis_value, val: {text: margin_swap}}
+  geo_answer_relies_on_direction_m_share_a_orig: {is: axis_value, val: {text: share_a_orig}}
   e35_expression_makes_state_unique: {is: measurement_family}
   e35_expression_makes_state_unique_c: {is: family_axis, val: {text: c}}
   e35_expression_makes_state_unique_c_none_S: {is: axis_value, val: {text: none_S}}
@@ -5465,6 +5477,14 @@ individuals:
   o_geo_pat_neg_acc_L20: {is: observation}
   o_geo_pat_neg_tokdiff: {is: observation}
   o_geo_pat_neg_n: {is: observation}
+  o_geo_ard_mean_t: {is: observation}
+  o_geo_ard_p: {is: observation}
+  o_geo_ard_changed: {is: observation}
+  o_geo_ard_acc_orig: {is: observation}
+  o_geo_ard_acc_swap: {is: observation}
+  o_geo_ard_both_ok: {is: observation}
+  o_geo_ard_share_a: {is: observation}
+  o_geo_ard_n: {is: observation}
   o_sys_decision_link_all_match: {is: observation}
   o_sys_decision_link_ctrl_clean: {is: observation}
   o_sys_decision_link_cross: {is: observation}
@@ -5759,8 +5779,8 @@ individuals:
   b_direction_reaches_point_by_display: {is: item_done}
   h_direction_read_by_axis: {is: hyp_supported}
   b_direction_read_by_axis: {is: item_done}
-  h_answer_relies_on_direction: {is: hyp_untested}
-  b_answer_relies_on_direction: {is: item_queued}
+  h_answer_relies_on_direction: {is: hyp_refuted}
+  b_answer_relies_on_direction: {is: item_done}
   h_answer_direction_by_display: {is: hyp_untested}
   b_answer_direction_by_display: {is: item_queued}
   h_answer_direction_by_teaching: {is: hyp_untested}
@@ -14433,6 +14453,31 @@ facts:
   - {is: v_spell, from: geo_part_axis_by_label_tokens_m_cos_neg_last_L28, to: cos_neg_last_L28}
   - {is: v_entry_of, from: '{m}', to: geo_part_axis_by_label_tokens}
   - {is: v_metric_of, from: geo_part_axis_by_label_tokens, to: mean_value}
+  - {is: v_file_of, from: geo_answer_relies_on_direction.json, to: geo_answer_relies_on_direction}
+  - {is: v_rows_of, from: [rows], to: geo_answer_relies_on_direction}
+  - {is: v_axis_of, from: geo_answer_relies_on_direction_m, to: geo_answer_relies_on_direction}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_n_concepts, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_n_concepts, to: n_concepts}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_mean_t, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_mean_t, to: mean_t}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_p_t, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_p_t, to: p_t}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_acc_orig, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_acc_orig, to: acc_orig}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_acc_swap, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_acc_swap, to: acc_swap}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_both_ok, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_both_ok, to: both_ok}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_changed, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_changed, to: changed}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_margin_orig, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_margin_orig, to: margin_orig}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_margin_swap, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_margin_swap, to: margin_swap}
+  - {is: v_value_of, from: geo_answer_relies_on_direction_m_share_a_orig, to: geo_answer_relies_on_direction_m}
+  - {is: v_spell, from: geo_answer_relies_on_direction_m_share_a_orig, to: share_a_orig}
+  - {is: v_entry_of, from: '{m}', to: geo_answer_relies_on_direction}
+  - {is: v_metric_of, from: geo_answer_relies_on_direction, to: mean_value}
   - {is: v_file_of, from: e35_expression_makes_state_unique.json, to: e35_expression_makes_state_unique}
   - {is: v_rows_of, from: [s], to: e35_expression_makes_state_unique}
   - {is: v_axis_of, from: e35_expression_makes_state_unique_c, to: e35_expression_makes_state_unique}
@@ -15867,6 +15912,16 @@ facts:
   - {is: v_support, from: o_geo_pat_post_p, to: h_part_axis_by_label_tokens}
   - {is: v_support, from: o_geo_pat_neg_acc, to: h_part_axis_by_label_tokens}
   - {is: v_support, from: o_geo_pat_neg_p, to: h_part_axis_by_label_tokens}
+  - {is: v_refer, from: o_geo_ard_mean_t, to: {is: v_near, from: geo_answer_relies_on_direction.mean_t.mean_value, to: 0.016, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_p, to: {is: v_near, from: geo_answer_relies_on_direction.p_t.mean_value, to: 0.492, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_changed, to: {is: v_near, from: geo_answer_relies_on_direction.changed.mean_value, to: 0.049, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_acc_orig, to: {is: v_near, from: geo_answer_relies_on_direction.acc_orig.mean_value, to: 0.393, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_acc_swap, to: {is: v_near, from: geo_answer_relies_on_direction.acc_swap.mean_value, to: 0.623, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_both_ok, to: {is: v_near, from: geo_answer_relies_on_direction.both_ok.mean_value, to: 0.033, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_share_a, to: {is: v_near, from: geo_answer_relies_on_direction.share_a_orig.mean_value, to: 0.672, new: 0.001}}
+  - {is: v_refer, from: o_geo_ard_n, to: {is: v_level, from: geo_answer_relies_on_direction.n_concepts.mean_value, to: 61}}
+  - {is: v_contradict, from: o_geo_ard_mean_t, to: h_answer_relies_on_direction}
+  - {is: v_contradict, from: o_geo_ard_p, to: h_answer_relies_on_direction}
   - {is: v_refer, from: h_dedicated_token_raises_consistency, to: {is: v_raise, from: dedicated_token, to: cross_usage_consistency}}
   - {is: v_check, from: b_dedicated_token_raises_consistency, to: h_dedicated_token_raises_consistency}
   - {is: v_ground, from: d_road_region, to: h_dedicated_token_raises_consistency}
