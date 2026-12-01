@@ -1,0 +1,197 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T22:11:11.064Z（UTC）
+individuals:
+  01M8STJV2RRWMCJW8ZZGJ56164:
+    is: session_summary
+    display: 発言 6377
+    val:
+      order: 6377
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent:
+
+           **Standing rules (all still apply)**
+           - Repo and tools:
+             - nonsugertea7821/CMT at /home/user/CMT.
+             - Python is /home/user/venv/bin/python. CPU only. Use Qwen models, not Claude.
+           - Writing:
+             - Write conversation and PR bodies in plain Japanese.
+             - Don't overclaim. Separate fact from interpretation.
+             - Label side paths わき道.
+             - Cite sources when citing prior work.
+           - Git:
+             - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+             - Commit trailer:
+               ```
+               Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+               Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+               ```
+             - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+             - Create PRs with `gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x` (add `-F draft=true` for experiments), then PATCH the body with `-F body=@file`.
+             - Assign every PR: `gh api -X POST repos/nonsugertea7821/CMT/issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+             - Subscribe to every PR with subscribe_pr_activity.
+             - No personal info or model IDs in pushed artifacts.
+             - Claude never merges.
+           - Experiments:
+             - Pre-register in a commit touching only the script (`git add -f`), push, then run in the background with run_in_background and `timeout: 7200000`.
+             - While it runs, place a send_later check every 9 minutes.
+             - Results go in a later commit (`git add -f` the JSON).
+             - Never rerun a recorded script.
+             - Don't run tc or ec locally.
+           - System YAML:
+             - Add no comments.
+             - Edit, `git add` and `git commit` are separate Bash calls.
+             - Verified hypotheses: h_ becomes hyp_supported or hyp_refuted, and b_ becomes item_done.
+             - Link observations with v_support or v_contradict.
+             - Use v_level for counts and for p = 0. Otherwise use v_near with new: 0.001.
+           - Register unverified ideas in a registration-only PR (h_, b_, v_refer, v_check, v_ground to d_road_region); these auto-merge.
+             - Claims in `cscl/design/claims.yaml` (domain lang) cannot reference exp terms.
+             - Hypotheses about task_performance go in exp/src/exp.yaml. Refer to lang concepts as `lang.X` (for example `lang.depth_limitation`).
+           - Conflicts: merge origin/main and keep both sides.
+           - Worktrees go in /home/user/CMT/.wt_*. After merge, run `git worktree remove --force .wt_X && git branch -D <branch>` from /home/user/CMT.
+           - Undraft: `gh api -X POST repos/nonsugertea7821/CMT/pulls/N/ccr/ready_for_review`.
+           - CI: `gh api repos/nonsugertea7821/CMT/commits/<sha>/check-runs`.
+           - Stop hook "Wait—turn that observation into a hypothesis?":
+             - classify each flagged sentence as fact, unverified (→ register) or progress;
+             - reply briefly in Japanese, one line each.
+           - Stop hook "ロードマップの位置": a full block (目的, 設計, 計画 with [済]/[今]/[次]/[先], 分かれ目) is required only if the reply mentions the roadmap. Otherwise write it only in PR bodies.
+
+           **Security constraints (verbatim)**
+           - 「Pagesに出すなら脆弱性気を付けてね」
+           - 「あとsession_logは読まないように」
+           - Later clarified:
+             - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+             - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+             - 「あとブランチ切れば消えるってのもある」
+           - Never expose claude/session-log-* in Pages or the ledger.
+           - The user's GPU offer is conditional: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」.
+             - Train from scratch; never download model weights.
+             - No pickle, no trust_remote_code.
+
+           **Other standing direction**
+           - 「d_road_regionは掘り続けるべきだ」
+           - Identifier-ization is top priority.
+
+           **Heartbeat**
+           - Trigger trig_01L92Xn7LSTHrmqt7enEcCPG; next run 2026-12-01T22:21:00Z.
+           - At each firing:
+             - update run_once_at to about 61 minutes later with enabled true;
+             - check PRs;
+             - run one heavy experiment at a time;
+             - register implications;
+             - report briefly in Japanese.
+           - delete_trigger is denied by the auto-mode classifier; leftover reminders fire harmlessly.
+
+        2. Key Technical Concepts:
+           - Behavioral test on Qwen2.5-1.5B-Instruct with 61 concepts.
+             - The prompt shows a formula, then asks 「問い: この式で from に入るものはどちらか。」 with options (a) and (b). The (a)/(b) order comes from rng default_rng(0).
+             - The answer is the sign of the logprob difference between "a" and "b".
+             - t = ok_orig + ok_swap − 1, where the swapped version exchanges only the top-level from/to. The null is a 2000-run sign flip.
+           - Results chain:
+
+             | PR | Condition | t | Verdict |
+             |---|---|---|---|
+             | #1030 | expanded depth 3 | 0.049 | refuted |
+             | #1034 | display words, shallow | 0.689 | supported |
+             | #1037 | display word at from/to plus depth-3 expansion | 0.475 | supported (D = 0.213, p = 0.009) |
+             | #1040 | shallow plus filler matched to #1037 length (360 chars) | 0.885 | refuted (D = −0.197, p = 1.0) |
+
+             - Post-hoc: #1037 deep vs #1030 gives a paired diff of 0.459 (p = 0).
+             - #1040 long vs deep gives 0.410 (p = 0).
+             - In #1040, share_a fell from 0.672 to 0.525.
+           - Conclusion so far: nesting depth lowers t, length does not, and display words at the parts matter most. A preceding filler raised t, possibly by reducing position bias.
+
+        3. Files and Code Sections (all merged to main):
+           - **exp/experiments/geo_answer_direction_by_display.py**
+             - Shallow render; `render(dp, N, q, swap)` and `prompt(text, a, b)`.
+           - **exp/experiments/geo_answer_direction_by_depth_limitation.py**
+             - `render` writes from/to as `f"{k}: {disp(v)} {r(v, 3)}"` and expands other keys to depth 3 (dp.KEEP names are not expanded).
+             - Pairs with the #1034 items through PREV.
+             - Item fields: t_deep, t_shallow, len_deep.
+           - **exp/experiments/geo_answer_direction_lowered_by_length.py**
+             - FILL = "この行は問いに関係しない。" is prepended as `pad` and matched to len_deep.
+             - Uses `prompt(text, a, b, pad)` and the `flip(x)` helper.
+             - Loads the shallow and deep modules via `load()`.
+           - **exp/src/exp.yaml registrations**
+             - h_answer_direction_by_depth_limitation: `{is: ontology.v_rely, from: task_performance, to: [formula_part_direction, lang.depth_limitation]}`. Supported.
+             - h_answer_direction_lowered_by_length: `{is: v_lower, from: context_length, to: task_performance}`. Refuted.
+             - h_answer_direction_raised_by_distractor: `{is: v_raise, from: preceding_distractors, to: task_performance}`. Untested; issue #1042.
+               - The h_ and b_ lines come after `  b_answer_direction_lowered_by_length: ...`.
+               - The v_refer, v_check and v_ground lines come after `  - {is: v_ground, from: d_road_region, to: h_answer_direction_lowered_by_length}`.
+           - **Families recorded**: geo_answer_direction_by_display (o_geo_add_*), geo_answer_direction_by_depth_limitation (o_geo_adl_*), geo_answer_direction_lowered_by_length (o_geo_alen_*).
+           - **Recorder scripts** in the scratchpad: rec_add.py, rec_adl.py, rec_alen.py.
+             - Anchors for the next family:
+               - family lines after the last `  geo_answer_direction_lowered_by_length_m_` line;
+               - observations after the last `o_geo_alen_\w+: {is: observation}`;
+               - file and metric lines after `v_metric_of, from: geo_answer_direction_lowered_by_length,`;
+               - refs and links after `v_contradict, from: o_geo_alen_p, to: h_answer_direction_lowered_by_length`.
+             - Careful with a global sed rename: it changed the anchors once and the recorder had to be fixed.
+
+        4. Errors and fixes:
+           - PR #1035 first put the hypothesis in claims.yaml. tc failed because a lang claim cannot reference exp terms. Moved it to exp.yaml with lang.depth_limitation.
+           - The first deep design in #1037 barely lengthened the strings (only 9 of 61 were more than 20 chars longer). Redesigned before running and disclosed this.
+           - Merge conflicts in exp.yaml from adjacent h_ lines on #1037 and #1040: resolved by keeping both sides.
+           - In rec_alen.py, sed renamed the anchor patterns and caused an IndexError. Fixed the anchors with sed and reran; no partial write had happened.
+
+        5. Problem Solving:
+           - Separated depth from display-word presence (#1037), then depth from length (#1040).
+           - Open question: does a preceding distractor raise t by reducing position bias (#1042)?
+
+        6. All user messages: none were typed in this segment. Earlier user quotes:
+           - 「やっぱり動詞の適用する対象とされる対象の区別がついてないのか」
+           - 「まあ私がClaudeのモデルを使っていて感じている直観と一致しているんだよな…」
+           - 「その一般にある知見って出典は？先行研究じゃないか？」
+           - 「あー……こうしてみると本当にデータセットをCSCLに置換して学習させたモデルが欲しくなってくるな」
+           - 「いやまあ事前学習の影響かどうかを測るなら0->1したほうが良いと思うんだよ…GPU環境を貸すのもやぶさかではないけど」
+           - 「リモートコントロールでつなぐ？　そんなことが可能なのか？」
+           - 「日本語で」
+           - The security quotes are listed in section 1.
+
+        7. Pending Tasks:
+           - Experiment for h_answer_direction_raised_by_distractor (issue #1042), just started.
+           - #1027 is open and waiting for the user's merge. When it merges, remove .wt_pas and its branch.
+           - Later candidates: h_answer_direction_by_teaching (#1033), h_part_axis_relation_by_layer (#1029), and light items #975, #980, #979.
+           - Heartbeat at 22:21Z.
+
+        8. Current Work:
+           - Just created worktree /home/user/CMT/.wt_dis on branch claude/h_answer_direction_raised_by_distractor from origin/main. Issue #1042 was found. Nothing has been written yet.
+           - Planned design:
+             - Shallow display formula (reuse geo_answer_direction_by_display.render), with a different neutral unrelated filler sentence (not the #1040 one) prepended at several levels (for example 1, 4 and 16 repetitions).
+             - Pair with the #1034 items as the no-filler baseline.
+             - Record t and share_a per level.
+             - Judgment: support if t at the top level minus t_shallow is ≥ 0.1 with sign-flip p ≤ 0.05; refute if p > 0.05.
+             - Disclose that the hypothesis came from #1040.
+
+        9. Optional Next Step:
+           - Write exp/experiments/geo_answer_direction_raised_by_distractor.py, modelled on geo_answer_direction_lowered_by_length.py (load, score with PART, flip, an assert that the order matches #1034, and OUT/PART paths named for this hypothesis).
+           - Dry-check the prompts, then pre-register: commit only the script with `git add -f`, and push.
+           - Run in the background, open a Draft PR referencing #1042, assign it, subscribe, and place a send_later check at 9 minutes.
+           - At 22:21 the heartbeat fires: update run_once_at about 61 minutes later and report.
+           - This continues the last report: 「#1040 もマージされたので、手元のブランチを消しました。続けて、#1041 で登録した前置きの仮説の実験を組みます。」
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8STJV2RRWMCJW8ZZGJ56164}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.item_done}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_support}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_contradict}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: ontology.v_level}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_near}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: ontology.v_refer}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_check}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_ground}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.task_performance}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_lower}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.context_length}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_raise}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.preceding_distractors}
+- {is: v_refer, from: 01M8STJV2RRWMCJW8ZZGJ56164, to: exp.v_metric_of}
