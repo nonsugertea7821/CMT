@@ -1,0 +1,31 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-01T12:35:51.030Z（UTC）
+individuals:
+  01M8RSNC3PN5CFBPJJ7H386HN3:
+    is: model_utterance
+    display: 発言 6123
+    val:
+      order: 6123
+      text: |
+        I've measured the token-position hypothesis (h_identifier_point_by_token_positions), but the pre-set rule gave **no verdict**. The hypothesis stays untested and PR #1003 stays Draft. The CI check on the results commit hasn't come back yet.
+
+        "Overlap" here means how many concepts land on almost the same point as another concept (cosine 0.999 or higher):
+
+        | Layer | Overlap, mean of tokens | Overlap, last token |
+        |---|---|---|
+        | 8 | 10 | 6 |
+        | 14 | 12 | 4 |
+        | 20 | 14 | 2 |
+
+        - **Verdict:** the rule is judged at layer 8. Support needed zero overlap, and refutation needed the last-token overlap to be at least the mean's. 6 meets neither, so there is no verdict.
+        - **Reproduction:** reading the mean of tokens gave 10 at layer 8, the same as #988.
+        - **Regions:** they still follow the expressions when reading the last token (gap 0.130 at layer 8, p 0).
+        - **Remaining overlaps:** all are paired siblings that differ by one feature: morning/night, fish/fruit, teach/learn, conflict case/control case, and the two renaming types. Reading the last token pulls them apart a little (cosine 0.97 to 0.998), but not past the 0.999 line.
+
+        What I read from it (untested):
+        - **Layer depth:** going deeper pushes the two reading methods in opposite directions. The mean pulls points together, while the last token spreads them apart.
+        - **Layer choice:** whether an identifier can be read as a single point may depend on which layer and which token position you read together. Judging at layer 8 alone may have been too narrow. This is outside the pre-registration, so I'm not using it for the verdict.
+
+        The results commit adds the result file plus the measurements and observations in `exp/src/exp.yaml`, without linking them to the hypothesis. The PR body has the tables and the interpretation.
+facts:
+- {is: v_say, from: session_model, to: 01M8RSNC3PN5CFBPJJ7H386HN3}
+- {is: exp.v_answer, from: 01M8RSNC3PN5CFBPJJ7H386HN3, to: 01M8RR1VBSFXS1EN59MM39BPS7}
