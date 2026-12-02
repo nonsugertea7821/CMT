@@ -1,0 +1,46 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T10:07:21.042Z（UTC）
+individuals:
+  01M8V3J5YJY5GD05AHWR0KEANB:
+    is: model_utterance
+    display: 発言 6548
+    val:
+      order: 6548
+      text: |
+        あなたの直観ごとの状態です。断っておくと、体系には「誰が出した仮説か」の記録がありません。そのため、どの直観をどの仮説に当てるかは、会話の記録を読んだ私の対応づけです。
+
+        ## 支持されたもの
+        - **「概念は幾何空間と対応し、式はその座標を指す」（11/26・12/1）**
+          - 中点が式の近い概念のほうに寄るかは、支持されました（h_region_by_expression、層 8 で 0.68。偶然なら 0.5）。
+          - 式を中身の見えない記号に置き換えても、同じく支持されました（h_region_by_opaque_expression）。
+          - ただし後で崩れました（反証の側の最初の項目）。
+        - **「立体の影、どの向きから見るか」（11/21）**
+          - モデルの内部の状態から、式の部品の向き（軸）を読み出せることは支持されました（h_direction_read_by_axis）。
+          - その向きが表示語を通して届くこと（h_direction_reaches_point_by_display）と、層とトークンの位置で決まること（h_identifier_point_by_layer_and_position）も支持されました。
+        - **「式の識別子化が鍵」（11/26）**：内部の状態が、式の部品（形・前提・結果・否定）に左右されることは支持されました（h_state_by_identifier_parts）。
+
+        ## 反証されたもの
+        - **12/1 の「一点を式で指すことに成功した」という理解**
+          - 今朝、字面の重なりを差し引いた測りで、0.68 の偏りが偶然の水準（0.499）まで消えました（h_region_beyond_text_overlap）。
+          - つまり、式に沿って見えた偏りは、字面の似かたで説明できてしまう可能性があります。
+          - あの時点で「おおよそ合っている」と答えた私の返事は、今は言いすぎでした。字面が重ならない対だけで測り直すのが次の一手です（h_region_in_low_overlap_pairs）。
+        - **「内部状態は空間の一部を指すので、表示語を一意に決められる」（11/20）**：反証です（h_identifier_unique_by_region）。
+        - **refer は無限次元から軸を切り出す操作（11/20）のうち、始点と終点の指定（from と to）が共通の向きを持つ、という部分**：反証です（h_refer_ops_share_direction）。
+        - **「慣習の凸な領域が引力を持つ」（11/20）の周辺**
+          - 内部状態が、学習で身についた元の意味に左右される、という形で測った版は反証です（h_state_by_prior_meaning）。
+          - ただしこれは、直観そのものではなく、隣の主張を測ったものです。
+
+        ## まだ確かめていないもの
+        - **「凸な領域の引力のせいで、再定義が難しい」（11/20）**：本体は未検証です（h_convex_prior_resists_redefinition）。
+        - **refer の残りの部分**（11/20）：same を内積と見ること（h_refer_cuts_orthogonal）、切り出しが限定（mod）にまたがること（h_refer_cut_spans_mods）は未検証です。
+        - **「CSCL を教師にして学習したモデルは、字面に左右されない」（11/25）**：未検証です（h_display_free_region_by_formal_teaching）。
+          - 今朝の反証で、優先度が上がった仮説だと考えています。今の既製モデルは字面に引っぱられているので、ここが本命の対策になりうるからです。
+        - **「多義なら、対応する式は複数になる」（12/1）**：未検証です（h_region_residue_by_senses、h_polysemy_view_by_shared_genus）。
+
+        まとめると、次のようになります。
+
+        - **支持された側**：「式の部品の向きがモデルの中から読める」という局所的な直観です。
+        - **揺らいだ側**：「概念の領域そのものが式で決まる」という大きな直観です。字面で説明できてしまう疑いが出ています。
+        - **これからの分かれ目**：字面が重ならない対で測り直す h_region_in_low_overlap_pairs です。
+facts:
+- {is: v_say, from: session_model, to: 01M8V3J5YJY5GD05AHWR0KEANB}
+- {is: exp.v_answer, from: 01M8V3J5YJY5GD05AHWR0KEANB, to: 01M8V3GHXT0HGYHAWKPNRBT70N}
