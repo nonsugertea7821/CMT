@@ -1,0 +1,32 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T12:01:34.352Z（UTC）
+individuals:
+  01M8VA3AMG8J8AA4Y99T6VR9KM:
+    is: model_utterance
+    display: 発言 6654
+    val:
+      order: 6654
+      text: |
+        指摘のとおりでした。`self` の歴史を `git log` で追うと、私の読みは浅すぎました。
+
+        **歴史**
+        - **11-17（ba43976）:** signature を `self` と `same` の2つだけにしました。そのときのコメントにこうあります。
+          - 「self は限定（mod）の暗黙の端。限定は λself. v(self, X)、否定の限定は ∀s. ¬same(self, s)」
+          - 「在る（exists）は same から導く（自由論理の E!x ≡ ∃y. same(y, x)）」
+        - **同じ日（f23c75b）:** `any` を「何も限定しない self（self が動く範囲そのもの）」として足しました。
+        - **11-18（cb866a0）:** always・sometime・ranges の3つの形を足しました。`self` が字として書かれたのは、ここが最初です。
+
+        **読み直し**
+        - `self` は、var1〜var5 と並ぶ束縛の変数の一つではありませんでした。体系のすべての概念（ノード）が抽象している、ただ一つの主語です。
+        - 限定はどれも、変数を書かずに `self` を使っています。だから `self` の出現は、見えている3か所ではありません。限定のすべてに暗黙に現れています。
+        - これは記述論理の書き方と同じです。概念を変数なしで書き、一階の論理に訳すときにだけ暗黙の x が出てきます（Baader et al. 2003『The Description Logic Handbook』）。
+        - signature の3語は、self（主語）、same（同一）、any（何も限定しない self）です。幾何で読めば、点・同一・空間です。exists は same から導かれます。
+        - 字として出る3か所は、変数を書かない形では書けなかった所、と読めます。
+
+        h_self_as_binder（名前の選び方によらない）は残しました。そのうえで、もっと強い読みを h_self_implicit_subject として PR #1085 に足しました。字として出る3か所を変数なしの形に戻せれば、`self` は文法の暗黙の主語になり、書き表す語ではなくなる、という仮説です。
+
+        #1085 は、この前の直しの CI をまだ待っています。
+facts:
+- {is: v_say, from: session_model, to: 01M8VA3AMG8J8AA4Y99T6VR9KM}
+- {is: exp.v_answer, from: 01M8VA3AMG8J8AA4Y99T6VR9KM, to: 01M8VA1ETKEQ28H0240X7NGN86}
+- {is: v_refer, from: 01M8VA3AMG8J8AA4Y99T6VR9KM, to: ontology.same}
+- {is: v_refer, from: 01M8VA3AMG8J8AA4Y99T6VR9KM, to: any}
