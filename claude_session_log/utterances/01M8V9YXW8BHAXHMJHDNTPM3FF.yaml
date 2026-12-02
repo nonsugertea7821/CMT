@@ -1,0 +1,28 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T11:59:10.216Z（UTC）
+individuals:
+  01M8V9YXW8BHAXHMJHDNTPM3FF:
+    is: model_utterance
+    display: 発言 6648
+    val:
+      order: 6648
+      text: |
+        `self` は、さっきの14語に入っていませんでした。名前が要るかどうかも、まだ測っていません。
+
+        **体系を読んで分かったこと**
+        - `self` は signature の個体で、種類は変数です。
+        - 使われているのは3か所だけです。
+          - any の「動く範囲そのもの」（`ranges: self`）
+          - continuant の「いつも在る」（`always: exists(self)`）
+          - occurrent の「在るようになる／在らなくなる」（`sometime`）
+        - 型検査器は `"self"` という字をコードに直接持っています（`type_checker.py:1209`）。種類の欄の式の項として許すのは `self` だけです。
+        - #1069 の名前の測りは、signature の個体を対象から外していました。だから14語に入らず、測られてもいません。
+
+        **論理学・圏論での読み**
+        - **論理学:** `self` は「いつも在る、そういう x の種類」と言うときの x、つまり束縛された変数です。束縛された変数は名前を替えても意味が変わりません（α変換）。番号で指す書き方（de Bruijn の記法）なら、名前そのものが要りません。法則の中の var1〜var5 と同じ扱いです。
+        - **圏論:** 「その種類の任意の一つ」を指すので、恒等射（一般化された元）に当たります。
+        - この読みが正しければ、`self` は原始の語ではなく、文法の「束縛」の仕組みの一部です。
+
+        これを h_self_as_binder として PR #1085 に足しました。ただ、検査器が `"self"` の字を直接持っているので、いま名前を替えれば検査器は止まるはずです。確かめるには、#1084 と同じく、検査器が名前で持つ語を分けて測る必要があります。
+facts:
+- {is: v_say, from: session_model, to: 01M8V9YXW8BHAXHMJHDNTPM3FF}
+- {is: exp.v_answer, from: 01M8V9YXW8BHAXHMJHDNTPM3FF, to: 01M8V9XHSPH8T5N2WACYR62B78}
