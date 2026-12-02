@@ -1,0 +1,29 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T19:19:21.472Z（UTC）
+individuals:
+  01M8W34Y40YKSJAW6TEQMMPS8D:
+    is: model_utterance
+    display: 発言 6809
+    val:
+      order: 6809
+      text: |
+        The phrase-break hypothesis (h_prosody_anchors_region) came out refuted. I've pushed the results to #1127 and updated its description. Once CI passes I'll take it out of Draft so it can auto-merge.
+
+        At layer 8, adding 「、」 at phrase breaks made almost no difference to how well concepts land in the right region:
+
+        | What was fed to the model | Score (chance is 0.500) |
+        |---|---|
+        | Names as written | 0.615 |
+        | With 「、」 at phrase breaks | 0.613 |
+        | With the same number of 「、」 in random places | 0.610 |
+
+        - **Against the plain names:** phrase breaks changed the score by −0.002 (p 0.774).
+        - **Against random 「、」:** phrase breaks scored +0.003 higher (p 0.250).
+
+        Support needed a gain of at least 0.03 with p ≤ 0.05 on both comparisons, and neither came close. Layers 14 and 20 show the same pattern.
+
+        This matches the earlier dedicated-token test: small changes to how the name is fed in don't sharpen the regions. My guess is that the regions come from what the names say, not from how they are split up, but I haven't tested that. 「、」 is only a rough stand-in for spoken phrasing, so this says nothing yet about real audio.
+
+        Next I'll check CI on #1127 at 19:18Z, along with #1125 and #1126.
+facts:
+- {is: v_say, from: session_model, to: 01M8W34Y40YKSJAW6TEQMMPS8D}
+- {is: exp.v_answer, from: 01M8W34Y40YKSJAW6TEQMMPS8D, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
