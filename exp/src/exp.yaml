@@ -297,6 +297,7 @@ nodes:
 
   factor: {display: 要因, extends: quality, mod: varied}
   context_length: {display: 文脈の長さ, extends: factor, mod: {of: [v_depend, from], with: context}, axis: count}
+  position_mentions: {display: 式に現れる位置の語の数, extends: factor, mod: lang.depend_from_position, axis: count}
   context_depth: {display: 文脈の深さ, extends: factor, mod: {of: [v_depend, from], with: preceding_text}, axis: count}
   distance_to_question: {display: 設問からの距離, extends: factor, mod: {of: [v_depend, from], with: following_text}, axis: count}
   preceding_distractors: {display: 前に並ぶ、問いと関係しない情報の数, extends: factor, mod: {of: [v_depend, from], with: preceding_distractor_set}, axis: count}
@@ -6171,6 +6172,8 @@ individuals:
   b_answer_direction_stability_by_distractor: {is: item_done}
   h_answer_direction_by_depth_order_balanced: {is: hyp_supported}
   b_answer_direction_by_depth_order_balanced: {is: item_done}
+  h_answer_direction_lowered_by_position_mentions: {is: hyp_untested}
+  b_answer_direction_lowered_by_position_mentions: {is: item_queued}
   h_direction_reaches_point_by_teaching: {is: hyp_untested}
   b_direction_reaches_point_by_teaching: {is: item_queued}
   h_direction_reaches_point_by_learned_disposition: {is: hyp_untested}
@@ -17000,6 +17003,9 @@ facts:
   - {is: v_refer, from: h_answer_direction_by_depth_order_balanced, to: {is: ontology.v_rely, from: task_performance, to: [formula_part_direction, lang.depth_limitation, verdict_pair]}}
   - {is: v_check, from: b_answer_direction_by_depth_order_balanced, to: h_answer_direction_by_depth_order_balanced}
   - {is: v_ground, from: d_road_region, to: h_answer_direction_by_depth_order_balanced}
+  - {is: v_refer, from: h_answer_direction_lowered_by_position_mentions, to: {is: v_lower, from: position_mentions, to: task_performance}}
+  - {is: v_check, from: b_answer_direction_lowered_by_position_mentions, to: h_answer_direction_lowered_by_position_mentions}
+  - {is: v_ground, from: d_road_region, to: h_answer_direction_lowered_by_position_mentions}
   - {is: v_refer, from: h_direction_reaches_point_by_teaching, to: {is: ontology.v_rely, from: formula_part_direction, to: teaching}}
   - {is: v_check, from: b_direction_reaches_point_by_teaching, to: h_direction_reaches_point_by_teaching}
   - {is: v_ground, from: d_road_region, to: h_direction_reaches_point_by_teaching}
