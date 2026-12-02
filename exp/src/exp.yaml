@@ -227,6 +227,7 @@ nodes:
   concept_vector: {display: 概念ベクトル, extends: state_shift, mod: depend_from_label_token_positions}
   qualification_vector: {display: 限定の差分ベクトル（下位の概念ベクトル − 上位の概念ベクトル）, extends: concept_vector, mod: {of: [v_depend, from], with: genus_concept}}
   midpoint_pair: {display: 成員二つの隠れ状態の中点, extends: hidden_state, mod: {of: [v_depend, from], with: hidden_state, at: {count: 2}}}
+  low_overlap_pair: {display: 字の重なりが小さい成員二つの中点, extends: midpoint_pair, mod: {of: [v_depend, from], with: label_token_positions, at: {count: 0}}}
   midpoint_membership: {display: 中点が成員に落ちる度合い, extends: quality_measure_to, mod: {of: [v_depend, from], with: midpoint_pair}}
   cross_genus_word: {display: 複数の上位概念にまたがる性質で集めた語, extends: word, mod: {of: [v_refer, from], with: genus_concept, at: {count: {gt: 1}}}}
   axis_readout: {display: 隠れ状態から量への線形の読み出し, extends: information_entity, mod: {of: [v_measure, from], with: hidden_state}}
@@ -6047,6 +6048,8 @@ individuals:
   b_opaque_region_built_by_reading: {is: item_done}
   h_region_beyond_text_overlap: {is: hyp_refuted}
   b_region_beyond_text_overlap: {is: item_done}
+  h_region_in_low_overlap_pairs: {is: hyp_untested}
+  b_region_in_low_overlap_pairs: {is: item_queued}
   h_prosody_anchors_region: {is: hyp_untested}
   b_prosody_anchors_region: {is: item_queued}
   h_identifier_unique_by_region: {is: hyp_refuted}
@@ -16691,6 +16694,10 @@ facts:
   - {is: v_refer, from: h_region_beyond_text_overlap, to: {is: v_immune, from: midpoint_membership, to: label_token_positions}}
   - {is: v_check, from: b_region_beyond_text_overlap, to: h_region_beyond_text_overlap}
   - {is: v_ground, from: d_road_region, to: h_region_beyond_text_overlap}
+  - {is: v_refer, from: h_region_in_low_overlap_pairs, to: {is: v_depend, from: midpoint_membership, to: opaque_expression}}
+  - {is: v_scope, from: low_overlap_pair, to: h_region_in_low_overlap_pairs}
+  - {is: v_check, from: b_region_in_low_overlap_pairs, to: h_region_in_low_overlap_pairs}
+  - {is: v_ground, from: d_road_region, to: h_region_in_low_overlap_pairs}
   - {is: v_refer, from: h_prosody_anchors_region, to: {is: v_raise, from: prosodic_phrase, to: midpoint_membership}}
   - {is: v_check, from: b_prosody_anchors_region, to: h_prosody_anchors_region}
   - {is: v_ground, from: d_road_region, to: h_prosody_anchors_region}
