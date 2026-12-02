@@ -1,0 +1,230 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T10:04:45.600Z（UTC）
+individuals:
+  01M8V3DE509GTZVRJRP9N524H2:
+    is: session_summary
+    display: 発言 6542
+    val:
+      order: 6542
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, ListAgents, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent:
+
+           **Standing rules (all still apply)**
+           - Repo and tools:
+             - nonsugertea7821/CMT at /home/user/CMT.
+             - Python is /home/user/venv/bin/python. CPU only. Use Qwen models from the local cache, not Claude.
+           - Writing:
+             - Write conversation and PR bodies in plain Japanese.
+             - Don't overclaim. Separate fact from interpretation.
+             - Label side paths わき道.
+             - Cite sources when citing prior work.
+           - Git:
+             - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+             - Commit trailer:
+               ```
+               Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+               Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+               ```
+             - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+             - Create a PR in two steps:
+               ```
+               gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x
+               ```
+               Add `-F draft=true` for experiments. Then PATCH the body with `-F body=@file`.
+             - Assign every PR:
+               ```
+               gh api -X POST repos/nonsugertea7821/CMT/issues/N/assignees -f 'assignees[]=nonsugertea7821'
+               ```
+             - Watch every PR with subscribe_pr_activity.
+             - No personal info or model IDs in pushed artifacts.
+             - Claude never merges.
+           - Experiments:
+             - Pre-register in a commit that touches only the script (`git add -f`), then push.
+             - Run in the background with run_in_background and `timeout: 7200000`. Don't wrap the command in a short `timeout` (see the errors section).
+             - While it runs, place a send_later check every 9 minutes.
+             - Results go in a later commit (`git add -f` the JSON).
+             - Never rerun a recorded script. Don't run tc or ec locally.
+           - System YAML:
+             - Add no comments.
+             - Edit, `git add` and `git commit` are separate Bash calls.
+             - When a hypothesis is verified: h_ becomes hyp_supported or hyp_refuted, and b_ becomes item_done.
+             - Link observations with v_support or v_contradict.
+             - Use v_level for counts. Otherwise use v_near with new: 0.001.
+           - Registration:
+             - Register unverified ideas in a registration-only PR: h_, b_, v_refer, v_check, and v_ground to a decision.
+             - These auto-merge. Adding a concept makes the PR manual-review.
+           - Branches and worktrees:
+             - On conflicts, merge origin/main and keep both sides.
+             - Worktrees go in /home/user/CMT/.wt_*.
+             - After a merge, run `git worktree remove --force .wt_X && git branch -D <branch>`.
+           - GitHub commands:
+             - Undraft: `gh api -X POST repos/nonsugertea7821/CMT/pulls/N/ccr/ready_for_review`.
+             - CI: `gh api repos/nonsugertea7821/CMT/commits/<sha>/check-runs`.
+             - Use `gh api` REST only. Search issues needs `is:issue` in the query.
+           - Don't use `sleep` in Bash.
+           - Stop hooks:
+             - "Wait—turn that observation into a hypothesis?": classify each flagged negation sentence as a checked fact, an unverified claim (register it) or a progress report, and reply briefly in Japanese.
+             - "ロードマップの位置": if written in conversation, it must be the full block, with "→" in every 計画 line. Better to omit it from the conversation unless the user asks.
+
+           **Security constraints (verbatim)**
+           - 「Pagesに出すなら脆弱性気を付けてね」
+           - 「あとsession_logは読まないように」
+           - Later clarified:
+             - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+             - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+             - 「あとブランチ切れば消えるってのもある」
+           - Never expose claude/session-log-* in Pages or the ledger.
+           - The GPU offer is conditional: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」.
+             - Train from scratch only. Never download weights.
+             - No pickle, no trust_remote_code.
+           - Other standing direction:
+             - 「d_road_regionは掘り続けるべきだ」
+             - Identifier-ization is top priority.
+
+           **Heartbeat (trig_01L92Xn7LSTHrmqt7enEcCPG)**
+           - At each firing, first update_trigger with run_once_at about 61 minutes later and enabled: true. Next firing is 2026-12-02T10:38:00Z.
+           - Then:
+             - check PRs;
+             - run one heavy experiment at a time, with light work alongside;
+             - register implications;
+             - report briefly.
+           - Skip experiments whose result can't change a design decision.
+
+        2. Key Technical Concepts:
+           - **Checker road (d_road_checker).** Errors from type_checker.build() are "named" when the text starts with 「法則 <lid>（」 and lid is in laws.
+             - The law fact base is `syntax_facts()` in type_checker.py. Its relations include:
+               - exists(nid), extends(nid, x), of(t, verb), position(t, pos), mod(nid, t), with, from, to, r_two_ends (derived by two_ends_by_ends).
+               - Raw `is` appears in `of` and is not a node.
+             - Law errors read like `法則 X（display）に反する: var1=<node>, ...`.
+           - **Error-kind results.**
+             - E38 (b48a150): A = 0.594, undecided.
+             - #1062 re-measure: A = 167/182 = 0.918, so h_error_kind_is_law is supported. 15 unnamed errors remain:
+
+               | Error text | Count |
+               |---|---|
+               | 「X は動詞でない」 (all in mod[i] via check_spot, e.g. v_arrive, v_accept, v_create, v_allow ×2, v_locate, v_business_day_of) | 7 |
+               | 「上位がない、または未定義」 (agent, land, plan, stored_goods) | 4 |
+               | 位置 True / grammar.position | 1 |
+               | 軸 status 未定義 | 1 |
+               | 語 amount / grammar.mod | 1 |
+               | 根拠となる定義が特定されていない (admin) | 1 |
+
+           - **Region road.** h_region_beyond_text_overlap is refuted. Next is h_region_in_low_overlap_pairs; #1061 was merged by the user at 10:03.
+
+        3. Files and Code Sections:
+           - **exp/experiments/sys_error_kind_is_law_now.py** (merged via #1062).
+             - It is a copy of e38_error_kind_is_law.py: new docstring, OUT = results/sys_error_kind_is_law_now.json, and the h_unnamed_error_is_law_given verdict removed.
+             - Functions: lines_of, copy_now(dst) (tar of PARTS), probe(tree, key, line) (runs PROBE in a subprocess), shape, main.
+           - **exp/src/exp.yaml** (merged via #1062):
+             - Family sys_error_kind_is_law_now with m axis values n_errors, n_attributable, n_unnamed, n_rejected, n_crashed, attributable_rate.
+             - Observations: o_ekn_errors (182), o_ekn_attributable (167), o_ekn_unnamed (15), o_ekn_rate (v_near 0.918).
+             - v_support from o_ekn_rate and o_ekn_attributable.
+             - h_error_kind_is_law is hyp_supported; b_error_kind_is_law is item_done.
+           - **#1063 registration** (merged):
+             - `h_reference_checks_as_law: {is: hyp_untested}` and `b_reference_checks_as_law: {is: item_queued}`, placed after b_spot_kind_checks_as_law.
+             - `{is: v_refer, from: h_reference_checks_as_law, to: {is: v_depend, from: type_check_result, to: [syntax.law_rule, syntax.extends]}}`, plus v_check and `v_ground from d_road_checker`.
+             - Its issue is #1064.
+           - **exp/experiments/sys_reference_checks_as_law.py**
+             - Branch claude/h_reference_checks_as_law, worktree /home/user/CMT/.wt_rcl.
+             - Pre-registered in c71a54c and pushed. PR #1065 is a draft, assigned and subscribed.
+             - It imports sys_error_kind_is_law_now as now.
+             - `patch(tree)` inserts NODES after the line starting `  below_any:` and FACTS after the `from: below_any, to: {is: r_below` line in cscl/library/syntax/syntax.yaml. The checker code is unchanged.
+               ```
+               NODES:
+                 mod_verb_two_ends: {is: law_rule, display: 限定の動詞は、始点と終点の種類を持つ}
+                 extends_exists: {is: law_rule, display: 上位の指定の先は、体系にある}
+               FACTS:
+                 - {is: v_assume, from: mod_verb_two_ends, to: {is: mod, from: var1, to: var2}}
+                 - {is: v_assume, from: mod_verb_two_ends, to: {is: of, from: var2, to: var3}}
+                 - {is: v_assume, from: mod_verb_two_ends, to: {is: of, from: var2, to: is, neg: true}}
+                 - {is: v_require, from: mod_verb_two_ends, to: {is: r_two_ends, from: var3}}
+                 - {is: v_assume, from: extends_exists, to: {is: extends, from: var1, to: var2}}
+                 - {is: v_require, from: extends_exists, to: {is: exists, from: var2}}
+               ```
+             - Units: before-tree errors that are unnamed. The unit node is the text before ":", with `.mod[i]...` stripped.
+             - A unit is covered if an after error names a new law and contains `var1=<node>,` (or ends with `var1=<node>`).
+             - Summary keys:
+               - n_cases, after_base_broke, base_new, n_units, n_covered, coverage, n_over
+               - n_verb, n_verb_covered, n_parent, n_parent_covered, n_other, n_other_covered, new_law_hits
+             - Output: results/sys_reference_checks_as_law.json. The output JSON also has units, base_after_new and rows.
+             - Judgment:
+               - not_judged if the after tree breaks or base_new > 0;
+               - support if over == 0 and C ≥ 0.9;
+               - refute if C < 0.5;
+               - otherwise undecided.
+             - Disclosed expectation: C ≤ 11/15 ≈ 0.73, so likely undecided.
+           - **Scratchpad** (/tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/): pr_ekl.md, pr_reg_rcl.md, pr_rcl.md (the #1065 body, whose 結果 section says 「（測ったあとに書きます）」), tc_main.py, syntax_main.yaml, exp_main.yaml, and held/geo_region_in_low_overlap_pairs.py (docstring-only draft for the region experiment).
+
+        4. Errors and fixes:
+           - **#1062 run wrapped in `timeout 1500`.** It would have been killed: each probe takes 20–30 s and there are 60 probes.
+             - Fix: killed only the timeout wrapper process (`kill -9` on the timeout PID); python continued and finished.
+             - Disclosed in the commit and the PR body.
+             - From now on: no short timeout wrapper.
+           - **delete_trigger on a stale send_later was denied** by the auto-mode classifier. It was left to fire as a no-op.
+           - **Roadmap hook** fired when a conversation roadmap lacked "→". Rewrote the block; since then I omit the roadmap from conversation.
+           - **Results file not present in main checkout.** Reading the results JSON from the main checkout failed. Use `git show origin/main:<path>`.
+
+        5. Problem Solving:
+           - **h_error_kind_is_law** is settled as supported. The open question is now h_reference_checks_as_law.
+           - **#903** (h_unnamed_error_as_law_rule, draft, worktree .wt_ealr) had a conflict. It was resolved by keeping both sides in the 4 hunks (merge commit bd26268); CI passed, and it stays a draft.
+           - **If #1065 is undecided:** register paired hypotheses — node references expressible by laws vs grammar-word references kept on the grammar side — grounded to d_road_checker.
+
+        6. All user messages:
+           - 「どんなもん？」 (a status question, answered with a summary of the day's progress).
+           - All other inputs were heartbeat, notification and hook messages. Earlier user quotes are in section 1.
+
+        7. Pending Tasks:
+           - **#1065 run** (background task bszhxkohu, started about 09:39): when it finishes, read the summary, record the family and observations in exp.yaml, link v_support or v_contradict, and set the state.
+             - Commit, push and update the PR body.
+             - Undraft if supported or refuted and CI passes; if undecided, keep it a draft and record observations without changing the state.
+             - Then register implications.
+             - A send_later check is due at 10:10 (trig_016JJhvUC6BQ4cHmNEmZxdHA).
+           - **#1061 merged:** wait for the h_region_in_low_overlap_pairs issue to appear, then:
+             - create branch claude/h_region_in_low_overlap_pairs;
+             - finalize the held script, adapting code from geo_region_beyond_text_overlap.py;
+             - pre-register, run (heavy, with 9-minute checks), record, and open a draft PR.
+           - **#1050 and #1027** await the user's merge. After #1050, run the position-words experiment and clean .wt_reg_pos. #1027 has worktree .wt_pas.
+           - **Heartbeat** is next at 10:38.
+
+        8. Current Work:
+           - #1061 was just merged by the user. I removed .wt_reg_lop and deleted branch claude/reg-region-in-low-overlap-pairs.
+           - I then checked open issues: the top 3 were #1065, #1064 and #1050. The issue for h_region_in_low_overlap_pairs had not yet appeared.
+           - Meanwhile, the #1065 measurement (sys_reference_checks_as_law.py) is still running in the background.
+
+        9. Optional Next Step:
+           - Wait for the 10:10 check or the bszhxkohu completion notification, then record the #1065 results.
+           - When the h_region_in_low_overlap_pairs issue appears, start that heavy experiment, after #1065 finishes to avoid CPU contention.
+           - Report briefly in Japanese that #1061 was merged and that the region experiment starts once its issue exists.
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8V3DE509GTZVRJRP9N524H2}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.item_done}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.v_support}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.v_contradict}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: ontology.v_level}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.v_near}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: ontology.v_refer}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.v_check}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.v_ground}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: ontology.is}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: syntax.of}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: subj.stored_goods}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.hyp_untested}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.item_queued}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: ontology.v_depend}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: exp.type_check_result}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: syntax.law_rule}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: syntax.extends}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: syntax.v_assume}
+- {is: v_refer, from: 01M8V3DE509GTZVRJRP9N524H2, to: syntax.v_require}
