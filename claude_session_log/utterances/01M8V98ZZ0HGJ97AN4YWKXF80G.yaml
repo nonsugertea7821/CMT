@@ -1,0 +1,30 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T11:47:11.456Z（UTC）
+individuals:
+  01M8V98ZZ0HGJ97AN4YWKXF80G:
+    is: model_utterance
+    display: 発言 6624
+    val:
+      order: 6624
+      text: |
+        I opened draft PR #1084 for #1082. On the corrected measurement the hypothesis is supported, but only for identifiers that are not grammar words. CI hasn't reported yet.
+
+        - **The original measurement:** 30 identifiers have the same spelling as a value string.
+          - Changing only the value side gave 0 errors.
+          - Changing only the identifier side crashed the checker while it was loading. Some of the 30 are grammar words such as `domain` and `extends`. Those are also yaml keys, so renaming them removed the keys.
+        - **Why I didn't call it refuted:** the pre-registration said "a crash means refuted", but this crash came from renaming grammar words, not from the question itself. I kept the original result file. Then I committed a separate correction script before running it.
+        - **The correction:** it excludes 19 grammar words: words that appear in `syntax.yaml`, the domain names, and the 5 laws the checker holds by name. That leaves 11 identifiers used in 50 places, such as `layer` (26 uses) and `usage` (9 uses). Changing only the value side gave 0 errors, and changing only the identifier side also gave 0.
+        - **What it means:** outside the grammar, the checker does not rely on an identifier matching a value string by spelling. For grammar words this measurement says nothing.
+        - **A caveat:** the exclusion rule is broad, so short words like `b` and `p` may have been dropped even if they aren't really grammar words. The range actually tested is a bit narrower for that reason.
+
+        Because it contains a correction, it won't auto-merge and needs your review. I recorded the observations and the supported state in `exp/src/exp.yaml`, assigned the PR to you and am watching it. I'll take it out of draft once CI passes.
+
+        Next on the Japanese-language track is moving the rule that requires a display word into the dictionary side. That changes the checker, so it will also be a PR for you to review.
+facts:
+- {is: v_say, from: session_model, to: 01M8V98ZZ0HGJ97AN4YWKXF80G}
+- {is: exp.v_answer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: 01M8V479M6DMZ3C32TKSVVG416}
+- {is: v_refer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: syntax.domain}
+- {is: v_refer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: syntax.extends}
+- {is: v_refer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: exp.layer}
+- {is: v_refer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: exp.usage}
+- {is: v_refer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: ontology.b}
+- {is: v_refer, from: 01M8V98ZZ0HGJ97AN4YWKXF80G, to: ontology.p}
