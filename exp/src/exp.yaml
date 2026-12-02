@@ -6162,6 +6162,8 @@ individuals:
   b_region_beyond_text_overlap: {is: item_done}
   h_region_in_low_overlap_pairs: {is: hyp_untested}
   b_region_in_low_overlap_pairs: {is: item_queued}
+  h_refer_direction_in_context: {is: hyp_untested}
+  b_refer_direction_in_context: {is: item_queued}
   h_prosody_anchors_region: {is: hyp_untested}
   b_prosody_anchors_region: {is: item_queued}
   h_identifier_unique_by_region: {is: hyp_refuted}
@@ -6969,6 +6971,14 @@ individuals:
   b_check_free_of_names: {is: item_queued}
   h_root_needs_name: {is: hyp_untested}
   b_root_needs_name: {is: item_queued}
+  h_law_given_by_formula: {is: hyp_untested}
+  b_law_given_by_formula: {is: item_queued}
+  h_identifier_free_of_display: {is: hyp_untested}
+  b_identifier_free_of_display: {is: item_queued}
+  h_node_refs_as_law: {is: hyp_untested}
+  b_node_refs_as_law: {is: item_queued}
+  h_grammar_refs_on_grammar: {is: hyp_untested}
+  b_grammar_refs_on_grammar: {is: item_queued}
   o_sys_skl2_ran: {is: observation}
   o_sys_skl2_agree: {is: observation}
   o_sys_skl2_disagree: {is: observation}
@@ -17016,6 +17026,10 @@ facts:
   - {is: v_scope, from: low_overlap_pair, to: h_region_in_low_overlap_pairs}
   - {is: v_check, from: b_region_in_low_overlap_pairs, to: h_region_in_low_overlap_pairs}
   - {is: v_ground, from: d_road_region, to: h_region_in_low_overlap_pairs}
+  - {is: v_refer, from: h_refer_direction_in_context, to: {is: v_depend, from: hidden_state, to: [syntax.from, syntax.to]}}
+  - {is: v_scope, from: context, to: h_refer_direction_in_context}
+  - {is: v_check, from: b_refer_direction_in_context, to: h_refer_direction_in_context}
+  - {is: v_ground, from: d_road_region, to: h_refer_direction_in_context}
   - {is: v_refer, from: h_prosody_anchors_region, to: {is: v_raise, from: prosodic_phrase, to: midpoint_membership}}
   - {is: v_check, from: b_prosody_anchors_region, to: h_prosody_anchors_region}
   - {is: v_ground, from: d_road_region, to: h_prosody_anchors_region}
@@ -19008,6 +19022,18 @@ facts:
   - {is: v_refer, from: h_root_needs_name, to: {is: v_depend, from: syntax.identifier, to: [lang.name_choice, syntax.base, syntax.axis]}}
   - {is: v_check, from: b_root_needs_name, to: h_root_needs_name}
   - {is: v_ground, from: d_road_japanese, to: h_root_needs_name}
+  - {is: v_refer, from: h_law_given_by_formula, to: {is: lang.v_not_depend, from: syntax.law_given, to: lang.name_choice}}
+  - {is: v_check, from: b_law_given_by_formula, to: h_law_given_by_formula}
+  - {is: v_ground, from: d_road_japanese, to: h_law_given_by_formula}
+  - {is: v_refer, from: h_identifier_free_of_display, to: {is: lang.v_not_depend, from: syntax.identifier, to: syntax.display}}
+  - {is: v_check, from: b_identifier_free_of_display, to: h_identifier_free_of_display}
+  - {is: v_ground, from: d_road_japanese, to: h_identifier_free_of_display}
+  - {is: v_refer, from: h_node_refs_as_law, to: {is: v_depend, from: type_check_result, to: [syntax.law_rule, syntax.identifier]}}
+  - {is: v_check, from: b_node_refs_as_law, to: h_node_refs_as_law}
+  - {is: v_ground, from: d_road_checker, to: h_node_refs_as_law}
+  - {is: v_refer, from: h_grammar_refs_on_grammar, to: {is: v_depend, from: type_check_result, to: [syntax.grammar, syntax.position, syntax.axis]}}
+  - {is: v_check, from: b_grammar_refs_on_grammar, to: h_grammar_refs_on_grammar}
+  - {is: v_ground, from: d_road_checker, to: h_grammar_refs_on_grammar}
   - {is: v_refer, from: o_sys_skl2_ran, to: {is: v_level, from: sys_spot_kind_checks_as_law_v2.summary.n_ran.mean_value, to: 404}}
   - {is: v_refer, from: o_sys_skl2_agree, to: {is: v_level, from: sys_spot_kind_checks_as_law_v2.summary.n_agree.mean_value, to: 404}}
   - {is: v_refer, from: o_sys_skl2_disagree, to: {is: v_level, from: sys_spot_kind_checks_as_law_v2.summary.n_disagree.mean_value, to: 0}}
