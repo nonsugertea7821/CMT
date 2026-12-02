@@ -1085,6 +1085,19 @@ individuals:
   geo_differentia_place_by_region_cond_kappa: {is: axis_value, val: {text: kappa}}
   geo_differentia_place_by_region_cond_perm_p: {is: axis_value, val: {text: perm_p}}
   geo_differentia_place_by_region_cond_one_sided: {is: axis_value, val: {text: one_sided}}
+  geo_region_place_by_derived_noun: {is: measurement_family}
+  geo_region_place_by_derived_noun_cond: {is: family_axis, val: {text: cond}}
+  geo_region_place_by_derived_noun_cond_base_errors: {is: axis_value, val: {text: base_errors}}
+  geo_region_place_by_derived_noun_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
+  geo_region_place_by_derived_noun_cond_mean_excluded: {is: axis_value, val: {text: mean_excluded}}
+  geo_region_place_by_derived_noun_cond_chain_rate_M1: {is: axis_value, val: {text: chain_rate_M1}}
+  geo_region_place_by_derived_noun_cond_chain_rate_M2: {is: axis_value, val: {text: chain_rate_M2}}
+  geo_region_place_by_derived_noun_cond_derived_rate_M1: {is: axis_value, val: {text: derived_rate_M1}}
+  geo_region_place_by_derived_noun_cond_derived_rate_M2: {is: axis_value, val: {text: derived_rate_M2}}
+  geo_region_place_by_derived_noun_cond_agree: {is: axis_value, val: {text: agree}}
+  geo_region_place_by_derived_noun_cond_kappa: {is: axis_value, val: {text: kappa}}
+  geo_region_place_by_derived_noun_cond_perm_p: {is: axis_value, val: {text: perm_p}}
+  geo_region_place_by_derived_noun_cond_one_sided: {is: axis_value, val: {text: one_sided}}
   sys_base_layer_by_use: {is: measurement_family}
   sys_base_layer_by_use_cond: {is: family_axis, val: {text: cond}}
   sys_base_layer_by_use_cond_base_errors: {is: axis_value, val: {text: base_errors}}
@@ -5808,6 +5821,14 @@ individuals:
   o_dpr_agree: {is: observation}
   o_dpr_kappa: {is: observation}
   o_dpr_p: {is: observation}
+  o_rpd_excluded: {is: observation}
+  o_rpd_chain_m1: {is: observation}
+  o_rpd_chain_m2: {is: observation}
+  o_rpd_derived_m1: {is: observation}
+  o_rpd_derived_m2: {is: observation}
+  o_rpd_agree: {is: observation}
+  o_rpd_kappa: {is: observation}
+  o_rpd_p: {is: observation}
   o_geo_rbr_pairs: {is: observation}
   o_geo_rbr_l0: {is: observation}
   o_geo_rbr_l2: {is: observation}
@@ -6356,8 +6377,8 @@ individuals:
   b_identifier_unique_by_region: {is: item_done}
   h_differentia_place_by_region: {is: hyp_supported}
   b_differentia_place_by_region: {is: item_done}
-  h_region_place_by_derived_noun: {is: hyp_untested}
-  b_region_place_by_derived_noun: {is: item_queued}
+  h_region_place_by_derived_noun: {is: hyp_refuted}
+  b_region_place_by_derived_noun: {is: item_done}
   h_region_place_by_vocabulary: {is: hyp_untested}
   b_region_place_by_vocabulary: {is: item_queued}
   h_differentia_place_needs_pairs: {is: hyp_refuted}
@@ -10023,6 +10044,33 @@ facts:
   - {is: v_spell, from: geo_differentia_place_by_region_cond_one_sided, to: one_sided}
   - {is: v_entry_of, from: '{cond}', to: geo_differentia_place_by_region}
   - {is: v_metric_of, from: geo_differentia_place_by_region, to: mean_value}
+  - {is: v_file_of, from: geo_region_place_by_derived_noun.json, to: geo_region_place_by_derived_noun}
+  - {is: v_rows_of, from: [rows], to: geo_region_place_by_derived_noun}
+  - {is: v_axis_of, from: geo_region_place_by_derived_noun_cond, to: geo_region_place_by_derived_noun}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_base_errors, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_base_errors, to: base_errors}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_n_pairs, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_n_pairs, to: n_pairs}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_mean_excluded, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_mean_excluded, to: mean_excluded}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_chain_rate_M1, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_chain_rate_M1, to: chain_rate_M1}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_chain_rate_M2, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_chain_rate_M2, to: chain_rate_M2}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_derived_rate_M1, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_derived_rate_M1, to: derived_rate_M1}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_derived_rate_M2, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_derived_rate_M2, to: derived_rate_M2}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_agree, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_agree, to: agree}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_kappa, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_kappa, to: kappa}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_perm_p, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_perm_p, to: perm_p}
+  - {is: v_value_of, from: geo_region_place_by_derived_noun_cond_one_sided, to: geo_region_place_by_derived_noun_cond}
+  - {is: v_spell, from: geo_region_place_by_derived_noun_cond_one_sided, to: one_sided}
+  - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_derived_noun}
+  - {is: v_metric_of, from: geo_region_place_by_derived_noun, to: mean_value}
   - {is: v_file_of, from: sys_base_layer_by_use.json, to: sys_base_layer_by_use}
   - {is: v_rows_of, from: [rows], to: sys_base_layer_by_use}
   - {is: v_axis_of, from: sys_base_layer_by_use_cond, to: sys_base_layer_by_use}
@@ -17302,6 +17350,15 @@ facts:
   - {is: v_refer, from: o_dpr_kappa, to: {is: v_level, from: geo_differentia_place_by_region.kappa.mean_value, to: 0.5380479358425225}}
   - {is: v_refer, from: o_dpr_p, to: {is: v_level, from: geo_differentia_place_by_region.perm_p.mean_value, to: 0.0}}
   - {is: v_support, from: o_dpr_kappa, to: h_differentia_place_by_region}
+  - {is: v_refer, from: o_rpd_excluded, to: {is: v_level, from: geo_region_place_by_derived_noun.mean_excluded.mean_value, to: 3.5742092457420926}}
+  - {is: v_refer, from: o_rpd_chain_m1, to: {is: v_level, from: geo_region_place_by_derived_noun.chain_rate_M1.mean_value, to: 0.36009732360097324}}
+  - {is: v_refer, from: o_rpd_chain_m2, to: {is: v_level, from: geo_region_place_by_derived_noun.chain_rate_M2.mean_value, to: 0.3795620437956204}}
+  - {is: v_refer, from: o_rpd_derived_m1, to: {is: v_level, from: geo_region_place_by_derived_noun.derived_rate_M1.mean_value, to: 0.0170316301703163}}
+  - {is: v_refer, from: o_rpd_derived_m2, to: {is: v_level, from: geo_region_place_by_derived_noun.derived_rate_M2.mean_value, to: 0.019464720194647202}}
+  - {is: v_refer, from: o_rpd_agree, to: {is: v_level, from: geo_region_place_by_derived_noun.agree.mean_value, to: 0.8004866180048662}}
+  - {is: v_refer, from: o_rpd_kappa, to: {is: v_level, from: geo_region_place_by_derived_noun.kappa.mean_value, to: 0.5721358927483242}}
+  - {is: v_refer, from: o_rpd_p, to: {is: v_level, from: geo_region_place_by_derived_noun.perm_p.mean_value, to: 0.0}}
+  - {is: v_contradict, from: o_rpd_kappa, to: h_region_place_by_derived_noun}
   - {is: v_contradict, from: o_dpp_sites, to: h_differentia_place_needs_pairs}
   - {is: v_refer, from: o_geo_rbr_pairs, to: {is: v_level, from: geo_region_built_by_reading.summary.n_pairs.mean_value, to: 10019}}
   - {is: v_refer, from: o_geo_rbr_l0, to: {is: v_near, from: geo_region_built_by_reading.summary.T_L0.mean_value, to: 0.624, new: 0.001}}
