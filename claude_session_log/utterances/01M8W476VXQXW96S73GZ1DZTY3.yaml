@@ -1,0 +1,26 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T19:38:04.541Z（UTC）
+individuals:
+  01M8W476VXQXW96S73GZ1DZTY3:
+    is: model_utterance
+    display: 発言 6827
+    val:
+      order: 6827
+      text: |
+        The three PRs waiting this afternoon have all merged, and I've removed their worktrees and branches.
+
+        - **#1127 (phrase breaks):** refuted. Putting a 「、」 at phrase boundaries in the concept names did not help the model place concepts in the right region.
+        - **#1125:** merged with the hypothesis supported. The three words that couldn't be derived from other words can sit in the signature layer without breaking the type check. That result was guaranteed in advance, because the type checker doesn't look at which layer a basic word is in.
+        - **#1126:** registration only. Two things went wrong in it, both now fixed and explained in the PR:
+          - The hypothesis h_base_layer_checked turned out to duplicate h_layer_by_formula, already on main, so I dropped it.
+          - The formula for h_differentia_place_needs_pairs used `count`, which isn't defined anywhere in the system. I replaced it with the existing number node (`syntax.number`). CI was stalled when I first opened the PR, so this went unnoticed until now.
+
+        I updated the hourly heartbeat's instructions to match:
+        - The next identifier step is checking whether several concept pairs can be built that place their distinguishing feature in either of the two ways (h_differentia_place_needs_pairs).
+        - The next basic-word step is h_layer_by_formula.
+        - Before registering a hypothesis, check that no hypothesis with the same formula already exists and that every word in the formula is defined.
+
+        The next heartbeat is at 19:55Z.
+facts:
+- {is: v_say, from: session_model, to: 01M8W476VXQXW96S73GZ1DZTY3}
+- {is: exp.v_answer, from: 01M8W476VXQXW96S73GZ1DZTY3, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
+- {is: v_refer, from: 01M8W476VXQXW96S73GZ1DZTY3, to: syntax.number}
