@@ -388,6 +388,12 @@ individuals:
   o_prsfix_closed_exists: {is: exp.observation}
   o_prsfix_closed_after: {is: exp.observation}
   o_prsfix_closed_involve: {is: exp.observation}
+  o_por_top_after_atoms: {is: exp.observation}
+  o_por_ref_after_atoms: {is: exp.observation}
+  o_por_ref_after_sep: {is: exp.observation}
+  o_por_ref_after_noniso: {is: exp.observation}
+  o_por_ref_exists_sep: {is: exp.observation}
+  o_por_ref_exists_noniso: {is: exp.observation}
   o_sys_quant_with_qual: {is: exp.observation}
   o_sys_rel_disjoint: {is: exp.observation}
   o_sys_unplaced_neg_only: {is: exp.observation}
@@ -659,8 +665,8 @@ individuals:
   b_laws_first_order: {is: exp.item_queued}
   h_primitive_by_symmetry: {is: exp.hyp_supported}
   b_primitive_by_symmetry: {is: exp.item_done}
-  h_primitive_over_referred: {is: exp.hyp_untested}
-  b_primitive_over_referred: {is: exp.item_queued}
+  h_primitive_over_referred: {is: exp.hyp_supported}
+  b_primitive_over_referred: {is: exp.item_done}
   h_signature_holds_underivable: {is: exp.hyp_untested}
   b_signature_holds_underivable: {is: exp.item_queued}
   h_layer_by_formula: {is: exp.hyp_untested}
@@ -2506,6 +2512,15 @@ facts:
   - {is: v_support, from: o_prs_closed_part, to: h_primitive_by_symmetry}
   - {is: v_support, from: o_prs_closed_depend, to: h_primitive_by_symmetry}
   - {is: v_support, from: o_prs_closed_refer, to: h_primitive_by_symmetry}
+  - {is: v_refer, from: o_por_top_after_atoms, to: {is: v_level, from: sys_primitive_over_referred.top.after.n_atoms.mean_value, to: 0}}
+  - {is: v_support, from: o_por_top_after_atoms, to: h_primitive_over_referred}
+  - {is: v_refer, from: o_por_ref_after_atoms, to: {is: v_level, from: sys_primitive_over_referred.referred.after.n_atoms.mean_value, to: 788}}
+  - {is: v_support, from: o_por_ref_after_atoms, to: h_primitive_over_referred}
+  - {is: v_refer, from: o_por_ref_after_sep, to: {is: v_level, from: sys_primitive_over_referred_sep.referred.after.n_separating_classes.mean_value, to: 1}}
+  - {is: v_support, from: o_por_ref_after_sep, to: h_primitive_over_referred}
+  - {is: v_refer, from: o_por_ref_after_noniso, to: {is: v_level, from: sys_primitive_over_referred_sep.referred.after.n_non_isolated.mean_value, to: 0}}
+  - {is: v_refer, from: o_por_ref_exists_sep, to: {is: v_level, from: sys_primitive_over_referred_sep.referred.exists.n_separating_classes.mean_value, to: 1}}
+  - {is: v_refer, from: o_por_ref_exists_noniso, to: {is: v_level, from: sys_primitive_over_referred_sep.referred.exists.n_non_isolated.mean_value, to: 0}}
   - {is: v_refer, from: h_primitive_over_referred, to: {is: v_depend, from: ontology.later_one, to: syntax.referrer}}
   - {is: exp.v_check, from: b_primitive_over_referred, to: h_primitive_over_referred}
   - {is: exp.v_ground, from: d_cscl_closed_world, to: h_primitive_over_referred}
