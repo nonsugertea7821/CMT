@@ -119,9 +119,9 @@ nodes:
   premise: {display: 法則の前提, extends: sentence_refer_from_state_relation, mod: {of: [v_assume, to], with: law_rule}, many: true}
   derived: {display: 法則が導く文, extends: sentence_refer_from_state_relation, mod: {of: [v_derive, to], with: law_rule}, many: true}
   required: {display: 法則が求める文, extends: sentence_refer_from_state_relation, mod: {of: [v_require, to], with: law_rule}, many: true}
-  v_assume: {display: 前提に置く, extends: v_refer, from: law_rule, to: premise}
-  v_derive: {display: 導く, extends: v_refer, from: law_rule, to: derived}
-  v_require: {display: 成り立つことを求める, extends: v_refer, from: law_rule, to: required}
+  v_assume: {display: 前提に置く, extends: v_refer, from: law_rule, to: premise, pre: [{is: v_refer, from: from, to: to}]}
+  v_derive: {display: 導く, extends: v_refer, from: law_rule, to: derived, post: [{is: v_refer, from: from, to: to}]}
+  v_require: {display: 成り立つことを求める, extends: v_refer, from: law_rule, to: required, holds: [{is: v_refer, from: from, to: to}]}
   variable: {display: 変数, extends: expression_part, mod: {of: [v_refer, from], with: law_rule}}
   law_relation: {display: 導いた関係, extends: expression_part, mod: {of: [v_refer, to], with: derived}}
   v_govern: {display: 掛かる, extends: v_refer, from: law_given, to: information_entity}
@@ -215,6 +215,24 @@ individuals:
   kind_up_by_form_new_any: {is: law_rule, display: 第三の位置の種類が書かれていない形は any の下}
   below_self: {is: law_rule, display: 自分は自分の下}
   below_any: {is: law_rule, display: すべては any の下}
+  mod_new_no_with: {is: law_rule, display: 位置 new で限定するものは、相手を持たない}
+  is_from_with_concept: {is: law_rule, display: 属するの始点で限定する相手は、概念}
+  r_two_ends: {is: law_relation, display: 始点と終点の種類を持つ}
+  two_ends_by_ends: {is: law_rule, display: 始点の種類と終点の種類があるものは、始点と終点の種類を持つ}
+  verb_ref_with_verb_from: {is: law_rule, display: 始点で限定する相手の位置が動詞を受け取るなら、相手は始点と終点の種類を持つ}
+  verb_ref_with_verb_to: {is: law_rule, display: 終点で限定する相手の位置が動詞を受け取るなら、相手は始点と終点の種類を持つ}
+  r_overlap: {is: law_relation, display: 種類として重なる}
+  overlap_down: {is: law_rule, display: 下なら重なる}
+  overlap_up: {is: law_rule, display: 上なら重なる}
+  below_by_is: {is: law_rule, display: 個体はその種類の下}
+  mod_fits_from: {is: law_rule, display: 始点で限定したものの上位は、その動詞の始点の種類と重なる}
+  mod_fits_to: {is: law_rule, display: 終点で限定したものの上位は、その動詞の終点の種類と重なる}
+  mod_with_fits_from: {is: law_rule, display: 始点で限定する相手は、その動詞の終点の種類と重なる}
+  mod_with_fits_to: {is: law_rule, display: 終点で限定する相手は、その動詞の始点の種類と重なる}
+  r_named: {is: law_relation, display: 名のある}
+  named_by_domain: {is: law_rule, display: 領域を持つものは名のあるもの}
+  named_any: {is: law_rule, display: any は名のあるもの}
+  mod_with_named: {is: law_rule, display: 限定する相手は、名のあるもの}
   one_spelling: {is: law_rule, display: 同じ領域で同じ綴りの語は、どこに書かれても同じものを指す}
   below_by_step: {is: law_rule, display: 種類として上のものの下は下}
   narrow_from: {is: law_rule, display: 下位の動詞の端 from は、上位の動詞の端を狭める}
@@ -266,6 +284,7 @@ individuals:
   differ_left: {is: law_rule, display: 自分が相手の式を欠くなら、2つは違う}
   differ_right: {is: law_rule, display: 相手が自分の式を欠くなら、2つは違う}
   one_name: {is: law_rule, display: 互いに相手の式を（含意によっても）持つ組は、同じものの別の名前なので置かない}
+  one_structure: {is: law_rule, display: 式を最後まで展開して同じになる二つは、同じ名前で書く}
   specific_candidate: {is: law_rule, display: 上位の下にあり、互いに上下でない別の概念}
   qualified_by_neg: {is: law_rule, display: 否定の付いた限定}
   qualified_by_quant: {is: law_rule, display: 数量の付いた限定}
@@ -298,6 +317,7 @@ individuals:
   truth_only: {is: law_rule, display: 真偽の軸の値は true か false}
   mod_by_name: {is: law_relation, display: 修飾を名前で書いた}
   mod_content: {is: law_relation, display: 名前を付けた修飾語の中身である}
+  sig_class: {is: law_relation, display: 式を最後まで展開した類である}
   r_named_content: {is: law_relation, display: 名前のある中身である}
   named_content: {is: law_rule, display: 名前を付けた修飾語の中身には名前がある}
   named_mod_use: {is: law_rule, display: 名前のある中身は名前で書く}
@@ -451,6 +471,73 @@ facts:
   - {is: v_derive, from: below_self, to: {is: r_below, from: var1, to: var1}}
   - {is: v_assume, from: below_any, to: {is: exists, from: var1}}
   - {is: v_derive, from: below_any, to: {is: r_below, from: var1, to: any}}
+  - {is: v_assume, from: mod_new_no_with, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: mod_new_no_with, to: {is: position, from: var2, to: new}}
+  - {is: v_assume, from: mod_new_no_with, to: {is: with, from: var2, to: var3}}
+  - {is: v_require, from: mod_new_no_with, to: {is: with, from: var2, to: var3, neg: true}}
+  - {is: v_assume, from: is_from_with_concept, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: is_from_with_concept, to: {is: of, from: var2, to: is}}
+  - {is: v_assume, from: is_from_with_concept, to: {is: position, from: var2, to: from}}
+  - {is: v_assume, from: is_from_with_concept, to: {is: with, from: var2, to: var3}}
+  - {is: v_require, from: is_from_with_concept, to: {is: r_concept, from: var3}}
+  - {is: v_assume, from: two_ends_by_ends, to: {is: r_end_from, from: var1, to: var2}}
+  - {is: v_assume, from: two_ends_by_ends, to: {is: r_end_to, from: var1, to: var3}}
+  - {is: v_derive, from: two_ends_by_ends, to: {is: r_two_ends, from: var1}}
+  - {is: v_assume, from: verb_ref_with_verb_from, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: verb_ref_with_verb_from, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: verb_ref_with_verb_from, to: {is: position, from: var2, to: from}}
+  - {is: v_assume, from: verb_ref_with_verb_from, to: {is: with, from: var2, to: var4}}
+  - {is: v_assume, from: verb_ref_with_verb_from, to: {is: r_end_to, from: var3, to: var5}}
+  - {is: v_assume, from: verb_ref_with_verb_from, to: {is: r_below, from: var5, to: ontology.verb_ref}}
+  - {is: v_require, from: verb_ref_with_verb_from, to: {is: r_two_ends, from: var4}}
+  - {is: v_assume, from: verb_ref_with_verb_to, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: verb_ref_with_verb_to, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: verb_ref_with_verb_to, to: {is: position, from: var2, to: to}}
+  - {is: v_assume, from: verb_ref_with_verb_to, to: {is: with, from: var2, to: var4}}
+  - {is: v_assume, from: verb_ref_with_verb_to, to: {is: r_end_from, from: var3, to: var5}}
+  - {is: v_assume, from: verb_ref_with_verb_to, to: {is: r_below, from: var5, to: ontology.verb_ref}}
+  - {is: v_require, from: verb_ref_with_verb_to, to: {is: r_two_ends, from: var4}}
+  - {is: v_assume, from: overlap_down, to: {is: r_below, from: var1, to: var2}}
+  - {is: v_derive, from: overlap_down, to: {is: r_overlap, from: var1, to: var2}}
+  - {is: v_assume, from: overlap_up, to: {is: r_below, from: var2, to: var1}}
+  - {is: v_derive, from: overlap_up, to: {is: r_overlap, from: var1, to: var2}}
+  - {is: v_assume, from: below_by_is, to: {is: is, from: var1, to: var3}}
+  - {is: v_assume, from: below_by_is, to: {is: r_below, from: var3, to: var2}}
+  - {is: v_derive, from: below_by_is, to: {is: r_below, from: var1, to: var2}}
+  - {is: v_assume, from: mod_fits_from, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: mod_fits_from, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: mod_fits_from, to: {is: position, from: var2, to: from}}
+  - {is: v_assume, from: mod_fits_from, to: {is: extends, from: var1, to: var4}}
+  - {is: v_assume, from: mod_fits_from, to: {is: r_end_from, from: var3, to: var5}}
+  - {is: v_require, from: mod_fits_from, to: {is: r_overlap, from: var4, to: var5}}
+  - {is: v_assume, from: mod_fits_to, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: mod_fits_to, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: mod_fits_to, to: {is: position, from: var2, to: to}}
+  - {is: v_assume, from: mod_fits_to, to: {is: extends, from: var1, to: var4}}
+  - {is: v_assume, from: mod_fits_to, to: {is: r_end_to, from: var3, to: var5}}
+  - {is: v_require, from: mod_fits_to, to: {is: r_overlap, from: var4, to: var5}}
+  - {is: v_assume, from: mod_with_fits_from, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: mod_with_fits_from, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: mod_with_fits_from, to: {is: position, from: var2, to: from}}
+  - {is: v_assume, from: mod_with_fits_from, to: {is: with, from: var2, to: var4}}
+  - {is: v_assume, from: mod_with_fits_from, to: {is: r_end_to, from: var3, to: var5}}
+  - {is: v_assume, from: mod_with_fits_from, to: {is: r_below, from: var5, to: ontology.kind, neg: true}}
+  - {is: v_require, from: mod_with_fits_from, to: {is: r_overlap, from: var4, to: var5}}
+  - {is: v_assume, from: mod_with_fits_to, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: mod_with_fits_to, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: mod_with_fits_to, to: {is: position, from: var2, to: to}}
+  - {is: v_assume, from: mod_with_fits_to, to: {is: with, from: var2, to: var4}}
+  - {is: v_assume, from: mod_with_fits_to, to: {is: r_end_from, from: var3, to: var5}}
+  - {is: v_assume, from: mod_with_fits_to, to: {is: r_below, from: var5, to: ontology.kind, neg: true}}
+  - {is: v_require, from: mod_with_fits_to, to: {is: r_overlap, from: var4, to: var5}}
+  - {is: v_assume, from: mod_with_named, to: {is: mod, from: var1, to: var2}}
+  - {is: v_assume, from: mod_with_named, to: {is: of, from: var2, to: var3}}
+  - {is: v_assume, from: mod_with_named, to: {is: with, from: var2, to: var4}}
+  - {is: v_require, from: mod_with_named, to: {is: r_named, from: var4, to: var4}}
+  - {is: v_assume, from: named_by_domain, to: {is: domain, from: var1, to: var2}}
+  - {is: v_derive, from: named_by_domain, to: {is: r_named, from: var1, to: var1}}
+  - {is: v_assume, from: named_any, to: {is: with, from: var1, to: any}}
+  - {is: v_derive, from: named_any, to: {is: r_named, from: any, to: any}}
   - {is: v_assume, from: one_spelling, to: {is: r_written, from: var1, to: var2}}
   - {is: v_assume, from: one_spelling, to: {is: r_written, from: var1, to: var3}}
   - {is: v_require, from: one_spelling, to: {is: same, from: var2, to: var3}}
@@ -501,6 +588,7 @@ facts:
   - {is: v_assume, from: concept_kind, to: {is: form, from: var1, to: var3, neg: true}}
   - {is: v_assume, from: concept_kind, to: {is: holds, from: var1, to: var3, neg: true}}
   - {is: v_assume, from: concept_kind, to: {is: pre, from: var1, to: var3, neg: true}}
+  - {is: v_assume, from: concept_kind, to: {is: r_verb, from: var1, neg: true}}
   - {is: v_derive, from: concept_kind, to: {is: r_concept, from: var1}}
   - {is: v_assume, from: root_kind, to: {is: exists, from: var1}}
   - {is: v_assume, from: root_kind, to: {is: extends, from: var1, to: var2, neg: true}}
@@ -641,6 +729,9 @@ facts:
   - {is: v_derive, from: differ_right, to: {is: r_differ, from: var1, to: var2}}
   - {is: v_assume, from: one_name, to: {is: r_pair, from: var1, to: var2}}
   - {is: v_require, from: one_name, to: {is: r_differ, from: var1, to: var2}}
+  - {is: v_assume, from: one_structure, to: {is: sig_class, from: var1, to: var3}}
+  - {is: v_assume, from: one_structure, to: {is: sig_class, from: var2, to: var3}}
+  - {is: v_require, from: one_structure, to: {is: same, from: var1, to: var2}}
   - {is: v_assume, from: specific_candidate, to: {is: r_parent, from: var1, to: var3}}
   - {is: v_assume, from: specific_candidate, to: {is: r_ancestor, from: var2, to: var3}}
   - {is: v_assume, from: specific_candidate, to: {is: r_concept, from: var1}}

@@ -10,6 +10,7 @@ nodes:
   lang_dec_withdrawn: {display: 言語の取り下げた決定, extends: exp.dec_withdrawn, mod: is_from_lang_decision}
   v_not_depend: {display: に依存しない, extends: v_immune, from: continuant, to: continuant, opposite: v_depend}
   type_checker: {display: 型検査器, extends: artifact, mod: refer_from_laws}
+  sequence_domain: {display: 過程について述べる領域, extends: syntax.domain, mod: {of: [v_refer, from], with: process}}
   previous_checker: {display: 前の版の型検査器, extends: type_checker, mod: {of: [v_come_after, to], with: type_checker}}
   executed_language: {display: 実行器が実行する言語, extends: language, mod: {of: [v_depend, from], with: runtime.executor}}
   steps_definition: {display: ステップの列へ述べる定義, extends: definition, mod: runtime.refer_from_steps}
@@ -231,8 +232,19 @@ individuals:
   o_sys_rdat_new: {is: exp.observation}
   h_rel_diff_by_added_terms: {is: exp.hyp_refuted}
   b_rel_diff_by_added_terms: {is: exp.item_done}
-  h_rule_role_key_apart_from_state: {is: exp.hyp_untested}
-  b_rule_role_key_apart_from_state: {is: exp.item_queued}
+  h_rule_role_key_apart_from_state: {is: exp.hyp_refuted}
+  b_rule_role_key_apart_from_state: {is: exp.item_done}
+  o_sys_rrk_rel: {is: exp.observation}
+  o_sys_rrk_errors: {is: exp.observation}
+  o_sys_rrk_ec: {is: exp.observation}
+  o_sys_rrk_laws: {is: exp.observation}
+  o_sys_rrk_runtime: {is: exp.observation}
+  o_sys_rrk_worlds: {is: exp.observation}
+  o_sys_rrk_control: {is: exp.observation}
+  o_sys_rrk_rel_all: {is: exp.observation}
+  o_sys_rrk_pre_nodes: {is: exp.observation}
+  h_verb_by_post: {is: exp.hyp_untested}
+  b_verb_by_post: {is: exp.item_queued}
   h_layers_unhardcode: {is: exp.hyp_refuted}
   b_layers_unhardcode: {is: exp.item_done}
   h_concept_bounds_model_state: {is: exp.hyp_untested}
@@ -269,8 +281,38 @@ individuals:
   b_identifier_by_expansion: {is: exp.item_done}
   h_identifier_by_bisimulation: {is: exp.hyp_refuted}
   b_identifier_by_bisimulation: {is: exp.item_done}
-  h_identifier_by_genus_differentia: {is: exp.hyp_untested}
-  b_identifier_by_genus_differentia: {is: exp.item_queued}
+  h_identifier_by_genus_differentia: {is: exp.hyp_refuted}
+  b_identifier_by_genus_differentia: {is: exp.item_done}
+  h_same_by_structure: {is: exp.hyp_supported}
+  b_same_by_structure: {is: exp.item_done}
+  h_rewrite_same_by_structure: {is: exp.hyp_untested}
+  b_rewrite_same_by_structure: {is: exp.item_queued}
+  h_identifier_unique_by_law: {is: exp.hyp_supported}
+  b_identifier_unique_by_law: {is: exp.item_done}
+  h_sig_class_by_rules: {is: exp.hyp_untested}
+  b_sig_class_by_rules: {is: exp.item_queued}
+  h_display_refers_many_expressions: {is: exp.hyp_untested}
+  b_display_refers_many_expressions: {is: exp.item_queued}
+  h_polysemy_as_genus: {is: exp.hyp_untested}
+  b_polysemy_as_genus: {is: exp.item_queued}
+  h_identifier_unique_within_domain: {is: exp.hyp_untested}
+  b_identifier_unique_within_domain: {is: exp.item_queued}
+  h_identifier_by_residue_differentia: {is: exp.hyp_refuted}
+  b_identifier_by_residue_differentia: {is: exp.item_done}
+  h_identifier_by_verb_holds: {is: exp.hyp_supported}
+  b_identifier_by_verb_holds: {is: exp.item_done}
+  h_identifier_by_genus_chain: {is: exp.hyp_untested}
+  b_identifier_by_genus_chain: {is: exp.item_queued}
+  h_sequence_by_current_order: {is: exp.hyp_untested}
+  b_sequence_by_current_order: {is: exp.item_queued}
+  h_dangling_by_append_only_declaration: {is: exp.hyp_refuted}
+  b_dangling_by_append_only_declaration: {is: exp.item_done}
+  h_dangling_by_undeclared_new: {is: exp.hyp_supported}
+  b_dangling_by_undeclared_new: {is: exp.item_done}
+  h_freeze_scope_after_new_declared: {is: exp.hyp_supported}
+  b_freeze_scope_after_new_declared: {is: exp.item_done}
+  h_identifier_free_of_declaration: {is: exp.hyp_supported}
+  b_identifier_free_of_declaration: {is: exp.item_done}
   h_rule_roles_read_by_frame: {is: exp.hyp_refuted}
   b_rule_roles_read_by_frame: {is: exp.item_done}
   h_always_admits_positions: {is: exp.hyp_untested}
@@ -365,6 +407,42 @@ individuals:
   o_sys_declaration_steps_ok: {is: exp.observation}
   o_sys_declaration_states_same: {is: exp.observation}
   o_sys_declaration_dangling: {is: exp.observation}
+  o_sys_dff_removal: {is: exp.observation}
+  o_sys_dff_c_errors: {is: exp.observation}
+  o_sys_dff_b_errors: {is: exp.observation}
+  o_sys_dff_c_dangling: {is: exp.observation}
+  o_sys_dff_b_dangling: {is: exp.observation}
+  o_sys_dff_rebirth: {is: exp.observation}
+  o_sys_dff_b_stale: {is: exp.observation}
+  o_sys_dff_c_stale: {is: exp.observation}
+  o_sys_dff2_removal: {is: exp.observation}
+  o_sys_dff2_rebirth: {is: exp.observation}
+  o_sys_dff2_other_errors: {is: exp.observation}
+  o_sys_dff2_once: {is: exp.observation}
+  o_sys_dff2_stale: {is: exp.observation}
+  o_sys_dff2_b_stale: {is: exp.observation}
+  o_sys_dff2_never: {is: exp.observation}
+  o_sys_dff2_never_other: {is: exp.observation}
+  o_sys_fsn_removal: {is: exp.observation}
+  o_sys_fsn_rebirth: {is: exp.observation}
+  o_sys_fsn_iii: {is: exp.observation}
+  o_sys_fsn_ii: {is: exp.observation}
+  o_sys_fsn_step_err: {is: exp.observation}
+  o_sys_fsn_once: {is: exp.observation}
+  o_sys_fsn_stale: {is: exp.observation}
+  o_sys_fsn_never: {is: exp.observation}
+  o_sys_fsn_b_stale: {is: exp.observation}
+  o_sys_ifd_exists0: {is: exp.observation}
+  o_sys_ifd_merged0: {is: exp.observation}
+  o_sys_ifd_split0: {is: exp.observation}
+  o_sys_ifd_exists1: {is: exp.observation}
+  o_sys_ifd_merged1: {is: exp.observation}
+  o_sys_ifd_split1: {is: exp.observation}
+  o_sys_igd_classes_p: {is: exp.observation}
+  o_sys_igd_classes_g: {is: exp.observation}
+  o_sys_igd_merged: {is: exp.observation}
+  o_sys_igd_merged_nodes: {is: exp.observation}
+  o_sys_igd_split: {is: exp.observation}
   o_sys_declaration_never_halts: {is: exp.observation}
   o_sys_cycles_positive: {is: exp.observation}
   o_sys_cycles_mostly_one_relation: {is: exp.observation}
@@ -664,6 +742,23 @@ individuals:
   o_sys_bisim_collide_nodes: {is: exp.observation}
   o_sys_bisim_rounds: {is: exp.observation}
   o_sys_bisim_base_passes: {is: exp.observation}
+  o_sys_rd_before_collide: {is: exp.observation}
+  o_sys_rd_after_collide: {is: exp.observation}
+  o_sys_rd_after_errors: {is: exp.observation}
+  o_sys_vh_before_collide: {is: exp.observation}
+  o_sys_vh_after_collide: {is: exp.observation}
+  o_sys_vh_after_errors: {is: exp.observation}
+  o_sys_sbs_d0_name: {is: exp.observation}
+  o_sys_sbs_d0_struct: {is: exp.observation}
+  o_sys_sbs_d1_name: {is: exp.observation}
+  o_sys_sbs_d1_struct: {is: exp.observation}
+  o_sys_sbs_d1_false: {is: exp.observation}
+  o_sys_iul_base_errors: {is: exp.observation}
+  o_sys_iul_d0_caught: {is: exp.observation}
+  o_sys_iul_d1_caught: {is: exp.observation}
+  o_sys_iul_d1_verbs: {is: exp.observation}
+  o_sys_iul_d1_false: {is: exp.observation}
+  o_sys_iul_d1_name: {is: exp.observation}
   o_sys_roles_frame_passes: {is: exp.observation}
   o_sys_roles_frame_passes_ec: {is: exp.observation}
   o_sys_roles_frame_read_back: {is: exp.observation}
@@ -1359,6 +1454,19 @@ facts:
   - {is: v_refer, from: h_rule_role_key_apart_from_state, to: {is: v_not_depend, from: syntax.law_rule, to: [syntax.pre, syntax.post]}}
   - {is: exp.v_check, from: b_rule_role_key_apart_from_state, to: h_rule_role_key_apart_from_state}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_rule_role_key_apart_from_state}
+  - {is: v_refer, from: o_sys_rrk_rel, to: {is: v_level, from: sys_rule_role_key_apart.K_rel_same_A.mean_value, to: 0.0}}
+  - {is: exp.v_contradict, from: o_sys_rrk_rel, to: h_rule_role_key_apart_from_state}
+  - {is: v_refer, from: o_sys_rrk_errors, to: {is: v_level, from: sys_rule_role_key_apart.K_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_rrk_ec, to: {is: v_level, from: sys_rule_role_key_apart.K_ec_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_rrk_laws, to: {is: v_level, from: sys_rule_role_key_apart.K_laws_same_A.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_sys_rrk_runtime, to: {is: v_level, from: sys_rule_role_key_apart.K_runtime_out_same_A.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_sys_rrk_worlds, to: {is: v_level, from: sys_rule_role_key_apart.K_worlds_out_same_A.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_sys_rrk_control, to: {is: v_level, from: sys_rule_role_key_apart.control_differs.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_sys_rrk_rel_all, to: {is: v_level, from: sys_rule_role_key_apart.K_rel_all_same_A.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_rrk_pre_nodes, to: {is: v_level, from: sys_rule_role_key_apart.K_n_pre_nodes.mean_value, to: 0.0}}
+  - {is: v_refer, from: h_verb_by_post, to: {is: v_depend, from: concept_by_law, to: [syntax.pre, syntax.post, syntax.holds, syntax.extends]}}
+  - {is: exp.v_check, from: b_verb_by_post, to: h_verb_by_post}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_verb_by_post}
   - {is: v_refer, from: h_layers_unhardcode, to: {is: v_not_depend, from: type_checker, to: name_choice}}
   - {is: v_refer, from: h_layers_unhardcode, to: {is: v_depend, from: type_checker, to: [layer_placement, signature_class]}}
   - {is: exp.v_check, from: b_layers_unhardcode, to: h_layers_unhardcode}
@@ -1399,6 +1507,40 @@ facts:
   - {is: v_refer, from: h_identifier_by_genus_differentia, to: {is: v_depend, from: syntax.identifier, to: [syntax.extends, syntax.mod, syntax.holds, syntax.from, syntax.to]}}
   - {is: exp.v_check, from: b_identifier_by_genus_differentia, to: h_identifier_by_genus_differentia}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_by_genus_differentia}
+  - {is: v_refer, from: h_same_by_structure, to: {is: v_not_depend, from: ontology.same, to: name_choice}}
+  - {is: v_refer, from: h_same_by_structure, to: {is: v_depend, from: ontology.same, to: signature_class}}
+  - {is: exp.v_check, from: b_same_by_structure, to: h_same_by_structure}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_same_by_structure}
+  - {is: v_refer, from: h_rewrite_same_by_structure, to: {is: v_depend, from: steps_definition, to: ontology.same}}
+  - {is: v_refer, from: h_rewrite_same_by_structure, to: {is: v_not_depend, from: steps_definition, to: name_choice}}
+  - {is: exp.v_check, from: b_rewrite_same_by_structure, to: h_rewrite_same_by_structure}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_rewrite_same_by_structure}
+  - {is: v_refer, from: h_identifier_unique_by_law, to: {is: v_not_depend, from: syntax.identifier, to: name_choice}}
+  - {is: v_refer, from: h_identifier_unique_by_law, to: {is: v_depend, from: syntax.identifier, to: syntax.law_rule}}
+  - {is: exp.v_check, from: b_identifier_unique_by_law, to: h_identifier_unique_by_law}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_identifier_unique_by_law}
+  - {is: v_refer, from: h_sig_class_by_rules, to: {is: v_depend, from: signature_class, to: syntax.law_rule}}
+  - {is: v_refer, from: h_sig_class_by_rules, to: {is: v_not_depend, from: signature_class, to: type_checker}}
+  - {is: exp.v_check, from: b_sig_class_by_rules, to: h_sig_class_by_rules}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_sig_class_by_rules}
+  - {is: v_refer, from: h_display_refers_many_expressions, to: {is: v_refer, from: syntax.display, to: syntax.concept_expression, at: {count: {gt: 1}}}}
+  - {is: exp.v_check, from: b_display_refers_many_expressions, to: h_display_refers_many_expressions}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_display_refers_many_expressions}
+  - {is: v_refer, from: h_polysemy_as_genus, to: {is: v_refer, from: syntax.display, to: syntax.extends}}
+  - {is: exp.v_check, from: b_polysemy_as_genus, to: h_polysemy_as_genus}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_polysemy_as_genus}
+  - {is: v_refer, from: h_identifier_unique_within_domain, to: {is: ontology.v_rely, from: syntax.identifier, to: syntax.domain}}
+  - {is: exp.v_check, from: b_identifier_unique_within_domain, to: h_identifier_unique_within_domain}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_unique_within_domain}
+  - {is: v_refer, from: h_identifier_by_residue_differentia, to: {is: v_depend, from: syntax.identifier, to: [signature_class, syntax.mod]}}
+  - {is: exp.v_check, from: b_identifier_by_residue_differentia, to: h_identifier_by_residue_differentia}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_by_residue_differentia}
+  - {is: v_refer, from: h_identifier_by_verb_holds, to: {is: v_depend, from: syntax.identifier, to: [signature_class, syntax.holds]}}
+  - {is: exp.v_check, from: b_identifier_by_verb_holds, to: h_identifier_by_verb_holds}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_by_verb_holds}
+  - {is: v_refer, from: h_identifier_by_genus_chain, to: {is: v_depend, from: syntax.identifier, to: [signature_class, syntax.extends]}}
+  - {is: exp.v_check, from: b_identifier_by_genus_chain, to: h_identifier_by_genus_chain}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_by_genus_chain}
   - {is: v_refer, from: h_appear_root, to: {is: v_depend, from: signature_class, to: syntax.pre}}
   - {is: exp.v_check, from: b_appear_root, to: h_appear_root}
   - {is: v_refer, from: o_sys_appear_root_pre_decides, to: {is: v_level, from: sys_appear_root.pre_eq_pair.mean_value, to: 1.0}}
@@ -1473,6 +1615,34 @@ facts:
   - {is: v_refer, from: o_sys_bisim_rounds, to: {is: v_level, from: sys_identifier_bisimulation.n_rounds.mean_value, to: 5.0}}
   - {is: v_refer, from: o_sys_bisim_base_passes, to: {is: v_level, from: sys_identifier_bisimulation.base_errors.mean_value, to: 0.0}}
   - {is: exp.v_contradict, from: o_sys_bisim_not_predicted, to: h_identifier_by_bisimulation}
+  - {is: v_refer, from: o_sys_rd_before_collide, to: {is: v_level, from: sys_identifier_residue_differentia_before.n_collide_class.mean_value, to: 2.0}}
+  - {is: v_refer, from: o_sys_rd_after_collide, to: {is: v_level, from: sys_identifier_residue_differentia_after.n_collide_class.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_rd_after_errors, to: {is: v_level, from: sys_identifier_residue_differentia_after.base_errors.mean_value, to: 6.0}}
+  - {is: exp.v_contradict, from: o_sys_rd_after_errors, to: h_identifier_by_residue_differentia}
+  - {is: v_refer, from: o_sys_vh_before_collide, to: {is: v_level, from: sys_identifier_by_verb_holds_before.n_collide_class.mean_value, to: 2.0}}
+  - {is: v_refer, from: o_sys_vh_after_collide, to: {is: v_level, from: sys_identifier_by_verb_holds_after.n_collide_class.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_vh_after_errors, to: {is: v_level, from: sys_identifier_by_verb_holds_after.base_errors.mean_value, to: 0.0}}
+  - {is: exp.v_support, from: o_sys_vh_after_collide, to: h_identifier_by_verb_holds}
+  - {is: exp.v_support, from: o_sys_vh_after_errors, to: h_identifier_by_verb_holds}
+  - {is: v_refer, from: o_sys_sbs_d0_name, to: {is: v_level, from: sys_same_by_structure_d0.name_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_sbs_d0_struct, to: {is: v_level, from: sys_same_by_structure_d0.struct_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_sbs_d1_name, to: {is: v_level, from: sys_same_by_structure_d1.name_caught.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_sbs_d1_struct, to: {is: v_level, from: sys_same_by_structure_d1.struct_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_sbs_d1_false, to: {is: v_level, from: sys_same_by_structure_d1.struct_false.mean_value, to: 0.0}}
+  - {is: exp.v_support, from: o_sys_sbs_d1_name, to: h_same_by_structure}
+  - {is: exp.v_support, from: o_sys_sbs_d1_struct, to: h_same_by_structure}
+  - {is: exp.v_support, from: o_sys_sbs_d1_false, to: h_same_by_structure}
+  - {is: v_refer, from: o_sys_iul_base_errors, to: {is: v_level, from: sys_identifier_unique_by_law_base.base_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_iul_d0_caught, to: {is: v_level, from: sys_identifier_unique_by_law_d0.law_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_iul_d1_caught, to: {is: v_level, from: sys_identifier_unique_by_law_d1.law_caught.mean_value, to: 37.0}}
+  - {is: v_refer, from: o_sys_iul_d1_verbs, to: {is: v_level, from: sys_identifier_unique_by_law_d1.law_caught_verbs.mean_value, to: 16.0}}
+  - {is: v_refer, from: o_sys_iul_d1_false, to: {is: v_level, from: sys_identifier_unique_by_law_d1.law_false.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_sys_iul_d1_name, to: {is: v_level, from: sys_identifier_unique_by_law_d1.name_caught.mean_value, to: 0.0}}
+  - {is: exp.v_support, from: o_sys_iul_base_errors, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d0_caught, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d1_caught, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d1_verbs, to: h_identifier_unique_by_law}
+  - {is: exp.v_support, from: o_sys_iul_d1_false, to: h_identifier_unique_by_law}
   - {is: v_refer, from: o_sys_roles_frame_passes, to: {is: v_level, from: sys_rule_roles_by_frame.errors.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_roles_frame_passes_ec, to: {is: v_level, from: sys_rule_roles_by_frame.ec_errors.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_roles_frame_read_back, to: {is: v_level, from: sys_rule_roles_by_frame.role_match.mean_value, to: 3.0}}
@@ -2460,6 +2630,59 @@ facts:
   - {is: v_refer, from: o_sys_declaration_dangling, to: {is: v_come_after, from: sys_declaration.dangling.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_declaration_never_halts, to: {is: v_come_after, from: sys_declaration.b_fresh_applicable.mean_value, to: 0.0}}
   - {is: v_contradict, from: o_sys_declaration_dangling, to: h_open_declaration}
+  - {is: v_refer, from: o_sys_dff_removal, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_walks_with_removal.mean_value, to: 10}}
+  - {is: v_refer, from: o_sys_dff_c_errors, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_c_error_steps.mean_value, to: 50}}
+  - {is: v_refer, from: o_sys_dff_b_errors, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_b_error_steps.mean_value, to: 54}}
+  - {is: v_refer, from: o_sys_dff_c_dangling, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_c_dangling_max.mean_value, to: 5}}
+  - {is: v_refer, from: o_sys_dff_b_dangling, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_b_dangling_walks.mean_value, to: 161}}
+  - {is: v_refer, from: o_sys_dff_rebirth, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_walks_with_rebirth.mean_value, to: 76}}
+  - {is: v_refer, from: o_sys_dff_b_stale, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_b_stale_walks.mean_value, to: 28}}
+  - {is: v_refer, from: o_sys_dff_c_stale, to: {is: v_level, from: sys_declaration_follows_freeze.summary.B_c_stale_walks.mean_value, to: 27}}
+  - {is: v_refer, from: o_sys_dff2_removal, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.walks_with_removal.mean_value, to: 222}}
+  - {is: v_refer, from: o_sys_dff2_rebirth, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.walks_with_rebirth.mean_value, to: 181}}
+  - {is: v_refer, from: o_sys_dff2_other_errors, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.c_other_errors.mean_value, to: 42}}
+  - {is: exp.v_contradict, from: o_sys_dff2_other_errors, to: h_dangling_by_append_only_declaration}
+  - {is: v_refer, from: o_sys_dff2_once, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.c_once_max.mean_value, to: 3}}
+  - {is: exp.v_contradict, from: o_sys_dff2_once, to: h_dangling_by_append_only_declaration}
+  - {is: v_refer, from: o_sys_dff2_stale, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.c_stale_max.mean_value, to: 2}}
+  - {is: exp.v_contradict, from: o_sys_dff2_stale, to: h_dangling_by_append_only_declaration}
+  - {is: v_refer, from: o_sys_dff2_b_stale, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.b_stale_walks.mean_value, to: 152}}
+  - {is: v_refer, from: o_sys_dff2_never, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.c_never_facts.mean_value, to: 423}}
+  - {is: exp.v_support, from: o_sys_dff2_never, to: h_dangling_by_undeclared_new}
+  - {is: v_refer, from: o_sys_dff2_never_other, to: {is: v_level, from: sys_declaration_follows_freeze_v2.summary.c_never_by_other_verb.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_dff2_never_other, to: h_dangling_by_undeclared_new}
+  - {is: v_refer, from: o_sys_fsn_removal, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.walks_with_removal.mean_value, to: 244}}
+  - {is: v_refer, from: o_sys_fsn_rebirth, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.walks_with_rebirth.mean_value, to: 206}}
+  - {is: v_refer, from: o_sys_fsn_iii, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.cand_iii.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_fsn_iii, to: h_freeze_scope_after_new_declared}
+  - {is: v_refer, from: o_sys_fsn_ii, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.cand_ii.mean_value, to: 976}}
+  - {is: v_refer, from: o_sys_fsn_step_err, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.c_step_errors.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_fsn_step_err, to: h_freeze_scope_after_new_declared}
+  - {is: v_refer, from: o_sys_fsn_once, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.c_once_max.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_fsn_once, to: h_freeze_scope_after_new_declared}
+  - {is: v_refer, from: o_sys_fsn_stale, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.c_stale_max.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_fsn_stale, to: h_freeze_scope_after_new_declared}
+  - {is: v_refer, from: o_sys_fsn_never, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.c_never_facts.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_fsn_never, to: h_freeze_scope_after_new_declared}
+  - {is: v_refer, from: o_sys_fsn_b_stale, to: {is: v_level, from: sys_freeze_scope_after_new_declared.summary.b_stale_walks.mean_value, to: 206}}
+  - {is: v_refer, from: o_sys_ifd_exists0, to: {is: v_level, from: sys_identifier_free_of_declaration.summary.W0_n_with_exists.mean_value, to: 13}}
+  - {is: v_refer, from: o_sys_ifd_merged0, to: {is: v_level, from: sys_identifier_free_of_declaration.summary.W0_n_merged.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_ifd_merged0, to: h_identifier_free_of_declaration}
+  - {is: v_refer, from: o_sys_ifd_split0, to: {is: v_level, from: sys_identifier_free_of_declaration.summary.W0_n_split.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_ifd_split0, to: h_identifier_free_of_declaration}
+  - {is: v_refer, from: o_sys_ifd_exists1, to: {is: v_level, from: sys_identifier_free_of_declaration.summary.W1_n_with_exists.mean_value, to: 22}}
+  - {is: v_refer, from: o_sys_ifd_merged1, to: {is: v_level, from: sys_identifier_free_of_declaration.summary.W1_n_merged.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_ifd_merged1, to: h_identifier_free_of_declaration}
+  - {is: v_refer, from: o_sys_ifd_split1, to: {is: v_level, from: sys_identifier_free_of_declaration.summary.W1_n_split.mean_value, to: 0}}
+  - {is: exp.v_support, from: o_sys_ifd_split1, to: h_identifier_free_of_declaration}
+  - {is: v_refer, from: o_sys_igd_classes_p, to: {is: v_level, from: sys_identifier_by_genus_differentia.summary.n_classes_P.mean_value, to: 793}}
+  - {is: v_refer, from: o_sys_igd_classes_g, to: {is: v_level, from: sys_identifier_by_genus_differentia.summary.n_classes_G.mean_value, to: 712}}
+  - {is: exp.v_contradict, from: o_sys_igd_classes_g, to: h_identifier_by_genus_differentia}
+  - {is: v_refer, from: o_sys_igd_merged, to: {is: v_level, from: sys_identifier_by_genus_differentia.summary.n_merged.mean_value, to: 775}}
+  - {is: exp.v_contradict, from: o_sys_igd_merged, to: h_identifier_by_genus_differentia}
+  - {is: v_refer, from: o_sys_igd_merged_nodes, to: {is: v_level, from: sys_identifier_by_genus_differentia.summary.n_merged_nodes.mean_value, to: 107}}
+  - {is: exp.v_contradict, from: o_sys_igd_merged_nodes, to: h_identifier_by_genus_differentia}
+  - {is: v_refer, from: o_sys_igd_split, to: {is: v_level, from: sys_identifier_by_genus_differentia.summary.n_split.mean_value, to: 0}}
   - {is: v_refer, from: o_sys_quant_with_qual, to: {is: v_level, from: sys_quadrants.quant_alone.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_rel_disjoint, to: {is: v_level, from: sys_quadrants.rel_mixed.mean_value, to: 0.0}}
   - {is: v_refer, from: o_sys_unplaced_neg_only, to: {is: v_level, from: sys_quadrants.none_other.mean_value, to: 0.0}}
@@ -2482,6 +2705,21 @@ facts:
   - {is: v_refer, from: o_sys_soundness_mods_aligned, to: {is: v_come_after, from: sys_soundness.mod_unpaired_changed.mean_value, to: sys_soundness.mod_paired_changed.mean_value}}
   - {is: v_support, from: o_sys_soundness_unpaired_above, to: h_symmetry_soundness}
   - {is: v_contradict, from: o_sys_soundness_not_significant, to: h_symmetry_soundness}
+  - {is: v_refer, from: h_sequence_by_current_order, to: {is: v_refer, from: sequence_domain, to: [v_come_after, v_stage, syntax.pre, syntax.post]}}
+  - {is: exp.v_check, from: b_sequence_by_current_order, to: h_sequence_by_current_order}
+  - {is: exp.v_ground, from: d_sig_come_after_from, to: h_sequence_by_current_order}
+  - {is: v_refer, from: h_dangling_by_append_only_declaration, to: {is: v_refer, from: declared_scope, to: std.v_freeze}}
+  - {is: exp.v_check, from: b_dangling_by_append_only_declaration, to: h_dangling_by_append_only_declaration}
+  - {is: v_refer, from: h_dangling_by_undeclared_new, to: {is: v_depend, from: declared_scope, to: [syntax.new, syntax.post]}}
+  - {is: exp.v_check, from: b_dangling_by_undeclared_new, to: h_dangling_by_undeclared_new}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_dangling_by_undeclared_new}
+  - {is: v_refer, from: h_freeze_scope_after_new_declared, to: {is: v_refer, from: declared_scope, to: std.v_freeze}}
+  - {is: v_refer, from: h_freeze_scope_after_new_declared, to: {is: v_depend, from: declared_scope, to: [syntax.new, syntax.post]}}
+  - {is: exp.v_check, from: b_freeze_scope_after_new_declared, to: h_freeze_scope_after_new_declared}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_freeze_scope_after_new_declared}
+  - {is: v_refer, from: h_identifier_free_of_declaration, to: {is: v_not_depend, from: syntax.identifier, to: declared_scope}}
+  - {is: exp.v_check, from: b_identifier_free_of_declaration, to: h_identifier_free_of_declaration}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_identifier_free_of_declaration}
   - {is: v_refer, from: h_rule_roles_read_by_frame, to: {is: v_depend, from: type_checker, to: [syntax.pre, syntax.post, syntax.always, syntax.law_relation]}}
   - {is: exp.v_check, from: b_rule_roles_read_by_frame, to: h_rule_roles_read_by_frame}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_rule_roles_read_by_frame}

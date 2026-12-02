@@ -130,6 +130,7 @@ def q_node(n, dom):
 
 
 RULE_VERBS = ("v_assume", "v_derive", "v_require")
+RULE_ROLE = {}
 # 型検査が名前で読む語（文法の節ごと）。syntax の grammar の同じ節と等しいことを確かめる（翻訳する側が知っている語は、文法に書かれている）
 KEYWORDS = {"laws": {"law_rule", "law_given"}, "rule_word": set(RULE_VERBS) | {"v_govern", "variable", "law_relation"},
             "use_word": {"v_use", "v_presume"}, "world": {"world", "closed_world"}}
@@ -148,7 +149,7 @@ def q_fact(f, dom, V=()):
         return f
     f = dict(f)
     f["is"] = qw(f.get("is"), dom)
-    rule = short(f["is"]) in RULE_VERBS
+    rule = short(f["is"]) in RULE_ROLE
     for k in ("from", "to", "new"):
         x = f.get(k)
         if isinstance(x, dict):
@@ -272,6 +273,17 @@ def load(name):
     for _, D in libs:
         LOCALS[D["domain"]], USES[D["domain"]] = set(D.get("nodes") or {}), uses_in(D, D["domain"])
     _SCOPES.clear()
+    global RULE_ROLE
+    RULE_ROLE = {}
+    for _f, _D in [(name, A)] + libs:
+        if _D.get("domain") != "syntax":
+            continue
+        for _nid, _n in (_D.get("nodes") or {}).items():
+            if isinstance(_n, dict) and _n.get("from") == "law_rule":
+                _has = frozenset(k for k in ("pre", "post", "holds") if _n.get(k))
+                _r = {frozenset({"pre"}): "assume", frozenset({"post"}): "derive", frozenset({"holds"}): "require"}.get(_has)
+                if _r:
+                    RULE_ROLE[_nid] = _r
     O = {"base": {}, "axes": {}, "nodes": {}, "individuals": {}, "facts": [],
          "grammar": {}, "runtime": {}, "_idom": {}}
     V = {i for _, D in [(name, A)] + libs for i, x in (D.get("individuals") or {}).items() if short(x.get("is")) == "variable"}
@@ -313,7 +325,7 @@ def core_sections(O):
     O["domains"] = {i: {"display": x.get("display"), "uses": []} for i, x in I.items() if short(x.get("is")) == "domain"}
     O["laws"] = {i: {"kind": short(x["is"]), "display": x.get("display"), "assume": [], "derive": [], "require": [], "govern": []}
                  for i, x in I.items() if short(x.get("is")) in kinds}
-    key = {"v_assume": "assume", "v_derive": "derive", "v_require": "require", "v_govern": "govern"}
+    key = {**RULE_ROLE, "v_govern": "govern"}
     for f in F:
         if not isinstance(f, dict):
             continue
@@ -577,6 +589,31 @@ def compile_atoms(atoms):
     return sorted(out, key=lambda a: 0 if a[0] is False else 1)
 
 
+def sig_classes(N):
+    """ノードを、表示語と注釈を落とした式を最後まで展開して、類に分ける（分割の細分）。
+    類の番号は式の正規形の並びで決まり、名前に依らない。{ノード: 類の番号} を返す。"""
+    drop = ("display", "gloss")
+    cls = {q: 0 for q in N}
+
+    def canon(x):
+        if isinstance(x, str):
+            return f"<{cls[x]}>" if x in N else json.dumps(x, ensure_ascii=False)
+        if isinstance(x, dict):
+            return "{" + ",".join(f"{json.dumps(k)}:{canon(v)}" for k, v in sorted(x.items())) + "}"
+        if isinstance(x, list):
+            return "[" + ",".join(sorted(canon(v) for v in x)) + "]"
+        return json.dumps(x, default=str)
+
+    n = 1
+    while True:
+        keys = {q: (cls[q], canon({k: v for k, v in N[q].items() if k not in drop})) for q in N}
+        ids = {k: i for i, k in enumerate(sorted(set(keys.values())))}
+        cls = {q: ids[keys[q]] for q in N}
+        if len(ids) == n:
+            return cls
+        n = len(ids)
+
+
 def matches(atoms, F, V, b=None):
     """前提の並びを満たす束縛を挙げる。肯定の前提を先に、否定の前提をあとに見る。
     否定の前提は、書かれていない（導かれていない）こと。束縛されていない変数は「どれでも」と読む。same は名前が同じこと。"""
@@ -728,7 +765,7 @@ class Ontology:
         self.v_relate = one("関係づける（在るものどうしの動詞）", [x for x in under_o if N[x].get("from") == "any" and N[x].get("to") == "any"
                                                    and sorted(atoms(x)) == [("exists", "from", None, False), ("exists", "to", None, False)]])
         self.v_is = one("属する", [x for x, n in N.items() if n.get("extends") == self.v_relate and "to" in n and "holds" not in n])
-        self.v_depend = one("依存する", [x for x in under_o if atoms(x) == [("depend", "from", "to", False)]
+        self.v_depend = one("依存する", [x for x in N if atoms(x) == [("depend", "from", "to", False)]
                                        and N[x].get("from") == self.top_c and N[x].get("to") == self.top_c])
         self.sdc = one("特定依存持続体", [x for x in N if any(m.get("of") == [self.v_depend, "from"] and (m.get("at") or {}).get("count") == 1
                                                          and not m.get("neg") and "with" not in m for m in mods(x))])
@@ -993,6 +1030,8 @@ class Ontology:
             add("of", t, "syntax.v_collect")
             add("from", t, c)
             add("to", t, k)
+        for nid, c in sig_classes(self.N).items():   # 式を最後まで展開した類（法則 one_structure が読む）
+            add("sig_class", nid, f"class {c}")
         for i in self.I:
             if isinstance(self.I[i], str):
                 add("is", i, self.I[i])
@@ -1273,20 +1312,6 @@ class Ontology:
                 if not spot:
                     continue
                 verb, pos = spot
-                if not self.overlaps(self.spot_type(verb, pos), n["extends"]) and not self.overlaps(n["extends"], self.spot_type(verb, pos)):
-                    err(f"{where}: {n['extends']} は {verb} の {pos}（{self.spot_type(verb, pos)}）に来られない")
-                if "with" in m:
-                    other = {"from": "to", "to": "from"}.get(pos)
-                    if other is None:
-                        err(f"{where}: 位置 new には with を付けられない")
-                    elif verb == self.v_is and other == "to":   # 「属する」の終点は、種類そのもの（その成員ではない）
-                        if m["with"] not in N or not self.is_concept(m["with"]):
-                            err(f"{where}: {m['with']} は種類でない")
-                    elif self.is_a(self.end(verb, other), self.verb_ref):   # 動詞を受け取る位置: 来るのは動詞そのもの
-                        if not self.is_verb(m["with"]):
-                            err(f"{where}: {m['with']} は動詞でない。{verb} の {other} は動詞を受け取る")
-                    elif (m["with"] not in N and m["with"] not in self.I) or not self.overlaps(m["with"], self.end(verb, other)):
-                        err(f"{where}: {m['with']} は {verb} の {other}（{self.end(verb, other)}）に来られない")
                 if set(m) - set(self.G["mod"]):
                     err(f"{where}: 語 {set(m) - set(self.G['mod'])} が、grammar.mod に書かれていない")
                 if m.get("quant") is not None and m["quant"] not in self.G["logic"]:
