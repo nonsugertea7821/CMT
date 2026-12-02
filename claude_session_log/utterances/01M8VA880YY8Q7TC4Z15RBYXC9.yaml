@@ -1,0 +1,41 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T12:04:15.518Z（UTC）
+individuals:
+  01M8VA880YY8Q7TC4Z15RBYXC9:
+    is: model_utterance
+    display: 発言 6659
+    val:
+      order: 6659
+      text: |
+        考え直しました。前の対応には、取り違えが2つありました。`self` を「すべての概念に共通する、書かれない主語」と読み直すと、CSCL は記述論理（概念を変数なしで書く論理）とほぼ同じ形になります。そこから組み直しました。
+
+        | CSCL | 記述論理 | 圏論 |
+        |---|---|---|
+        | self | 一階の論理に訳したときの暗黙の変数 x | 概念の土台になる対象 |
+        | ノード（概念） | 概念（x についての述語） | self の部分対象 |
+        | extends | 包摂（⊑） | 部分対象の包含 |
+        | 限定 mod | ∃R.C（R でつながる C がある） | 関係に沿った ∃（引き戻しの左随伴） |
+        | 基礎の関係 | 原子の役割（二項関係） | 関係 |
+        | any・same | ⊤・等号 | 最大の部分対象・対角 |
+        | part と after の推移、after の非対称 | SROIQ の役割の公理で書ける | — |
+        | part の反対称、exists の法則 | SROIQ の外（等号と自由論理が要る） | — |
+
+        **取り違えていた2つ**
+        - **真偽と part:** 圏論で「部分」に当たるのは概念どうしの包含、つまり extends でした。ontology の part は個体どうしの部分なので別物です。仮説を「真偽の値は extends の包含を分類する」（h_truth_classifies_concepts）に差し替えました。
+        - **refer と関手:** refer は基礎の関係の一つにすぎず、構造を保つ写し（関手）ではありません。関手に当たるのは、識別子から表示語への辞書です。仮説を「辞書は extends と mod の構造を保つ」（h_dictionary_as_functor）に差し替え、表示語の決定（`d_cscl_display_derived`）に結びました。
+
+        **足した仮説**
+        - 限定 mod は、基礎の関係と包摂で決まる ∃R.C である（h_mod_as_existential_restriction）。
+
+        **新しく見えたこと**
+        - 法則のうち、part と after の推移性と after の非対称性は、記述論理（SROIQ）の公理の型にそのまま入ります。
+        - part の反対称と exists の2つの法則は、等号と自由論理（在らないものも扱える論理）が要るので、その外に出ます。原始のうち「論理の外」に当たるのはここだ、と見ています。
+
+        出典は次の3つです。
+        - Baader et al. 2003『The Description Logic Handbook』
+        - Lawvere 1969「Adjointness in Foundations」
+        - Horrocks, Kutz & Sattler 2006「The Even More Irresistible SROIQ」
+
+        差し替えた2つと足した1つは PR #1085 に入れ、前の読みと取り違えた理由も本文と commit に残しました。前の直しの CI の結果をまだ待っています。
+facts:
+- {is: v_say, from: session_model, to: 01M8VA880YY8Q7TC4Z15RBYXC9}
+- {is: exp.v_answer, from: 01M8VA880YY8Q7TC4Z15RBYXC9, to: 01M8VA67G7D4NR5TCKXCB3P9BA}
