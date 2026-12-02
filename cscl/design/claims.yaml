@@ -378,6 +378,13 @@ individuals:
   o_sys_depended_ic_below_gdc: {is: exp.observation}
   o_sys_depended_mostly_depend: {is: exp.observation}
   o_sys_state_atoms_all_base: {is: exp.observation}
+  o_prs_core_depend: {is: exp.observation}
+  o_prs_closed_part: {is: exp.observation}
+  o_prs_raw_part: {is: exp.observation}
+  o_prs_closed_depend: {is: exp.observation}
+  o_prs_raw_depend: {is: exp.observation}
+  o_prs_closed_refer: {is: exp.observation}
+  o_prs_raw_refer: {is: exp.observation}
   o_sys_quant_with_qual: {is: exp.observation}
   o_sys_rel_disjoint: {is: exp.observation}
   o_sys_unplaced_neg_only: {is: exp.observation}
@@ -641,10 +648,10 @@ individuals:
   b_mod_as_existential_restriction: {is: exp.item_queued}
   h_refer_preserves_structure: {is: exp.hyp_untested}
   b_refer_preserves_structure: {is: exp.item_queued}
-  h_primitives_reduce_to_core: {is: exp.hyp_untested}
-  b_primitives_reduce_to_core: {is: exp.item_queued}
-  h_primitive_by_padoa: {is: exp.hyp_untested}
-  b_primitive_by_padoa: {is: exp.item_queued}
+  h_primitives_reduce_to_core: {is: exp.hyp_refuted}
+  b_primitives_reduce_to_core: {is: exp.item_done}
+  h_primitive_by_padoa: {is: exp.hyp_supported}
+  b_primitive_by_padoa: {is: exp.item_done}
   h_laws_first_order: {is: exp.hyp_untested}
   b_laws_first_order: {is: exp.item_queued}
   h_primitive_by_symmetry: {is: exp.hyp_untested}
@@ -2465,6 +2472,20 @@ facts:
   - {is: v_refer, from: h_primitive_by_symmetry, to: {is: v_depend, from: syntax.base, to: ontology.same}}
   - {is: exp.v_check, from: b_primitive_by_symmetry, to: h_primitive_by_symmetry}
   - {is: exp.v_ground, from: d_cscl_closed_world, to: h_primitive_by_symmetry}
+  - {is: v_refer, from: o_prs_core_depend, to: {is: v_level, from: sys_primitive_by_symmetry_core.core.depend.n_non_isolated.mean_value, to: 2}}
+  - {is: v_contradict, from: o_prs_core_depend, to: h_primitives_reduce_to_core}
+  - {is: v_refer, from: o_prs_closed_part, to: {is: v_level, from: sys_primitive_by_symmetry.closed.part.n_separating_classes.mean_value, to: 534}}
+  - {is: v_support, from: o_prs_closed_part, to: h_primitive_by_padoa}
+  - {is: v_refer, from: o_prs_raw_part, to: {is: v_level, from: sys_primitive_by_symmetry.raw.part.n_separating_classes.mean_value, to: 534}}
+  - {is: v_support, from: o_prs_raw_part, to: h_primitive_by_padoa}
+  - {is: v_refer, from: o_prs_closed_depend, to: {is: v_level, from: sys_primitive_by_symmetry.closed.depend.n_separating_classes.mean_value, to: 3}}
+  - {is: v_support, from: o_prs_closed_depend, to: h_primitive_by_padoa}
+  - {is: v_refer, from: o_prs_raw_depend, to: {is: v_level, from: sys_primitive_by_symmetry.raw.depend.n_separating_classes.mean_value, to: 3}}
+  - {is: v_support, from: o_prs_raw_depend, to: h_primitive_by_padoa}
+  - {is: v_refer, from: o_prs_closed_refer, to: {is: v_level, from: sys_primitive_by_symmetry.closed.refer.n_separating_classes.mean_value, to: 435}}
+  - {is: v_support, from: o_prs_closed_refer, to: h_primitive_by_padoa}
+  - {is: v_refer, from: o_prs_raw_refer, to: {is: v_level, from: sys_primitive_by_symmetry.raw.refer.n_separating_classes.mean_value, to: 435}}
+  - {is: v_support, from: o_prs_raw_refer, to: h_primitive_by_padoa}
   - {is: v_refer, from: h_primitive_over_referred, to: {is: v_depend, from: ontology.later_one, to: syntax.referrer}}
   - {is: exp.v_check, from: b_primitive_over_referred, to: h_primitive_over_referred}
   - {is: exp.v_ground, from: d_cscl_closed_world, to: h_primitive_over_referred}
