@@ -2861,6 +2861,16 @@ individuals:
   e38_error_kind_is_law_m_n_attributable: {is: axis_value, val: {text: n_attributable}}
   e38_error_kind_is_law_m_n_rejected: {is: axis_value, val: {text: n_rejected}}
   e38_error_kind_is_law_m_n_crashed: {is: axis_value, val: {text: n_crashed}}
+  sys_error_kind_is_law_now: {is: measurement_family}
+  sys_error_kind_is_law_now_c: {is: family_axis, val: {text: c}}
+  sys_error_kind_is_law_now_c_summary: {is: axis_value, val: {text: summary}}
+  sys_error_kind_is_law_now_m: {is: family_axis, val: {text: m}}
+  sys_error_kind_is_law_now_m_n_errors: {is: axis_value, val: {text: n_errors}}
+  sys_error_kind_is_law_now_m_n_attributable: {is: axis_value, val: {text: n_attributable}}
+  sys_error_kind_is_law_now_m_n_unnamed: {is: axis_value, val: {text: n_unnamed}}
+  sys_error_kind_is_law_now_m_n_rejected: {is: axis_value, val: {text: n_rejected}}
+  sys_error_kind_is_law_now_m_n_crashed: {is: axis_value, val: {text: n_crashed}}
+  sys_error_kind_is_law_now_m_attributable_rate: {is: axis_value, val: {text: attributable_rate}}
   sys_parent_endpoint_as_law_rule: {is: measurement_family}
   sys_parent_endpoint_as_law_rule_c: {is: family_axis, val: {text: c}}
   sys_parent_endpoint_as_law_rule_c_summary: {is: axis_value, val: {text: summary}}
@@ -5838,8 +5848,8 @@ individuals:
   o_e37_flip_gold: {is: observation}
   h_check_reports_contentless: {is: hyp_supported}
   b_check_reports_contentless: {is: item_done}
-  h_error_kind_is_law: {is: hyp_untested}
-  b_error_kind_is_law: {is: item_queued}
+  h_error_kind_is_law: {is: hyp_supported}
+  b_error_kind_is_law: {is: item_done}
   h_rejection_by_few_laws: {is: hyp_untested}
   b_rejection_by_few_laws: {is: item_queued}
   h_unnamed_error_is_law_given: {is: hyp_refuted}
@@ -5851,6 +5861,10 @@ individuals:
   o_e38_governed_unnamed: {is: observation}
   o_e38_crashed: {is: observation}
   o_e38_rejected: {is: observation}
+  o_ekn_errors: {is: observation}
+  o_ekn_attributable: {is: observation}
+  o_ekn_unnamed: {is: observation}
+  o_ekn_rate: {is: observation}
   h_unnamed_error_as_law_rule: {is: hyp_untested}
   b_unnamed_error_as_law_rule: {is: item_queued}
   h_parent_endpoint_as_law_rule: {is: hyp_supported}
@@ -13844,6 +13858,26 @@ facts:
   - {is: v_spell, from: e38_error_kind_is_law_m_n_crashed, to: n_crashed}
   - {is: v_entry_of, from: '{m}', to: e38_error_kind_is_law}
   - {is: v_metric_of, from: e38_error_kind_is_law, to: mean_value}
+  - {is: v_file_of, from: sys_error_kind_is_law_now.json, to: sys_error_kind_is_law_now}
+  - {is: v_axis_of, from: sys_error_kind_is_law_now_c, to: sys_error_kind_is_law_now}
+  - {is: v_keys_of, from: '#', to: sys_error_kind_is_law_now_c}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_c_summary, to: sys_error_kind_is_law_now_c}
+  - {is: v_spell, from: sys_error_kind_is_law_now_c_summary, to: ['summary']}
+  - {is: v_axis_of, from: sys_error_kind_is_law_now_m, to: sys_error_kind_is_law_now}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_m_n_errors, to: sys_error_kind_is_law_now_m}
+  - {is: v_spell, from: sys_error_kind_is_law_now_m_n_errors, to: n_errors}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_m_n_attributable, to: sys_error_kind_is_law_now_m}
+  - {is: v_spell, from: sys_error_kind_is_law_now_m_n_attributable, to: n_attributable}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_m_n_unnamed, to: sys_error_kind_is_law_now_m}
+  - {is: v_spell, from: sys_error_kind_is_law_now_m_n_unnamed, to: n_unnamed}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_m_n_rejected, to: sys_error_kind_is_law_now_m}
+  - {is: v_spell, from: sys_error_kind_is_law_now_m_n_rejected, to: n_rejected}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_m_n_crashed, to: sys_error_kind_is_law_now_m}
+  - {is: v_spell, from: sys_error_kind_is_law_now_m_n_crashed, to: n_crashed}
+  - {is: v_value_of, from: sys_error_kind_is_law_now_m_attributable_rate, to: sys_error_kind_is_law_now_m}
+  - {is: v_spell, from: sys_error_kind_is_law_now_m_attributable_rate, to: attributable_rate}
+  - {is: v_entry_of, from: '{m}', to: sys_error_kind_is_law_now}
+  - {is: v_metric_of, from: sys_error_kind_is_law_now, to: mean_value}
   - {is: v_file_of, from: sys_parent_endpoint_as_law_rule.json, to: sys_parent_endpoint_as_law_rule}
   - {is: v_axis_of, from: sys_parent_endpoint_as_law_rule_c, to: sys_parent_endpoint_as_law_rule}
   - {is: v_keys_of, from: '#', to: sys_parent_endpoint_as_law_rule_c}
@@ -16149,6 +16183,12 @@ facts:
   - {is: v_contradict, from: o_e38_governed_unnamed, to: h_unnamed_error_is_law_given}
   - {is: v_refer, from: o_e38_crashed, to: {is: v_level, from: e38_error_kind_is_law.summary.n_crashed.mean_value, to: 9}}
   - {is: v_refer, from: o_e38_rejected, to: {is: v_level, from: e38_error_kind_is_law.summary.n_rejected.mean_value, to: 50}}
+  - {is: v_refer, from: o_ekn_errors, to: {is: v_level, from: sys_error_kind_is_law_now.summary.n_errors.mean_value, to: 182}}
+  - {is: v_refer, from: o_ekn_attributable, to: {is: v_level, from: sys_error_kind_is_law_now.summary.n_attributable.mean_value, to: 167}}
+  - {is: v_refer, from: o_ekn_unnamed, to: {is: v_level, from: sys_error_kind_is_law_now.summary.n_unnamed.mean_value, to: 15}}
+  - {is: v_refer, from: o_ekn_rate, to: {is: v_near, from: sys_error_kind_is_law_now.summary.attributable_rate.mean_value, to: 0.918, new: 0.001}}
+  - {is: v_support, from: o_ekn_rate, to: h_error_kind_is_law}
+  - {is: v_support, from: o_ekn_attributable, to: h_error_kind_is_law}
   - {is: v_refer, from: h_unnamed_error_as_law_rule, to: {is: v_depend, from: type_check_result, to: syntax.law_rule}}
   - {is: v_check, from: b_unnamed_error_as_law_rule, to: h_unnamed_error_as_law_rule}
   - {is: v_ground, from: d_road_checker, to: h_unnamed_error_as_law_rule}
