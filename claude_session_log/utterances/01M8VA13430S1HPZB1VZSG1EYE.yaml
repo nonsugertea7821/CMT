@@ -1,0 +1,23 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T12:00:21.123Z（UTC）
+individuals:
+  01M8VA13430S1HPZB1VZSG1EYE:
+    is: model_utterance
+    display: 発言 6650
+    val:
+      order: 6650
+      text: |
+        I've pushed a second fix for PR #1085's CI failure and am waiting for CI to rerun. The first fix wasn't enough. The checker raised three new errors:
+
+        - **Wrong file:** a hypothesis written in `claims.yaml` can't be linked to the Japanese-language roadmap decision (`d_road_japanese`), which lives in `exp.yaml`.
+        - **Verbs in formulas:** the "depends on" relation (`v_depend`) only accepts things that persist. Verbs like `v_involve` and `v_refer` are events, so they can't go in it.
+        - **Laws in formulas:** law entries like `exists_self_same` can't be used as terms in a formula either.
+
+        So I moved all 8 hypotheses into `exp.yaml`, next to `h_root_needs_name`. Where a formula named a verb, I now name the role node that verb defines instead. For example, "a participant" replaces `v_involve`, and "something that refers" replaces `v_refer`.
+
+        The rewritten formulas are coarser than the ideas they stand for. For example, the hypothesis that `exists` comes from `same(x, x)` now only says that the place where a kind's existence is stated depends on the "same" quality. The PR body lists the first and current versions of each formula side by side.
+facts:
+- {is: v_say, from: session_model, to: 01M8VA13430S1HPZB1VZSG1EYE}
+- {is: exp.v_answer, from: 01M8VA13430S1HPZB1VZSG1EYE, to: 01M8V9XHSPH8T5N2WACYR62B78}
+- {is: v_refer, from: 01M8VA13430S1HPZB1VZSG1EYE, to: ontology.v_depend}
+- {is: v_refer, from: 01M8VA13430S1HPZB1VZSG1EYE, to: ontology.v_involve}
+- {is: v_refer, from: 01M8VA13430S1HPZB1VZSG1EYE, to: ontology.v_refer}
