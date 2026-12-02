@@ -1,0 +1,17 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T20:02:47.489Z（UTC）
+individuals:
+  01M8W5MF214NN20RYG977RX3VC:
+    is: model_utterance
+    display: 発言 6853
+    val:
+      order: 6853
+      text: |
+        I tested h_layer_by_formula (#1113): can a formula say which layer each base word belongs to? The result is refuted, in Draft PR #1132. A follow-up hypothesis is registered in #1133. tc and ec haven't run locally. Both PRs are waiting on the CI spec, and I'm subscribed to their activity.
+
+        - **What I measured:** on a copy of the system, I added a fact stating each base word's layer, plus a reference from every place that uses one. Then I checked the rule that a layer may only refer to itself and the layers it uses (the law `layered`).
+        - **Result:** all 8 base words get exactly one layer, and 100 of their 101 uses follow the rule. The one exception is ontology's v_above ("has as a superior"), which uses `above`, a base word declared in syntax. ontology only uses signature, so it can't see syntax.
+        - **Correction, which means #1132 needs your review rather than auto-merge:** the pre-registered script scanned all of cscl/. The old trial files (cscl/trial/full3–6) declare the same 6 ontology base words with no domain. So the first run couldn't assign those words a layer and never checked their uses. I added a run limited to cscl/library and wrote it to a separate file. The first result file is unchanged, and both are recorded side by side. Both runs give the same verdict and the same single violation.
+        - **#1133 (registration only, so it should auto-merge):** I registered a new hypothesis, h_base_layer_by_use: a base word's layer is set by the layers that use it. One way to test it is to move `above` into ontology and check that the violation disappears. That fix hasn't been tried yet.
+facts:
+- {is: v_say, from: session_model, to: 01M8W5MF214NN20RYG977RX3VC}
+- {is: exp.v_answer, from: 01M8W5MF214NN20RYG977RX3VC, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
