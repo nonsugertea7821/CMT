@@ -1,0 +1,19 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T21:02:49.727Z（UTC）
+individuals:
+  01M8W92CVZGSKHKG0HFMEE2MGY:
+    is: model_utterance
+    display: 発言 6874
+    val:
+      order: 6874
+      text: |
+        h_base_layer_by_use is supported, in Draft PR #1135. On a copy of the system, I moved the base word `above` from the syntax layer to ontology. The type checker still reported 0 errors, and the one layering violation found in #1132 disappeared. All 101 places where base words are used now follow the rule that a layer may only refer to itself and the layers it uses. CI hasn't finished yet; I'll take #1135 out of Draft once it passes.
+
+        - **What this establishes:** where a base word belongs can be decided from the layers that use it.
+        - **A record I'm disclosing:** one extra count, not used for the verdict, says 7 words sit in a different layer than "the rule" picks. That comes from how I wrote the rule in the script. It always picks the bottom layer (signature), when it should pick the layer nearest the words' users. It says nothing about the words' actual placement.
+        - **New hypothesis registered (#1136, registration only, should auto-merge):** h_base_layer_in_checker. It says: move `above` in the real system, and make the type checker record each base word's layer and the places that use it. Then the checker should still pass and enforce the layering rule down to the base words. That PR will need your review, since it changes the type checker.
+        - **Merge conflicts likely:** #1132 and #1135 edit the same areas of claims.yaml and exp.yaml. Whichever merges second will probably conflict, and I'll fix it then.
+
+        This advances the base-word road (d_cscl_std_on_axiom). Next on it is h_base_layer_in_checker.
+facts:
+- {is: v_say, from: session_model, to: 01M8W92CVZGSKHKG0HFMEE2MGY}
+- {is: exp.v_answer, from: 01M8W92CVZGSKHKG0HFMEE2MGY, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
