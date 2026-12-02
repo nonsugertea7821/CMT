@@ -1,0 +1,33 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-02T13:53:12.675Z（UTC）
+individuals:
+  01M8VGFQZ3DH10180082VCVPPB:
+    is: model_utterance
+    display: 発言 6755
+    val:
+      order: 6755
+      text: |
+        `h_after_from_shared` の実験は、事前に決めた判定の文どおり「判定しない」になりました。未検証のままなので、Draft の PR #1119 として残しています。そこから見えたことを、新しい仮説として登録しました（#1118、登録だけの PR）。
+
+        **実験の結果**
+        - 他の語（refer・part・depend）にも現れる要素だけに世界を絞ると、after の原子は 788 個から 3 個に減りました。
+        - 残った 3 個の上では、after を他の語に分けることも、簡単な式で定義することもできず、未決でした。
+
+        **分かったこと**
+        - 788 個のうち 785 個は、測った値どうしの並び（「この値はあの値の後ろ」）でした。観察を「後ろに置かれる」「前に置かれる」の動詞で書いたものです。
+        - 概念どうしの前後（たとえば「検査の失敗」の後ろに「実装の破れ」）は、3 個だけでした。
+        - つまり after は、「値の大小」と「出来事の前後」の二つに使われている可能性があります。これは、利用者が困っている「一つの名前が二つの概念に使われる」形です。
+
+        **新しく登録した仮説（`h_after_two_orders`、#1118）**
+        - 基礎の語 after は、値の大小と出来事の前後の二つに頼っている、という見立てです。
+
+        **自分の誤り**
+        - 結果の commit のメッセージに、正の after は「v_level・v_near から来ている」と書きました。これは誤りでした。
+        - 数え直すと、正の after は「後ろに置かれる」「前に置かれる」の動詞から来ています。v_level と v_near の after は否定なので、数えていません。
+        - 訂正は #1119 の本文に書きました。
+
+        ロードマップでは、after を基礎の語に置くか、二つに分けるかの判断材料を一段進めました。
+facts:
+- {is: v_say, from: session_model, to: 01M8VGFQZ3DH10180082VCVPPB}
+- {is: exp.v_answer, from: 01M8VGFQZ3DH10180082VCVPPB, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
+- {is: v_refer, from: 01M8VGFQZ3DH10180082VCVPPB, to: ontology.v_level}
+- {is: v_refer, from: 01M8VGFQZ3DH10180082VCVPPB, to: exp.v_near}
