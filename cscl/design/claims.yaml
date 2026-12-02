@@ -388,6 +388,9 @@ individuals:
   o_prsfix_closed_exists: {is: exp.observation}
   o_prsfix_closed_after: {is: exp.observation}
   o_prsfix_closed_involve: {is: exp.observation}
+  o_shu_base_errors: {is: exp.observation}
+  o_shu_after_errors: {is: exp.observation}
+  o_shu_after_crashed: {is: exp.observation}
   o_ato_value_value: {is: exp.observation}
   o_ato_name_name: {is: exp.observation}
   o_ato_cross: {is: exp.observation}
@@ -670,10 +673,8 @@ individuals:
   b_primitive_by_symmetry: {is: exp.item_done}
   h_primitive_over_referred: {is: exp.hyp_supported}
   b_primitive_over_referred: {is: exp.item_done}
-  h_signature_holds_underivable: {is: exp.hyp_untested}
-  b_signature_holds_underivable: {is: exp.item_queued}
-  h_base_layer_checked: {is: exp.hyp_untested}
-  b_base_layer_checked: {is: exp.item_queued}
+  h_signature_holds_underivable: {is: exp.hyp_supported}
+  b_signature_holds_underivable: {is: exp.item_done}
   h_layer_by_formula: {is: exp.hyp_untested}
   b_layer_by_formula: {is: exp.item_queued}
   h_twins_flag_synonyms: {is: exp.hyp_untested}
@@ -2550,9 +2551,11 @@ facts:
   - {is: v_refer, from: h_signature_holds_underivable, to: {is: v_depend, from: syntax.base, to: [ontology.depended, ontology.component, syntax.referrer]}}
   - {is: exp.v_check, from: b_signature_holds_underivable, to: h_signature_holds_underivable}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_signature_holds_underivable}
-  - {is: v_refer, from: h_base_layer_checked, to: {is: v_depend, from: syntax.base, to: syntax.domain}}
-  - {is: exp.v_check, from: b_base_layer_checked, to: h_base_layer_checked}
-  - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_base_layer_checked}
+  - {is: v_refer, from: o_shu_base_errors, to: {is: v_level, from: sys_signature_holds_underivable_base.base_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_shu_after_errors, to: {is: v_level, from: sys_signature_holds_underivable_after.base_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_shu_after_crashed, to: {is: v_level, from: sys_signature_holds_underivable_after.crashed.mean_value, to: 0.0}}
+  - {is: exp.v_support, from: o_shu_after_errors, to: h_signature_holds_underivable}
+  - {is: exp.v_support, from: o_shu_after_crashed, to: h_signature_holds_underivable}
   - {is: v_refer, from: h_layer_by_formula, to: {is: v_depend, from: syntax.base, to: syntax.domain}}
   - {is: exp.v_check, from: b_layer_by_formula, to: h_layer_by_formula}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_layer_by_formula}
