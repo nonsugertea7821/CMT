@@ -2898,6 +2898,22 @@ individuals:
   sys_identifier_free_of_display_m_base_errors: {is: axis_value, val: {text: base_errors}}
   sys_identifier_free_of_display_m_attr_strip_errors: {is: axis_value, val: {text: attr_strip_errors}}
   sys_identifier_free_of_display_m_attr_strip_rule_moved_errors: {is: axis_value, val: {text: attr_strip_rule_moved_errors}}
+  sys_identifier_apart_from_value_text: {is: measurement_family}
+  sys_identifier_apart_from_value_text_c: {is: family_axis, val: {text: c}}
+  sys_identifier_apart_from_value_text_c_summary: {is: axis_value, val: {text: summary}}
+  sys_identifier_apart_from_value_text_m: {is: family_axis, val: {text: m}}
+  sys_identifier_apart_from_value_text_m_n_collide: {is: axis_value, val: {text: n_collide}}
+  sys_identifier_apart_from_value_text_m_base_errors: {is: axis_value, val: {text: base_errors}}
+  sys_identifier_apart_from_value_text_m_value_renamed_errors: {is: axis_value, val: {text: value_renamed_errors}}
+  sys_identifier_apart_from_value_text_fix: {is: measurement_family}
+  sys_identifier_apart_from_value_text_fix_c: {is: family_axis, val: {text: c}}
+  sys_identifier_apart_from_value_text_fix_c_summary: {is: axis_value, val: {text: summary}}
+  sys_identifier_apart_from_value_text_fix_m: {is: family_axis, val: {text: m}}
+  sys_identifier_apart_from_value_text_fix_m_n_excluded_grammar: {is: axis_value, val: {text: n_excluded_grammar}}
+  sys_identifier_apart_from_value_text_fix_m_n_collide: {is: axis_value, val: {text: n_collide}}
+  sys_identifier_apart_from_value_text_fix_m_base_errors: {is: axis_value, val: {text: base_errors}}
+  sys_identifier_apart_from_value_text_fix_m_value_renamed_outside_errors: {is: axis_value, val: {text: value_renamed_outside_errors}}
+  sys_identifier_apart_from_value_text_fix_m_ident_renamed_outside_errors: {is: axis_value, val: {text: ident_renamed_outside_errors}}
   sys_parent_endpoint_as_law_rule: {is: measurement_family}
   sys_parent_endpoint_as_law_rule_c: {is: family_axis, val: {text: c}}
   sys_parent_endpoint_as_law_rule_c_summary: {is: axis_value, val: {text: summary}}
@@ -5982,6 +5998,14 @@ individuals:
   o_ifd_base: {is: observation}
   o_ifd_strip: {is: observation}
   o_ifd_moved: {is: observation}
+  o_iav_collide: {is: observation}
+  o_iav_base: {is: observation}
+  o_iav_value: {is: observation}
+  o_iavf_excluded: {is: observation}
+  o_iavf_collide: {is: observation}
+  o_iavf_base: {is: observation}
+  o_iavf_value: {is: observation}
+  o_iavf_ident: {is: observation}
   h_unnamed_error_as_law_rule: {is: hyp_untested}
   b_unnamed_error_as_law_rule: {is: item_queued}
   h_parent_endpoint_as_law_rule: {is: hyp_supported}
@@ -6997,8 +7021,8 @@ individuals:
   b_node_refs_as_law: {is: item_queued}
   h_grammar_refs_on_grammar: {is: hyp_untested}
   b_grammar_refs_on_grammar: {is: item_queued}
-  h_identifier_apart_from_value_text: {is: hyp_untested}
-  b_identifier_apart_from_value_text: {is: item_queued}
+  h_identifier_apart_from_value_text: {is: hyp_supported}
+  b_identifier_apart_from_value_text: {is: item_done}
   h_exists_from_self_same: {is: hyp_untested}
   b_exists_from_self_same: {is: item_queued}
   h_depend_from_exists_over_steps: {is: hyp_untested}
@@ -14079,6 +14103,38 @@ facts:
   - {is: v_spell, from: sys_identifier_free_of_display_m_attr_strip_rule_moved_errors, to: attr_strip_rule_moved_errors}
   - {is: v_entry_of, from: '{m}', to: sys_identifier_free_of_display}
   - {is: v_metric_of, from: sys_identifier_free_of_display, to: mean_value}
+  - {is: v_file_of, from: sys_identifier_apart_from_value_text.json, to: sys_identifier_apart_from_value_text}
+  - {is: v_axis_of, from: sys_identifier_apart_from_value_text_c, to: sys_identifier_apart_from_value_text}
+  - {is: v_keys_of, from: '#', to: sys_identifier_apart_from_value_text_c}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_c_summary, to: sys_identifier_apart_from_value_text_c}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_c_summary, to: ['summary']}
+  - {is: v_axis_of, from: sys_identifier_apart_from_value_text_m, to: sys_identifier_apart_from_value_text}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_m_n_collide, to: sys_identifier_apart_from_value_text_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_m_n_collide, to: n_collide}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_m_base_errors, to: sys_identifier_apart_from_value_text_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_m_base_errors, to: base_errors}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_m_value_renamed_errors, to: sys_identifier_apart_from_value_text_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_m_value_renamed_errors, to: value_renamed_errors}
+  - {is: v_entry_of, from: '{m}', to: sys_identifier_apart_from_value_text}
+  - {is: v_metric_of, from: sys_identifier_apart_from_value_text, to: mean_value}
+  - {is: v_file_of, from: sys_identifier_apart_from_value_text_fix.json, to: sys_identifier_apart_from_value_text_fix}
+  - {is: v_axis_of, from: sys_identifier_apart_from_value_text_fix_c, to: sys_identifier_apart_from_value_text_fix}
+  - {is: v_keys_of, from: '#', to: sys_identifier_apart_from_value_text_fix_c}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_fix_c_summary, to: sys_identifier_apart_from_value_text_fix_c}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_fix_c_summary, to: ['summary']}
+  - {is: v_axis_of, from: sys_identifier_apart_from_value_text_fix_m, to: sys_identifier_apart_from_value_text_fix}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_fix_m_n_excluded_grammar, to: sys_identifier_apart_from_value_text_fix_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_fix_m_n_excluded_grammar, to: n_excluded_grammar}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_fix_m_n_collide, to: sys_identifier_apart_from_value_text_fix_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_fix_m_n_collide, to: n_collide}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_fix_m_base_errors, to: sys_identifier_apart_from_value_text_fix_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_fix_m_base_errors, to: base_errors}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_fix_m_value_renamed_outside_errors, to: sys_identifier_apart_from_value_text_fix_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_fix_m_value_renamed_outside_errors, to: value_renamed_outside_errors}
+  - {is: v_value_of, from: sys_identifier_apart_from_value_text_fix_m_ident_renamed_outside_errors, to: sys_identifier_apart_from_value_text_fix_m}
+  - {is: v_spell, from: sys_identifier_apart_from_value_text_fix_m_ident_renamed_outside_errors, to: ident_renamed_outside_errors}
+  - {is: v_entry_of, from: '{m}', to: sys_identifier_apart_from_value_text_fix}
+  - {is: v_metric_of, from: sys_identifier_apart_from_value_text_fix, to: mean_value}
   - {is: v_entry_of, from: '{m}', to: sys_check_free_of_dictionary}
   - {is: v_metric_of, from: sys_check_free_of_dictionary, to: mean_value}
   - {is: v_file_of, from: sys_parent_endpoint_as_law_rule.json, to: sys_parent_endpoint_as_law_rule}
@@ -16522,6 +16578,16 @@ facts:
   - {is: v_refer, from: o_ifd_strip, to: {is: v_level, from: sys_identifier_free_of_display.summary.attr_strip_errors.mean_value, to: 799}}
   - {is: v_refer, from: o_ifd_moved, to: {is: v_level, from: sys_identifier_free_of_display.summary.attr_strip_rule_moved_errors.mean_value, to: 0}}
   - {is: v_support, from: o_ifd_moved, to: h_identifier_free_of_display}
+  - {is: v_refer, from: o_iav_collide, to: {is: v_level, from: sys_identifier_apart_from_value_text.summary.n_collide.mean_value, to: 30}}
+  - {is: v_refer, from: o_iav_base, to: {is: v_level, from: sys_identifier_apart_from_value_text.summary.base_errors.mean_value, to: 0}}
+  - {is: v_refer, from: o_iav_value, to: {is: v_level, from: sys_identifier_apart_from_value_text.summary.value_renamed_errors.mean_value, to: 0}}
+  - {is: v_refer, from: o_iavf_excluded, to: {is: v_level, from: sys_identifier_apart_from_value_text_fix.summary.n_excluded_grammar.mean_value, to: 19}}
+  - {is: v_refer, from: o_iavf_collide, to: {is: v_level, from: sys_identifier_apart_from_value_text_fix.summary.n_collide.mean_value, to: 11}}
+  - {is: v_refer, from: o_iavf_base, to: {is: v_level, from: sys_identifier_apart_from_value_text_fix.summary.base_errors.mean_value, to: 0}}
+  - {is: v_refer, from: o_iavf_value, to: {is: v_level, from: sys_identifier_apart_from_value_text_fix.summary.value_renamed_outside_errors.mean_value, to: 0}}
+  - {is: v_refer, from: o_iavf_ident, to: {is: v_level, from: sys_identifier_apart_from_value_text_fix.summary.ident_renamed_outside_errors.mean_value, to: 0}}
+  - {is: v_support, from: o_iavf_value, to: h_identifier_apart_from_value_text}
+  - {is: v_support, from: o_iavf_ident, to: h_identifier_apart_from_value_text}
   - {is: v_support, from: o_cfd_prim_crash, to: h_root_needs_name}
   - {is: v_refer, from: h_unnamed_error_as_law_rule, to: {is: v_depend, from: type_check_result, to: syntax.law_rule}}
   - {is: v_check, from: b_unnamed_error_as_law_rule, to: h_unnamed_error_as_law_rule}
