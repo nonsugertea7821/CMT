@@ -1056,6 +1056,13 @@ individuals:
   sys_identifier_by_genus_chain_after_cond_n_collide_class: {is: axis_value, val: {text: n_collide_class}}
   sys_identifier_by_genus_chain_after_cond_n_collide_nodes: {is: axis_value, val: {text: n_collide_nodes}}
   sys_identifier_by_genus_chain_after_cond_base_errors: {is: axis_value, val: {text: base_errors}}
+  sys_differentia_place_pairs: {is: measurement_family}
+  sys_differentia_place_pairs_cond: {is: family_axis, val: {text: cond}}
+  sys_differentia_place_pairs_cond_n_holders: {is: axis_value, val: {text: n_holders}}
+  sys_differentia_place_pairs_cond_base_errors: {is: axis_value, val: {text: base_errors}}
+  sys_differentia_place_pairs_cond_n_base_collide: {is: axis_value, val: {text: n_base_collide}}
+  sys_differentia_place_pairs_cond_n_sites: {is: axis_value, val: {text: n_sites}}
+  sys_differentia_place_pairs_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
   sys_same_by_structure_d0: {is: measurement_family}
   sys_same_by_structure_d0_cond: {is: family_axis, val: {text: cond}}
   sys_same_by_structure_d0_cond_n_alias: {is: axis_value, val: {text: n_alias}}
@@ -5756,6 +5763,11 @@ individuals:
   o_geo_rbp_pd: {is: observation}
   o_geo_rbp_dr: {is: observation}
   o_geo_rbp_pdr: {is: observation}
+  o_dpp_holders: {is: observation}
+  o_dpp_errors: {is: observation}
+  o_dpp_base: {is: observation}
+  o_dpp_sites: {is: observation}
+  o_dpp_pairs: {is: observation}
   o_geo_rbr_pairs: {is: observation}
   o_geo_rbr_l0: {is: observation}
   o_geo_rbr_l2: {is: observation}
@@ -6304,8 +6316,8 @@ individuals:
   b_identifier_unique_by_region: {is: item_done}
   h_differentia_place_by_region: {is: hyp_untested}
   b_differentia_place_by_region: {is: item_queued}
-  h_differentia_place_needs_pairs: {is: hyp_untested}
-  b_differentia_place_needs_pairs: {is: item_queued}
+  h_differentia_place_needs_pairs: {is: hyp_refuted}
+  b_differentia_place_needs_pairs: {is: item_done}
   h_identifier_point_by_token_positions: {is: hyp_untested}
   b_identifier_point_by_token_positions: {is: item_queued}
   h_identifier_point_by_layer_and_position: {is: hyp_supported}
@@ -9906,6 +9918,21 @@ facts:
   - {is: v_spell, from: sys_identifier_by_genus_chain_after_cond_base_errors, to: base_errors}
   - {is: v_entry_of, from: '{cond}', to: sys_identifier_by_genus_chain_after}
   - {is: v_metric_of, from: sys_identifier_by_genus_chain_after, to: mean_value}
+  - {is: v_file_of, from: sys_differentia_place_pairs.json, to: sys_differentia_place_pairs}
+  - {is: v_rows_of, from: [rows], to: sys_differentia_place_pairs}
+  - {is: v_axis_of, from: sys_differentia_place_pairs_cond, to: sys_differentia_place_pairs}
+  - {is: v_value_of, from: sys_differentia_place_pairs_cond_n_holders, to: sys_differentia_place_pairs_cond}
+  - {is: v_spell, from: sys_differentia_place_pairs_cond_n_holders, to: n_holders}
+  - {is: v_value_of, from: sys_differentia_place_pairs_cond_base_errors, to: sys_differentia_place_pairs_cond}
+  - {is: v_spell, from: sys_differentia_place_pairs_cond_base_errors, to: base_errors}
+  - {is: v_value_of, from: sys_differentia_place_pairs_cond_n_base_collide, to: sys_differentia_place_pairs_cond}
+  - {is: v_spell, from: sys_differentia_place_pairs_cond_n_base_collide, to: n_base_collide}
+  - {is: v_value_of, from: sys_differentia_place_pairs_cond_n_sites, to: sys_differentia_place_pairs_cond}
+  - {is: v_spell, from: sys_differentia_place_pairs_cond_n_sites, to: n_sites}
+  - {is: v_value_of, from: sys_differentia_place_pairs_cond_n_pairs, to: sys_differentia_place_pairs_cond}
+  - {is: v_spell, from: sys_differentia_place_pairs_cond_n_pairs, to: n_pairs}
+  - {is: v_entry_of, from: '{cond}', to: sys_differentia_place_pairs}
+  - {is: v_metric_of, from: sys_differentia_place_pairs, to: mean_value}
   - {is: v_file_of, from: sys_same_by_structure_d0.json, to: sys_same_by_structure_d0}
   - {is: v_rows_of, from: [rows], to: sys_same_by_structure_d0}
   - {is: v_axis_of, from: sys_same_by_structure_d0_cond, to: sys_same_by_structure_d0}
@@ -17148,6 +17175,12 @@ facts:
   - {is: v_contradict, from: o_geo_rbp_pd, to: h_prosody_anchors_region}
   - {is: v_contradict, from: o_geo_rbp_dr, to: h_prosody_anchors_region}
   - {is: v_contradict, from: o_geo_rbp_pdr, to: h_prosody_anchors_region}
+  - {is: v_refer, from: o_dpp_holders, to: {is: v_level, from: sys_differentia_place_pairs.n_holders.mean_value, to: 63.0}}
+  - {is: v_refer, from: o_dpp_errors, to: {is: v_level, from: sys_differentia_place_pairs.base_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_dpp_base, to: {is: v_level, from: sys_differentia_place_pairs.n_base_collide.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_dpp_sites, to: {is: v_level, from: sys_differentia_place_pairs.n_sites.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_dpp_pairs, to: {is: v_level, from: sys_differentia_place_pairs.n_pairs.mean_value, to: 2.0}}
+  - {is: v_contradict, from: o_dpp_sites, to: h_differentia_place_needs_pairs}
   - {is: v_refer, from: o_geo_rbr_pairs, to: {is: v_level, from: geo_region_built_by_reading.summary.n_pairs.mean_value, to: 10019}}
   - {is: v_refer, from: o_geo_rbr_l0, to: {is: v_near, from: geo_region_built_by_reading.summary.T_L0.mean_value, to: 0.624, new: 0.001}}
   - {is: v_refer, from: o_geo_rbr_l2, to: {is: v_near, from: geo_region_built_by_reading.summary.T_L2.mean_value, to: 0.618, new: 0.001}}
