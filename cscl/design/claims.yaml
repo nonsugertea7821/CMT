@@ -675,8 +675,8 @@ individuals:
   b_primitive_over_referred: {is: exp.item_done}
   h_signature_holds_underivable: {is: exp.hyp_supported}
   b_signature_holds_underivable: {is: exp.item_done}
-  h_differentia_pairs_by_written_pairs: {is: exp.hyp_untested}
-  b_differentia_pairs_by_written_pairs: {is: exp.item_queued}
+  h_differentia_pairs_by_written_pairs: {is: exp.hyp_refuted}
+  b_differentia_pairs_by_written_pairs: {is: exp.item_done}
   h_layer_by_formula: {is: exp.hyp_untested}
   b_layer_by_formula: {is: exp.item_queued}
   h_base_layer_by_use: {is: exp.hyp_supported}
@@ -927,6 +927,14 @@ individuals:
   o_blu_moved_errors: {is: exp.observation}
   o_blu_moved_uses: {is: exp.observation}
   o_blu_moved_layered: {is: exp.observation}
+  o_dpw_holders: {is: exp.observation}
+  o_dpw_single: {is: exp.observation}
+  o_dpw_joint: {is: exp.observation}
+  o_dpw_written: {is: exp.observation}
+  o_dpw_unwritten: {is: exp.observation}
+  o_dpw_errors: {is: exp.observation}
+  o_dpw_base_written: {is: exp.observation}
+  o_dpw_sites_written: {is: exp.observation}
   o_blu_moved_other: {is: exp.observation}
   o_blu_rule_differs: {is: exp.observation}
   o_sys_csh_given: {is: exp.observation}
@@ -2584,6 +2592,15 @@ facts:
   - {is: v_refer, from: o_blu_moved_other, to: {is: v_level, from: sys_base_layer_by_use.moved_new_other.mean_value, to: 0.0}}
   - {is: v_refer, from: o_blu_rule_differs, to: {is: v_level, from: sys_base_layer_by_use.moved_rule_differs.mean_value, to: 7.0}}
   - {is: exp.v_support, from: o_blu_moved_layered, to: h_base_layer_by_use}
+  - {is: v_refer, from: o_dpw_holders, to: {is: v_level, from: sys_differentia_pairs_written.n_holders.mean_value, to: 63.0}}
+  - {is: v_refer, from: o_dpw_single, to: {is: v_level, from: sys_differentia_pairs_written.n_single_sites.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_dpw_joint, to: {is: v_level, from: sys_differentia_pairs_written.n_joint_sites.mean_value, to: 411.0}}
+  - {is: v_refer, from: o_dpw_written, to: {is: v_level, from: sys_differentia_pairs_written.n_written.mean_value, to: 56.0}}
+  - {is: v_refer, from: o_dpw_unwritten, to: {is: v_level, from: sys_differentia_pairs_written.n_unwritten.mean_value, to: 7.0}}
+  - {is: v_refer, from: o_dpw_errors, to: {is: v_level, from: sys_differentia_pairs_written.written_errors.mean_value, to: 1943.0}}
+  - {is: v_refer, from: o_dpw_base_written, to: {is: v_level, from: sys_differentia_pairs_written.n_base_collide_written.mean_value, to: 6.0}}
+  - {is: v_refer, from: o_dpw_sites_written, to: {is: v_level, from: sys_differentia_pairs_written.n_sites_written.mean_value, to: 62.0}}
+  - {is: exp.v_contradict, from: o_dpw_errors, to: h_differentia_pairs_by_written_pairs}
   - {is: v_refer, from: h_base_layer_in_checker, to: {is: v_depend, from: syntax.base, to: [syntax.domain, syntax.law_rule]}}
   - {is: exp.v_check, from: b_base_layer_in_checker, to: h_base_layer_in_checker}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_base_layer_in_checker}
