@@ -227,6 +227,7 @@ nodes:
   concept_vector: {display: 概念ベクトル, extends: state_shift, mod: depend_from_label_token_positions}
   qualification_vector: {display: 限定の差分ベクトル（下位の概念ベクトル − 上位の概念ベクトル）, extends: concept_vector, mod: {of: [v_depend, from], with: genus_concept}}
   midpoint_pair: {display: 成員二つの隠れ状態の中点, extends: hidden_state, mod: {of: [v_depend, from], with: hidden_state, at: {count: 2}}}
+  low_overlap_pair: {display: 字の重なりが小さい成員二つの中点, extends: midpoint_pair, mod: {of: [v_depend, from], with: label_token_positions, at: {count: 0}}}
   midpoint_membership: {display: 中点が成員に落ちる度合い, extends: quality_measure_to, mod: {of: [v_depend, from], with: midpoint_pair}}
   cross_genus_word: {display: 複数の上位概念にまたがる性質で集めた語, extends: word, mod: {of: [v_refer, from], with: genus_concept, at: {count: {gt: 1}}}}
   axis_readout: {display: 隠れ状態から量への線形の読み出し, extends: information_entity, mod: {of: [v_measure, from], with: hidden_state}}
@@ -296,6 +297,7 @@ nodes:
 
   factor: {display: 要因, extends: quality, mod: varied}
   context_length: {display: 文脈の長さ, extends: factor, mod: {of: [v_depend, from], with: context}, axis: count}
+  position_mentions: {display: 式に現れる位置の語の数, extends: factor, mod: lang.depend_from_position, axis: count}
   context_depth: {display: 文脈の深さ, extends: factor, mod: {of: [v_depend, from], with: preceding_text}, axis: count}
   distance_to_question: {display: 設問からの距離, extends: factor, mod: {of: [v_depend, from], with: following_text}, axis: count}
   preceding_distractors: {display: 前に並ぶ、問いと関係しない情報の数, extends: factor, mod: {of: [v_depend, from], with: preceding_distractor_set}, axis: count}
@@ -3366,6 +3368,62 @@ individuals:
   geo_part_axis_by_label_tokens_m_p_neg_last_L28: {is: axis_value, val: {text: p_neg_last_L28}}
   geo_part_axis_by_label_tokens_m_acc_drop_neg_last_L28: {is: axis_value, val: {text: acc_drop_neg_last_L28}}
   geo_part_axis_by_label_tokens_m_cos_neg_last_L28: {is: axis_value, val: {text: cos_neg_last_L28}}
+  geo_part_axis_specific_to_part: {is: measurement_family}
+  geo_part_axis_specific_to_part_m: {is: family_axis, val: {text: m}}
+  geo_part_axis_specific_to_part_m_n_pre: {is: axis_value, val: {text: n_pre}}
+  geo_part_axis_specific_to_part_m_tokdiff_mod_pre: {is: axis_value, val: {text: tokdiff_mod_pre}}
+  geo_part_axis_specific_to_part_m_acc_mod_pre_mean_L20: {is: axis_value, val: {text: acc_mod_pre_mean_L20}}
+  geo_part_axis_specific_to_part_m_p_mod_pre_mean_L20: {is: axis_value, val: {text: p_mod_pre_mean_L20}}
+  geo_part_axis_specific_to_part_m_acc_k_pre_mean_L20: {is: axis_value, val: {text: acc_k_pre_mean_L20}}
+  geo_part_axis_specific_to_part_m_p_k_pre_mean_L20: {is: axis_value, val: {text: p_k_pre_mean_L20}}
+  geo_part_axis_specific_to_part_m_acc_mod_pre_mean_L28: {is: axis_value, val: {text: acc_mod_pre_mean_L28}}
+  geo_part_axis_specific_to_part_m_p_mod_pre_mean_L28: {is: axis_value, val: {text: p_mod_pre_mean_L28}}
+  geo_part_axis_specific_to_part_m_acc_k_pre_mean_L28: {is: axis_value, val: {text: acc_k_pre_mean_L28}}
+  geo_part_axis_specific_to_part_m_p_k_pre_mean_L28: {is: axis_value, val: {text: p_k_pre_mean_L28}}
+  geo_part_axis_specific_to_part_m_acc_mod_pre_last_L20: {is: axis_value, val: {text: acc_mod_pre_last_L20}}
+  geo_part_axis_specific_to_part_m_p_mod_pre_last_L20: {is: axis_value, val: {text: p_mod_pre_last_L20}}
+  geo_part_axis_specific_to_part_m_acc_k_pre_last_L20: {is: axis_value, val: {text: acc_k_pre_last_L20}}
+  geo_part_axis_specific_to_part_m_p_k_pre_last_L20: {is: axis_value, val: {text: p_k_pre_last_L20}}
+  geo_part_axis_specific_to_part_m_acc_mod_pre_last_L28: {is: axis_value, val: {text: acc_mod_pre_last_L28}}
+  geo_part_axis_specific_to_part_m_p_mod_pre_last_L28: {is: axis_value, val: {text: p_mod_pre_last_L28}}
+  geo_part_axis_specific_to_part_m_acc_k_pre_last_L28: {is: axis_value, val: {text: acc_k_pre_last_L28}}
+  geo_part_axis_specific_to_part_m_p_k_pre_last_L28: {is: axis_value, val: {text: p_k_pre_last_L28}}
+  geo_part_axis_specific_to_part_m_n_post: {is: axis_value, val: {text: n_post}}
+  geo_part_axis_specific_to_part_m_tokdiff_mod_post: {is: axis_value, val: {text: tokdiff_mod_post}}
+  geo_part_axis_specific_to_part_m_acc_mod_post_mean_L20: {is: axis_value, val: {text: acc_mod_post_mean_L20}}
+  geo_part_axis_specific_to_part_m_p_mod_post_mean_L20: {is: axis_value, val: {text: p_mod_post_mean_L20}}
+  geo_part_axis_specific_to_part_m_acc_k_post_mean_L20: {is: axis_value, val: {text: acc_k_post_mean_L20}}
+  geo_part_axis_specific_to_part_m_p_k_post_mean_L20: {is: axis_value, val: {text: p_k_post_mean_L20}}
+  geo_part_axis_specific_to_part_m_acc_mod_post_mean_L28: {is: axis_value, val: {text: acc_mod_post_mean_L28}}
+  geo_part_axis_specific_to_part_m_p_mod_post_mean_L28: {is: axis_value, val: {text: p_mod_post_mean_L28}}
+  geo_part_axis_specific_to_part_m_acc_k_post_mean_L28: {is: axis_value, val: {text: acc_k_post_mean_L28}}
+  geo_part_axis_specific_to_part_m_p_k_post_mean_L28: {is: axis_value, val: {text: p_k_post_mean_L28}}
+  geo_part_axis_specific_to_part_m_acc_mod_post_last_L20: {is: axis_value, val: {text: acc_mod_post_last_L20}}
+  geo_part_axis_specific_to_part_m_p_mod_post_last_L20: {is: axis_value, val: {text: p_mod_post_last_L20}}
+  geo_part_axis_specific_to_part_m_acc_k_post_last_L20: {is: axis_value, val: {text: acc_k_post_last_L20}}
+  geo_part_axis_specific_to_part_m_p_k_post_last_L20: {is: axis_value, val: {text: p_k_post_last_L20}}
+  geo_part_axis_specific_to_part_m_acc_mod_post_last_L28: {is: axis_value, val: {text: acc_mod_post_last_L28}}
+  geo_part_axis_specific_to_part_m_p_mod_post_last_L28: {is: axis_value, val: {text: p_mod_post_last_L28}}
+  geo_part_axis_specific_to_part_m_acc_k_post_last_L28: {is: axis_value, val: {text: acc_k_post_last_L28}}
+  geo_part_axis_specific_to_part_m_p_k_post_last_L28: {is: axis_value, val: {text: p_k_post_last_L28}}
+  geo_part_axis_specific_to_part_m_n_neg: {is: axis_value, val: {text: n_neg}}
+  geo_part_axis_specific_to_part_m_tokdiff_mod_neg: {is: axis_value, val: {text: tokdiff_mod_neg}}
+  geo_part_axis_specific_to_part_m_acc_mod_neg_mean_L20: {is: axis_value, val: {text: acc_mod_neg_mean_L20}}
+  geo_part_axis_specific_to_part_m_p_mod_neg_mean_L20: {is: axis_value, val: {text: p_mod_neg_mean_L20}}
+  geo_part_axis_specific_to_part_m_acc_k_neg_mean_L20: {is: axis_value, val: {text: acc_k_neg_mean_L20}}
+  geo_part_axis_specific_to_part_m_p_k_neg_mean_L20: {is: axis_value, val: {text: p_k_neg_mean_L20}}
+  geo_part_axis_specific_to_part_m_acc_mod_neg_mean_L28: {is: axis_value, val: {text: acc_mod_neg_mean_L28}}
+  geo_part_axis_specific_to_part_m_p_mod_neg_mean_L28: {is: axis_value, val: {text: p_mod_neg_mean_L28}}
+  geo_part_axis_specific_to_part_m_acc_k_neg_mean_L28: {is: axis_value, val: {text: acc_k_neg_mean_L28}}
+  geo_part_axis_specific_to_part_m_p_k_neg_mean_L28: {is: axis_value, val: {text: p_k_neg_mean_L28}}
+  geo_part_axis_specific_to_part_m_acc_mod_neg_last_L20: {is: axis_value, val: {text: acc_mod_neg_last_L20}}
+  geo_part_axis_specific_to_part_m_p_mod_neg_last_L20: {is: axis_value, val: {text: p_mod_neg_last_L20}}
+  geo_part_axis_specific_to_part_m_acc_k_neg_last_L20: {is: axis_value, val: {text: acc_k_neg_last_L20}}
+  geo_part_axis_specific_to_part_m_p_k_neg_last_L20: {is: axis_value, val: {text: p_k_neg_last_L20}}
+  geo_part_axis_specific_to_part_m_acc_mod_neg_last_L28: {is: axis_value, val: {text: acc_mod_neg_last_L28}}
+  geo_part_axis_specific_to_part_m_p_mod_neg_last_L28: {is: axis_value, val: {text: p_mod_neg_last_L28}}
+  geo_part_axis_specific_to_part_m_acc_k_neg_last_L28: {is: axis_value, val: {text: acc_k_neg_last_L28}}
+  geo_part_axis_specific_to_part_m_p_k_neg_last_L28: {is: axis_value, val: {text: p_k_neg_last_L28}}
   geo_answer_relies_on_direction: {is: measurement_family}
   geo_answer_relies_on_direction_m: {is: family_axis, val: {text: m}}
   geo_answer_relies_on_direction_m_n_concepts: {is: axis_value, val: {text: n_concepts}}
@@ -5678,6 +5736,27 @@ individuals:
   o_geo_pat_neg_acc_L20: {is: observation}
   o_geo_pat_neg_tokdiff: {is: observation}
   o_geo_pat_neg_n: {is: observation}
+  o_geo_pas_pre_acc: {is: observation}
+  o_geo_pas_pre_p: {is: observation}
+  o_geo_pas_pre_acc_k: {is: observation}
+  o_geo_pas_pre_acc_L20: {is: observation}
+  o_geo_pas_pre_acc_mean: {is: observation}
+  o_geo_pas_pre_tokdiff: {is: observation}
+  o_geo_pas_pre_n: {is: observation}
+  o_geo_pas_post_acc: {is: observation}
+  o_geo_pas_post_p: {is: observation}
+  o_geo_pas_post_acc_k: {is: observation}
+  o_geo_pas_post_acc_L20: {is: observation}
+  o_geo_pas_post_acc_mean: {is: observation}
+  o_geo_pas_post_tokdiff: {is: observation}
+  o_geo_pas_post_n: {is: observation}
+  o_geo_pas_neg_acc: {is: observation}
+  o_geo_pas_neg_p: {is: observation}
+  o_geo_pas_neg_acc_k: {is: observation}
+  o_geo_pas_neg_acc_L20: {is: observation}
+  o_geo_pas_neg_acc_mean: {is: observation}
+  o_geo_pas_neg_tokdiff: {is: observation}
+  o_geo_pas_neg_n: {is: observation}
   o_geo_ard_mean_t: {is: observation}
   o_geo_ard_p: {is: observation}
   o_geo_ard_changed: {is: observation}
@@ -6061,6 +6140,8 @@ individuals:
   b_opaque_region_built_by_reading: {is: item_done}
   h_region_beyond_text_overlap: {is: hyp_refuted}
   b_region_beyond_text_overlap: {is: item_done}
+  h_region_in_low_overlap_pairs: {is: hyp_untested}
+  b_region_in_low_overlap_pairs: {is: item_queued}
   h_prosody_anchors_region: {is: hyp_untested}
   b_prosody_anchors_region: {is: item_queued}
   h_identifier_unique_by_region: {is: hyp_refuted}
@@ -6091,6 +6172,8 @@ individuals:
   b_answer_direction_stability_by_distractor: {is: item_done}
   h_answer_direction_by_depth_order_balanced: {is: hyp_supported}
   b_answer_direction_by_depth_order_balanced: {is: item_done}
+  h_answer_direction_lowered_by_position_mentions: {is: hyp_untested}
+  b_answer_direction_lowered_by_position_mentions: {is: item_queued}
   h_direction_reaches_point_by_teaching: {is: hyp_untested}
   b_direction_reaches_point_by_teaching: {is: item_queued}
   h_direction_reaches_point_by_learned_disposition: {is: hyp_untested}
@@ -6099,8 +6182,8 @@ individuals:
   b_direction_display_by_occurrent: {is: item_queued}
   h_part_axis_by_label_tokens: {is: hyp_supported}
   b_part_axis_by_label_tokens: {is: item_done}
-  h_part_axis_specific_to_part: {is: hyp_untested}
-  b_part_axis_specific_to_part: {is: item_queued}
+  h_part_axis_specific_to_part: {is: hyp_mixed}
+  b_part_axis_specific_to_part: {is: item_done}
   h_part_axis_relation_by_layer: {is: hyp_untested}
   b_part_axis_relation_by_layer: {is: item_queued}
   h_expression_point_names_identifier: {is: hyp_untested}
@@ -6860,6 +6943,12 @@ individuals:
   b_spot_kind_checks_as_law: {is: item_done}
   h_reference_checks_as_law: {is: hyp_untested}
   b_reference_checks_as_law: {is: item_queued}
+  h_check_free_of_display: {is: hyp_untested}
+  b_check_free_of_display: {is: item_queued}
+  h_check_free_of_names: {is: hyp_untested}
+  b_check_free_of_names: {is: item_queued}
+  h_root_needs_name: {is: hyp_untested}
+  b_root_needs_name: {is: item_queued}
   o_sys_skl2_ran: {is: observation}
   o_sys_skl2_agree: {is: observation}
   o_sys_skl2_disagree: {is: observation}
@@ -14877,6 +14966,119 @@ facts:
   - {is: v_spell, from: geo_part_axis_by_label_tokens_m_cos_neg_last_L28, to: cos_neg_last_L28}
   - {is: v_entry_of, from: '{m}', to: geo_part_axis_by_label_tokens}
   - {is: v_metric_of, from: geo_part_axis_by_label_tokens, to: mean_value}
+  - {is: v_file_of, from: geo_part_axis_specific_to_part.json, to: geo_part_axis_specific_to_part}
+  - {is: v_rows_of, from: [rows], to: geo_part_axis_specific_to_part}
+  - {is: v_axis_of, from: geo_part_axis_specific_to_part_m, to: geo_part_axis_specific_to_part}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_n_pre, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_n_pre, to: n_pre}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_tokdiff_mod_pre, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_tokdiff_mod_pre, to: tokdiff_mod_pre}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_pre_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_pre_mean_L20, to: acc_mod_pre_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_pre_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_pre_mean_L20, to: p_mod_pre_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_pre_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_pre_mean_L20, to: acc_k_pre_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_pre_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_pre_mean_L20, to: p_k_pre_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_pre_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_pre_mean_L28, to: acc_mod_pre_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_pre_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_pre_mean_L28, to: p_mod_pre_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_pre_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_pre_mean_L28, to: acc_k_pre_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_pre_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_pre_mean_L28, to: p_k_pre_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_pre_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_pre_last_L20, to: acc_mod_pre_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_pre_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_pre_last_L20, to: p_mod_pre_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_pre_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_pre_last_L20, to: acc_k_pre_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_pre_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_pre_last_L20, to: p_k_pre_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_pre_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_pre_last_L28, to: acc_mod_pre_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_pre_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_pre_last_L28, to: p_mod_pre_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_pre_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_pre_last_L28, to: acc_k_pre_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_pre_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_pre_last_L28, to: p_k_pre_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_n_post, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_n_post, to: n_post}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_tokdiff_mod_post, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_tokdiff_mod_post, to: tokdiff_mod_post}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_post_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_post_mean_L20, to: acc_mod_post_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_post_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_post_mean_L20, to: p_mod_post_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_post_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_post_mean_L20, to: acc_k_post_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_post_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_post_mean_L20, to: p_k_post_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_post_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_post_mean_L28, to: acc_mod_post_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_post_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_post_mean_L28, to: p_mod_post_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_post_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_post_mean_L28, to: acc_k_post_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_post_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_post_mean_L28, to: p_k_post_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_post_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_post_last_L20, to: acc_mod_post_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_post_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_post_last_L20, to: p_mod_post_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_post_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_post_last_L20, to: acc_k_post_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_post_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_post_last_L20, to: p_k_post_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_post_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_post_last_L28, to: acc_mod_post_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_post_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_post_last_L28, to: p_mod_post_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_post_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_post_last_L28, to: acc_k_post_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_post_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_post_last_L28, to: p_k_post_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_n_neg, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_n_neg, to: n_neg}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_tokdiff_mod_neg, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_tokdiff_mod_neg, to: tokdiff_mod_neg}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_neg_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_neg_mean_L20, to: acc_mod_neg_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_neg_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_neg_mean_L20, to: p_mod_neg_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_neg_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_neg_mean_L20, to: acc_k_neg_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_neg_mean_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_neg_mean_L20, to: p_k_neg_mean_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_neg_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_neg_mean_L28, to: acc_mod_neg_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_neg_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_neg_mean_L28, to: p_mod_neg_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_neg_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_neg_mean_L28, to: acc_k_neg_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_neg_mean_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_neg_mean_L28, to: p_k_neg_mean_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_neg_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_neg_last_L20, to: acc_mod_neg_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_neg_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_neg_last_L20, to: p_mod_neg_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_neg_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_neg_last_L20, to: acc_k_neg_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_neg_last_L20, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_neg_last_L20, to: p_k_neg_last_L20}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_mod_neg_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_mod_neg_last_L28, to: acc_mod_neg_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_mod_neg_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_mod_neg_last_L28, to: p_mod_neg_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_acc_k_neg_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_acc_k_neg_last_L28, to: acc_k_neg_last_L28}
+  - {is: v_value_of, from: geo_part_axis_specific_to_part_m_p_k_neg_last_L28, to: geo_part_axis_specific_to_part_m}
+  - {is: v_spell, from: geo_part_axis_specific_to_part_m_p_k_neg_last_L28, to: p_k_neg_last_L28}
+  - {is: v_entry_of, from: '{m}', to: geo_part_axis_specific_to_part}
+  - {is: v_metric_of, from: geo_part_axis_specific_to_part, to: mean_value}
   - {is: v_file_of, from: geo_answer_relies_on_direction.json, to: geo_answer_relies_on_direction}
   - {is: v_rows_of, from: [rows], to: geo_answer_relies_on_direction}
   - {is: v_axis_of, from: geo_answer_relies_on_direction_m, to: geo_answer_relies_on_direction}
@@ -16611,6 +16813,31 @@ facts:
   - {is: v_support, from: o_geo_pat_post_p, to: h_part_axis_by_label_tokens}
   - {is: v_support, from: o_geo_pat_neg_acc, to: h_part_axis_by_label_tokens}
   - {is: v_support, from: o_geo_pat_neg_p, to: h_part_axis_by_label_tokens}
+  - {is: v_refer, from: o_geo_pas_pre_acc, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_pre_last_L28.mean_value, to: 0.66, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_pre_p, to: {is: v_level, from: geo_part_axis_specific_to_part.p_mod_pre_last_L28.mean_value, to: 0}}
+  - {is: v_refer, from: o_geo_pas_pre_acc_k, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_k_pre_last_L28.mean_value, to: 0.918, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_pre_acc_L20, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_pre_last_L20.mean_value, to: 0.361, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_pre_acc_mean, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_pre_mean_L28.mean_value, to: 1.0, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_pre_tokdiff, to: {is: v_near, from: geo_part_axis_specific_to_part.tokdiff_mod_pre.mean_value, to: 4.354, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_pre_n, to: {is: v_level, from: geo_part_axis_specific_to_part.n_pre.mean_value, to: 147}}
+  - {is: v_refer, from: o_geo_pas_post_acc, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_post_last_L28.mean_value, to: 0.54, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_post_p, to: {is: v_near, from: geo_part_axis_specific_to_part.p_mod_post_last_L28.mean_value, to: 0.207, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_post_acc_k, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_k_post_last_L28.mean_value, to: 0.98, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_post_acc_L20, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_post_last_L20.mean_value, to: 0.713, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_post_acc_mean, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_post_mean_L28.mean_value, to: 1.0, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_post_tokdiff, to: {is: v_near, from: geo_part_axis_specific_to_part.tokdiff_mod_post.mean_value, to: 4.393, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_post_n, to: {is: v_level, from: geo_part_axis_specific_to_part.n_post.mean_value, to: 150}}
+  - {is: v_refer, from: o_geo_pas_neg_acc, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_neg_last_L28.mean_value, to: 0.996, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_neg_p, to: {is: v_level, from: geo_part_axis_specific_to_part.p_mod_neg_last_L28.mean_value, to: 0}}
+  - {is: v_refer, from: o_geo_pas_neg_acc_k, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_k_neg_last_L28.mean_value, to: 0.965, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_neg_acc_L20, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_neg_last_L20.mean_value, to: 0.135, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_neg_acc_mean, to: {is: v_near, from: geo_part_axis_specific_to_part.acc_mod_neg_mean_L28.mean_value, to: 1.0, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_neg_tokdiff, to: {is: v_near, from: geo_part_axis_specific_to_part.tokdiff_mod_neg.mean_value, to: 5.042, new: 0.001}}
+  - {is: v_refer, from: o_geo_pas_neg_n, to: {is: v_level, from: geo_part_axis_specific_to_part.n_neg.mean_value, to: 259}}
+  - {is: v_support, from: o_geo_pas_post_acc, to: h_part_axis_specific_to_part}
+  - {is: v_support, from: o_geo_pas_post_p, to: h_part_axis_specific_to_part}
+  - {is: v_contradict, from: o_geo_pas_neg_acc, to: h_part_axis_specific_to_part}
+  - {is: v_contradict, from: o_geo_pas_neg_p, to: h_part_axis_specific_to_part}
   - {is: v_refer, from: o_geo_ard_mean_t, to: {is: v_near, from: geo_answer_relies_on_direction.mean_t.mean_value, to: 0.016, new: 0.001}}
   - {is: v_refer, from: o_geo_ard_p, to: {is: v_near, from: geo_answer_relies_on_direction.p_t.mean_value, to: 0.492, new: 0.001}}
   - {is: v_refer, from: o_geo_ard_changed, to: {is: v_near, from: geo_answer_relies_on_direction.changed.mean_value, to: 0.049, new: 0.001}}
@@ -16733,6 +16960,10 @@ facts:
   - {is: v_refer, from: h_region_beyond_text_overlap, to: {is: v_immune, from: midpoint_membership, to: label_token_positions}}
   - {is: v_check, from: b_region_beyond_text_overlap, to: h_region_beyond_text_overlap}
   - {is: v_ground, from: d_road_region, to: h_region_beyond_text_overlap}
+  - {is: v_refer, from: h_region_in_low_overlap_pairs, to: {is: v_depend, from: midpoint_membership, to: opaque_expression}}
+  - {is: v_scope, from: low_overlap_pair, to: h_region_in_low_overlap_pairs}
+  - {is: v_check, from: b_region_in_low_overlap_pairs, to: h_region_in_low_overlap_pairs}
+  - {is: v_ground, from: d_road_region, to: h_region_in_low_overlap_pairs}
   - {is: v_refer, from: h_prosody_anchors_region, to: {is: v_raise, from: prosodic_phrase, to: midpoint_membership}}
   - {is: v_check, from: b_prosody_anchors_region, to: h_prosody_anchors_region}
   - {is: v_ground, from: d_road_region, to: h_prosody_anchors_region}
@@ -16778,6 +17009,9 @@ facts:
   - {is: v_refer, from: h_answer_direction_by_depth_order_balanced, to: {is: ontology.v_rely, from: task_performance, to: [formula_part_direction, lang.depth_limitation, verdict_pair]}}
   - {is: v_check, from: b_answer_direction_by_depth_order_balanced, to: h_answer_direction_by_depth_order_balanced}
   - {is: v_ground, from: d_road_region, to: h_answer_direction_by_depth_order_balanced}
+  - {is: v_refer, from: h_answer_direction_lowered_by_position_mentions, to: {is: v_lower, from: position_mentions, to: task_performance}}
+  - {is: v_check, from: b_answer_direction_lowered_by_position_mentions, to: h_answer_direction_lowered_by_position_mentions}
+  - {is: v_ground, from: d_road_region, to: h_answer_direction_lowered_by_position_mentions}
   - {is: v_refer, from: h_direction_reaches_point_by_teaching, to: {is: ontology.v_rely, from: formula_part_direction, to: teaching}}
   - {is: v_check, from: b_direction_reaches_point_by_teaching, to: h_direction_reaches_point_by_teaching}
   - {is: v_ground, from: d_road_region, to: h_direction_reaches_point_by_teaching}
@@ -18713,6 +18947,15 @@ facts:
   - {is: v_refer, from: h_reference_checks_as_law, to: {is: v_depend, from: type_check_result, to: [syntax.law_rule, syntax.extends]}}
   - {is: v_check, from: b_reference_checks_as_law, to: h_reference_checks_as_law}
   - {is: v_ground, from: d_road_checker, to: h_reference_checks_as_law}
+  - {is: v_refer, from: h_check_free_of_display, to: {is: lang.v_not_depend, from: type_check_result, to: syntax.display}}
+  - {is: v_check, from: b_check_free_of_display, to: h_check_free_of_display}
+  - {is: v_ground, from: d_road_japanese, to: h_check_free_of_display}
+  - {is: v_refer, from: h_check_free_of_names, to: {is: lang.v_not_depend, from: type_check_result, to: lang.name_choice}}
+  - {is: v_check, from: b_check_free_of_names, to: h_check_free_of_names}
+  - {is: v_ground, from: d_road_japanese, to: h_check_free_of_names}
+  - {is: v_refer, from: h_root_needs_name, to: {is: v_depend, from: syntax.identifier, to: [lang.name_choice, syntax.base, syntax.axis]}}
+  - {is: v_check, from: b_root_needs_name, to: h_root_needs_name}
+  - {is: v_ground, from: d_road_japanese, to: h_root_needs_name}
   - {is: v_refer, from: o_sys_skl2_ran, to: {is: v_level, from: sys_spot_kind_checks_as_law_v2.summary.n_ran.mean_value, to: 404}}
   - {is: v_refer, from: o_sys_skl2_agree, to: {is: v_level, from: sys_spot_kind_checks_as_law_v2.summary.n_agree.mean_value, to: 404}}
   - {is: v_refer, from: o_sys_skl2_disagree, to: {is: v_level, from: sys_spot_kind_checks_as_law_v2.summary.n_disagree.mean_value, to: 0}}
