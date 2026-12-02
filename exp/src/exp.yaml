@@ -2891,6 +2891,13 @@ individuals:
   sys_law_given_by_formula_m_opaque_formula_errors: {is: axis_value, val: {text: opaque_formula_errors}}
   sys_law_given_by_formula_m_n_given: {is: axis_value, val: {text: n_given}}
   sys_law_given_by_formula_m_n_distinct: {is: axis_value, val: {text: n_distinct}}
+  sys_identifier_free_of_display: {is: measurement_family}
+  sys_identifier_free_of_display_c: {is: family_axis, val: {text: c}}
+  sys_identifier_free_of_display_c_summary: {is: axis_value, val: {text: summary}}
+  sys_identifier_free_of_display_m: {is: family_axis, val: {text: m}}
+  sys_identifier_free_of_display_m_base_errors: {is: axis_value, val: {text: base_errors}}
+  sys_identifier_free_of_display_m_attr_strip_errors: {is: axis_value, val: {text: attr_strip_errors}}
+  sys_identifier_free_of_display_m_attr_strip_rule_moved_errors: {is: axis_value, val: {text: attr_strip_rule_moved_errors}}
   sys_parent_endpoint_as_law_rule: {is: measurement_family}
   sys_parent_endpoint_as_law_rule_c: {is: family_axis, val: {text: c}}
   sys_parent_endpoint_as_law_rule_c_summary: {is: axis_value, val: {text: summary}}
@@ -5972,6 +5979,9 @@ individuals:
   o_lgf_formula: {is: observation}
   o_lgf_given: {is: observation}
   o_lgf_distinct: {is: observation}
+  o_ifd_base: {is: observation}
+  o_ifd_strip: {is: observation}
+  o_ifd_moved: {is: observation}
   h_unnamed_error_as_law_rule: {is: hyp_untested}
   b_unnamed_error_as_law_rule: {is: item_queued}
   h_parent_endpoint_as_law_rule: {is: hyp_supported}
@@ -6981,8 +6991,8 @@ individuals:
   b_root_needs_name: {is: item_done}
   h_law_given_by_formula: {is: hyp_refuted}
   b_law_given_by_formula: {is: item_done}
-  h_identifier_free_of_display: {is: hyp_untested}
-  b_identifier_free_of_display: {is: item_queued}
+  h_identifier_free_of_display: {is: hyp_supported}
+  b_identifier_free_of_display: {is: item_done}
   h_node_refs_as_law: {is: hyp_untested}
   b_node_refs_as_law: {is: item_queued}
   h_grammar_refs_on_grammar: {is: hyp_untested}
@@ -14041,6 +14051,20 @@ facts:
   - {is: v_spell, from: sys_law_given_by_formula_m_n_distinct, to: n_distinct}
   - {is: v_entry_of, from: '{m}', to: sys_law_given_by_formula}
   - {is: v_metric_of, from: sys_law_given_by_formula, to: mean_value}
+  - {is: v_file_of, from: sys_identifier_free_of_display.json, to: sys_identifier_free_of_display}
+  - {is: v_axis_of, from: sys_identifier_free_of_display_c, to: sys_identifier_free_of_display}
+  - {is: v_keys_of, from: '#', to: sys_identifier_free_of_display_c}
+  - {is: v_value_of, from: sys_identifier_free_of_display_c_summary, to: sys_identifier_free_of_display_c}
+  - {is: v_spell, from: sys_identifier_free_of_display_c_summary, to: ['summary']}
+  - {is: v_axis_of, from: sys_identifier_free_of_display_m, to: sys_identifier_free_of_display}
+  - {is: v_value_of, from: sys_identifier_free_of_display_m_base_errors, to: sys_identifier_free_of_display_m}
+  - {is: v_spell, from: sys_identifier_free_of_display_m_base_errors, to: base_errors}
+  - {is: v_value_of, from: sys_identifier_free_of_display_m_attr_strip_errors, to: sys_identifier_free_of_display_m}
+  - {is: v_spell, from: sys_identifier_free_of_display_m_attr_strip_errors, to: attr_strip_errors}
+  - {is: v_value_of, from: sys_identifier_free_of_display_m_attr_strip_rule_moved_errors, to: sys_identifier_free_of_display_m}
+  - {is: v_spell, from: sys_identifier_free_of_display_m_attr_strip_rule_moved_errors, to: attr_strip_rule_moved_errors}
+  - {is: v_entry_of, from: '{m}', to: sys_identifier_free_of_display}
+  - {is: v_metric_of, from: sys_identifier_free_of_display, to: mean_value}
   - {is: v_entry_of, from: '{m}', to: sys_check_free_of_dictionary}
   - {is: v_metric_of, from: sys_check_free_of_dictionary, to: mean_value}
   - {is: v_file_of, from: sys_parent_endpoint_as_law_rule.json, to: sys_parent_endpoint_as_law_rule}
@@ -16480,6 +16504,10 @@ facts:
   - {is: v_refer, from: o_lgf_given, to: {is: v_level, from: sys_law_given_by_formula.summary.n_given.mean_value, to: 5}}
   - {is: v_refer, from: o_lgf_distinct, to: {is: v_level, from: sys_law_given_by_formula.summary.n_distinct.mean_value, to: 2}}
   - {is: v_contradict, from: o_lgf_distinct, to: h_law_given_by_formula}
+  - {is: v_refer, from: o_ifd_base, to: {is: v_level, from: sys_identifier_free_of_display.summary.base_errors.mean_value, to: 0}}
+  - {is: v_refer, from: o_ifd_strip, to: {is: v_level, from: sys_identifier_free_of_display.summary.attr_strip_errors.mean_value, to: 799}}
+  - {is: v_refer, from: o_ifd_moved, to: {is: v_level, from: sys_identifier_free_of_display.summary.attr_strip_rule_moved_errors.mean_value, to: 0}}
+  - {is: v_support, from: o_ifd_moved, to: h_identifier_free_of_display}
   - {is: v_support, from: o_cfd_prim_crash, to: h_root_needs_name}
   - {is: v_refer, from: h_unnamed_error_as_law_rule, to: {is: v_depend, from: type_check_result, to: syntax.law_rule}}
   - {is: v_check, from: b_unnamed_error_as_law_rule, to: h_unnamed_error_as_law_rule}
