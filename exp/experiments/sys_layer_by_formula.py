@@ -28,8 +28,17 @@
   - is の値は、点の前の領域名を見ずに、点の後ろの名前で基礎の語と照らす。base の語の名前は、型検査が層をまたいで重ならないよう検査している。
   - 足した refer の文は、節点から基礎の語への参照だけ。基礎の語どうしや、事実の節（facts）からの参照は足さない。
   - 足した文が、layered 以外の法則（たとえば名前や一意の法則）に触れるかは分からない。触れたときは mixed とし、どの法則かを記録する。
+訂正（実行の後に書き足す。最初の結果は sys_layer_by_formula.json にそのまま残す）:
+  - 手順は「cscl の下の yaml」を読んだが、登録の前に 8 と数えたのは cscl/library の下だけだった。
+    cscl/trial の試しのファイル（full3〜6、domain を持たない）にも ontology と同じ base の語 6 つがあり、
+    その 6 つは領域が一つに決まらない（n_unresolved 6）として、層の文を足さず、layered で確かめなかった。
+  - 最初の結果は、手順どおりに反証（決まらない語があり、layered にも新しい違反が 1 つ）。
+    layered の違反（ontology.v_above が syntax の above を参照する）は、決まった 2 語の側にあり、この読み違いと関わらない。
+  - 訂正: --scope library で、cscl/library の下だけを読む。結果は sys_layer_by_formula_library.json に書き、判定の基準は同じ。
+    訂正の判定は、最初の判定を置き換えない。二つを並べて記録する。
 使い方:
   python exp/experiments/sys_layer_by_formula.py
+  python exp/experiments/sys_layer_by_formula.py --scope library
 """
 import contextlib
 import importlib
@@ -53,7 +62,9 @@ def tail(w):
 
 
 def main():
-    assert not OUT.exists(), f"{OUT.name} はもう記録してある（走らせ直さない）"
+    lib = sys.argv[1:] == ["--scope", "library"]
+    out = OUT.with_name("sys_layer_by_formula_library.json") if lib else OUT
+    assert not out.exists(), f"{out.name} はもう記録してある（走らせ直さない）"
     rev = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     tree = Path(tempfile.mkdtemp(prefix="lbf_"))
     arc = subprocess.run(["git", "archive", rev], cwd=ROOT, capture_output=True, check=True).stdout
@@ -66,7 +77,7 @@ def main():
     base_errors = len(tc.errors)
 
     owner = {}
-    for p in sorted((tree / "cscl").rglob("*.yaml")):
+    for p in sorted((tree / ("cscl/library" if lib else "cscl")).rglob("*.yaml")):
         y = yaml.safe_load(p.read_text(encoding="utf-8"))
         if isinstance(y, dict) and isinstance(y.get("base"), dict):
             for w in y["base"]:
@@ -130,7 +141,7 @@ def main():
             "unresolved 決まらない": unresolved, "uses 使う場所": [list(u) for u in uses],
             "new 新しい違反": [{"law": lid, "binding": dict(b)} for lid, b in new][:100],
             "new_by_law 法則ごと": dict(by_law), "errors 誤り": {"list": [str(e) for e in tc.errors][:50]}}
-    OUT.write_text(json.dumps({"rev": rev, "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
+    out.write_text(json.dumps({"rev": rev, "scope": "library" if lib else "cscl", "rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(s, ensure_ascii=False))
     print(json.dumps({"h_layer_by_formula": verdict}))
 
