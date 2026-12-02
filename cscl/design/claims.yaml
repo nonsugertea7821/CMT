@@ -679,8 +679,8 @@ individuals:
   b_differentia_pairs_by_written_pairs: {is: exp.item_queued}
   h_layer_by_formula: {is: exp.hyp_refuted}
   b_layer_by_formula: {is: exp.item_done}
-  h_base_layer_by_use: {is: exp.hyp_untested}
-  b_base_layer_by_use: {is: exp.item_queued}
+  h_base_layer_by_use: {is: exp.hyp_supported}
+  b_base_layer_by_use: {is: exp.item_done}
   h_base_layer_in_checker: {is: exp.hyp_untested}
   b_base_layer_in_checker: {is: exp.item_queued}
   h_twins_flag_synonyms: {is: exp.hyp_untested}
@@ -931,6 +931,12 @@ individuals:
   o_lbf_lib_uses: {is: exp.observation}
   o_lbf_lib_layered: {is: exp.observation}
   o_lbf_lib_other: {is: exp.observation}
+  o_blu_base_layered: {is: exp.observation}
+  o_blu_moved_errors: {is: exp.observation}
+  o_blu_moved_uses: {is: exp.observation}
+  o_blu_moved_layered: {is: exp.observation}
+  o_blu_moved_other: {is: exp.observation}
+  o_blu_rule_differs: {is: exp.observation}
   o_sys_csh_given: {is: exp.observation}
   o_sys_csh_unnamed: {is: exp.observation}
   o_sys_lgr_mixed_flagged: {is: exp.observation}
@@ -2589,6 +2595,13 @@ facts:
   - {is: v_refer, from: h_base_layer_by_use, to: {is: v_depend, from: syntax.base, to: [syntax.domain, syntax.use_word]}}
   - {is: exp.v_check, from: b_base_layer_by_use, to: h_base_layer_by_use}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_base_layer_by_use}
+  - {is: v_refer, from: o_blu_base_layered, to: {is: v_level, from: sys_base_layer_by_use.base_new_layered.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_blu_moved_errors, to: {is: v_level, from: sys_base_layer_by_use.moved_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_blu_moved_uses, to: {is: v_level, from: sys_base_layer_by_use.moved_n_uses.mean_value, to: 101.0}}
+  - {is: v_refer, from: o_blu_moved_layered, to: {is: v_level, from: sys_base_layer_by_use.moved_new_layered.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_blu_moved_other, to: {is: v_level, from: sys_base_layer_by_use.moved_new_other.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_blu_rule_differs, to: {is: v_level, from: sys_base_layer_by_use.moved_rule_differs.mean_value, to: 7.0}}
+  - {is: exp.v_support, from: o_blu_moved_layered, to: h_base_layer_by_use}
   - {is: v_refer, from: h_base_layer_in_checker, to: {is: v_depend, from: syntax.base, to: [syntax.domain, syntax.law_rule]}}
   - {is: exp.v_check, from: b_base_layer_in_checker, to: h_base_layer_in_checker}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_base_layer_in_checker}
