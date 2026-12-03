@@ -1229,6 +1229,18 @@ individuals:
   geo_region_place_across_readouts_cond_agree_T_genus_neighbors: {is: axis_value, val: {text: agree_T_genus_neighbors}}
   geo_region_place_across_readouts_cond_lopsided: {is: axis_value, val: {text: lopsided}}
   geo_region_place_by_genus_size: {is: measurement_family}
+  geo_partial_overlap_by_word_readout: {is: measurement_family}
+  geo_partial_overlap_by_word_readout_cond: {is: family_axis, val: {text: cond}}
+  geo_partial_overlap_by_word_readout_cond_n_C: {is: axis_value, val: {text: n_C}}
+  geo_partial_overlap_by_word_readout_cond_n_outside: {is: axis_value, val: {text: n_outside}}
+  geo_partial_overlap_by_word_readout_cond_n_W: {is: axis_value, val: {text: n_W}}
+  geo_partial_overlap_by_word_readout_cond_n_P_W: {is: axis_value, val: {text: n_P_W}}
+  geo_partial_overlap_by_word_readout_cond_n_W_in_D: {is: axis_value, val: {text: n_W_in_D}}
+  geo_partial_overlap_by_word_readout_cond_chain_W: {is: axis_value, val: {text: chain_W}}
+  geo_partial_overlap_by_word_readout_cond_state_P: {is: axis_value, val: {text: state_P}}
+  geo_partial_overlap_by_word_readout_cond_state_Q: {is: axis_value, val: {text: state_Q}}
+  geo_partial_overlap_by_word_readout_cond_gap: {is: axis_value, val: {text: gap}}
+  geo_partial_overlap_by_word_readout_cond_perm_p: {is: axis_value, val: {text: perm_p}}
   geo_region_place_by_genus_size_cond: {is: family_axis, val: {text: cond}}
   geo_region_place_by_genus_size_cond_n_C: {is: axis_value, val: {text: n_C}}
   geo_region_place_by_genus_size_cond_n_chain: {is: axis_value, val: {text: n_chain}}
@@ -6041,6 +6053,13 @@ individuals:
   o_rar_agree_word_neighbors: {is: observation}
   o_rar_agree_genus_neighbors: {is: observation}
   o_rgz_n_genus: {is: observation}
+  o_pow_n_w: {is: observation}
+  o_pow_n_p_w: {is: observation}
+  o_pow_w_in_d: {is: observation}
+  o_pow_chain_w: {is: observation}
+  o_pow_state_p: {is: observation}
+  o_pow_gap: {is: observation}
+  o_pow_p: {is: observation}
   o_rgz_auc: {is: observation}
   o_rgz_dev: {is: observation}
   o_rgz_p: {is: observation}
@@ -6619,8 +6638,8 @@ individuals:
   b_region_place_split: {is: item_done}
   h_region_place_by_partial_overlap: {is: hyp_supported}
   b_region_place_by_partial_overlap: {is: item_done}
-  h_partial_overlap_by_word_readout: {is: hyp_untested}
-  b_partial_overlap_by_word_readout: {is: item_queued}
+  h_partial_overlap_by_word_readout: {is: hyp_refuted}
+  b_partial_overlap_by_word_readout: {is: item_done}
   h_region_place_same_predicates: {is: hyp_refuted}
   b_region_place_same_predicates: {is: item_done}
   h_readout_by_answer_effect: {is: hyp_untested}
@@ -10588,6 +10607,31 @@ facts:
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_across_readouts}
   - {is: v_metric_of, from: geo_region_place_across_readouts, to: mean_value}
   - {is: v_file_of, from: geo_region_place_by_genus_size.json, to: geo_region_place_by_genus_size}
+  - {is: v_file_of, from: geo_partial_overlap_by_word_readout.json, to: geo_partial_overlap_by_word_readout}
+  - {is: v_rows_of, from: [rows], to: geo_partial_overlap_by_word_readout}
+  - {is: v_axis_of, from: geo_partial_overlap_by_word_readout_cond, to: geo_partial_overlap_by_word_readout}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_n_C, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_n_C, to: n_C}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_n_outside, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_n_outside, to: n_outside}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_n_W, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_n_W, to: n_W}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_n_P_W, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_n_P_W, to: n_P_W}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_n_W_in_D, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_n_W_in_D, to: n_W_in_D}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_chain_W, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_chain_W, to: chain_W}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_state_P, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_state_P, to: state_P}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_state_Q, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_state_Q, to: state_Q}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_gap, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_gap, to: gap}
+  - {is: v_value_of, from: geo_partial_overlap_by_word_readout_cond_perm_p, to: geo_partial_overlap_by_word_readout_cond}
+  - {is: v_spell, from: geo_partial_overlap_by_word_readout_cond_perm_p, to: perm_p}
+  - {is: v_entry_of, from: '{cond}', to: geo_partial_overlap_by_word_readout}
+  - {is: v_metric_of, from: geo_partial_overlap_by_word_readout, to: mean_value}
   - {is: v_rows_of, from: [rows], to: geo_region_place_by_genus_size}
   - {is: v_axis_of, from: geo_region_place_by_genus_size_cond, to: geo_region_place_by_genus_size}
   - {is: v_value_of, from: geo_region_place_by_genus_size_cond_n_C, to: geo_region_place_by_genus_size_cond}
@@ -18003,6 +18047,14 @@ facts:
   - {is: v_refer, from: o_rar_agree_genus_neighbors, to: {is: v_level, from: geo_region_place_across_readouts.agree_T_genus_neighbors.mean_value, to: 0.8867924528301887}}
   - {is: v_contradict, from: o_rar_n_c, to: h_region_place_across_readouts}
   - {is: v_refer, from: o_rgz_n_genus, to: {is: v_level, from: geo_region_place_by_genus_size.n_genus_C.mean_value, to: 2.0}}
+  - {is: v_refer, from: o_pow_n_w, to: {is: v_level, from: geo_partial_overlap_by_word_readout.n_W.mean_value, to: 112.0}}
+  - {is: v_refer, from: o_pow_n_p_w, to: {is: v_level, from: geo_partial_overlap_by_word_readout.n_P_W.mean_value, to: 48.0}}
+  - {is: v_refer, from: o_pow_w_in_d, to: {is: v_level, from: geo_partial_overlap_by_word_readout.n_W_in_D.mean_value, to: 11.0}}
+  - {is: v_refer, from: o_pow_chain_w, to: {is: v_level, from: geo_partial_overlap_by_word_readout.chain_W.mean_value, to: 0.9375}}
+  - {is: v_refer, from: o_pow_state_p, to: {is: v_level, from: geo_partial_overlap_by_word_readout.state_P.mean_value, to: 0.020833333333333332}}
+  - {is: v_refer, from: o_pow_gap, to: {is: v_level, from: geo_partial_overlap_by_word_readout.gap.mean_value, to: -0.07291666666666667}}
+  - {is: v_refer, from: o_pow_p, to: {is: v_level, from: geo_partial_overlap_by_word_readout.perm_p.mean_value, to: 0.9832}}
+  - {is: v_contradict, from: o_pow_state_p, to: h_partial_overlap_by_word_readout}
   - {is: v_refer, from: o_rgz_auc, to: {is: v_level, from: geo_region_place_by_genus_size.auc.mean_value, to: 0.47058823529411764}}
   - {is: v_refer, from: o_rgz_dev, to: {is: v_level, from: geo_region_place_by_genus_size.dev.mean_value, to: 0.02941176470588236}}
   - {is: v_refer, from: o_rgz_p, to: {is: v_level, from: geo_region_place_by_genus_size.perm_p.mean_value, to: 0.4814}}
