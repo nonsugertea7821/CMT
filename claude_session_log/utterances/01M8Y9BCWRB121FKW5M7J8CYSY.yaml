@@ -1,0 +1,207 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T15:46:13.528Z（UTC）
+individuals:
+  01M8Y9BCWRB121FKW5M7J8CYSY:
+    is: session_summary
+    display: 発言 7260
+    val:
+      order: 7260
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, ListAgents, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent
+
+        **Standing rules (all still apply)**
+        - Repo and tools:
+          - nonsugertea7821/CMT at /home/user/CMT.
+          - Python is /home/user/venv/bin/python. CPU only.
+          - Use Qwen models from the local cache (HF_HUB_OFFLINE=1).
+        - Writing:
+          - Use plain Japanese in PR bodies.
+          - Don't overclaim. Separate fact from interpretation.
+          - Label side paths わき道.
+        - Git:
+          - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+          - Commit trailer:
+            ```
+            Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+            Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+            ```
+          - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+        - GitHub (gh api REST only):
+          - Create a PR: `gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x -F draft=true`.
+          - Set its body: `gh api -X PATCH .../pulls/N -F body=@file` (write the file in the scratchpad).
+          - Assign every PR: `gh api -X POST .../issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+          - Watch every PR with subscribe_pr_activity.
+          - Undraft: `gh api -X POST .../pulls/N/ccr/ready_for_review`.
+          - CI: `gh api .../commits/<sha>/check-runs`.
+          - Issue search must include `is:issue`.
+          - Claude never merges.
+          - Never push empty commits, or close and reopen a PR, to kick CI.
+          - Never push to merged branches. Use a new name like `-2`, but note that auto-merge then won't apply.
+        - Fetching main: always use `git fetch -q origin main:refs/remotes/origin/main`. Create worktrees with `git worktree add -q -b <branch> .wt_x origin/main`.
+        - Experiments:
+          - Pre-register in a commit touching only the script (`git add -f`), then push.
+          - Results go in a later commit (`git add -f`).
+          - Never rerun a recorded script or overwrite a results file.
+          - Don't run tc or ec locally.
+          - Run heavy jobs with Bash run_in_background, never nohup. Add a send_later check every 9 minutes.
+          - An unjudged result stays Draft.
+        - System YAML:
+          - Add no comments.
+          - Edit, `git add` and `git commit` are separate Bash calls.
+          - Observations use v_level at full precision.
+          - A measurement family is: measurement_family, `_cond` family_axis, axis_value per key, `v_file_of`, `v_rows_of [rows]`, `v_axis_of`, `v_value_of` plus `v_spell` per key, `v_entry_of '{cond}'`, `v_metric_of mean_value`.
+          - Observations are referenced as `<fam>.<key>.mean_value`.
+          - exp.yaml uses no `exp.` prefix. claims.yaml uses the `exp.` prefix.
+          - States: hyp_supported, hyp_refuted, hyp_mixed. b_ becomes item_done.
+        - Hypothesis registration:
+          - Every new hypothesis gets v_ground in the same PR.
+          - Grep for an existing hypothesis with the same formula first.
+        - Don't use `sleep` in Bash.
+        - Stop hooks:
+          - Negation hook: answer briefly per sentence whether it is a checked fact, an unverified claim (register it) or a progress report.
+          - Don't write "ロードマップの位置" in conversation; it goes only in PR bodies.
+
+        **Security constraints (verbatim)**
+        - 「Pagesに出すなら脆弱性気を付けてね」
+        - 「あとsession_logは読まないように」
+        - Later clarified:
+          - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+          - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+          - 「あとブランチ切れば消えるってのもある」
+        - Never expose claude/session-log-* in Pages or the ledger, and never base work on it.
+        - GPU offer: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」. Train from scratch only. No pickle, no trust_remote_code.
+        - Standing direction:
+          - 「d_road_regionは掘り続けるべきだ」
+          - Identifier-ization is top priority.
+          - 「式の識別子化に成功してるならもう識別子も表示語も全部辞書に移していいのでは…日本語化の方を進めて」
+
+        **Heartbeat trig_01L92Xn7LSTHrmqt7enEcCPG**
+        - Next fire is at 16:36Z.
+        - Each firing: first set run_once_at about 61 minutes ahead with enabled true, then work through steps 1–6.
+        - The prompt was updated at 15:45Z. It includes:
+          - the auto-merge branch-name rule;
+          - H3: verdict_by_checker refuted (#1189, manual merge needed) and pair_by_checker_output refuted (#1190, merged);
+          - 次 is h_aid_used_with_example.
+
+        2. Key Technical Concepts
+        - **auto_merge.py**: `BRANCH = re.compile(r"^claude/(h_[a-z0-9_]+)$")`. Branches that don't match are judged by the registration-only rules R1–R4.
+        - **spec.yml** runs on pull_request `[opened, synchronize, reopened, ready_for_review]`. Undrafting re-runs CI and auto-merge.
+        - **E44 / E44b**: numbered-option format; acc = margin > 0.
+        - **E54 / E54b**: name-answer format (e47 HEAD, score, e52 snippet "named").
+          - pair = [X-first mean, Y-first mean].
+          - order_robust = both > 0; anti_robust = both < 0; agree = their sum.
+        - **checker_line(it, "closure")** from e54_checker_by_name. The fake line is `checker_line(swapped(it), "closure")`, with X↔Y and M↔N swapped. It states X → {B, M}.
+
+        3. Files and Code Sections
+
+        **PR #1189** (.wt_vbc, branch claude/h_verdict_by_checker-2)
+        - exp/src/exp.yaml gained family e44b_verdict_by_checker_more, built by a Python insertion script.
+        - Observations:
+          - o_e44b_decoy 0.20833333333333334
+          - o_e44b_decoy_closure 0.4270833333333333
+          - o_e44b_gain 0.21874999999999997
+          - o_e44b_sign_p 1.0372054571978036e-11
+        - Plus `- {is: v_contradict, from: o_e44b_decoy_closure, to: h_verdict_by_checker}`. h_ is hyp_refuted, b_ is item_done.
+        - Commit bfc76d3. CI green, undrafted.
+        - The bot rejected it on the registration path (branch-name mismatch). PR body notes it needs a manual merge.
+        - Body file: scratchpad/pr1189.md.
+
+        **PR #1190** (merged; worktree removed)
+        - exp/experiments/e54b_pair_by_checker_output.py (pre-registration 0240fa1):
+          - SEEDS (10, 11), N_PER_SEED 32, CONDS ("named", "named_closure", "named_fake").
+          - `swapped(it)`, `d_one`, and `summ` (acc, order_robust, anti_robust, agree, mean_margin).
+          - Judgment thresholds: `d_true <= 0.0626 or d_fake >= 0.1249` is refute; `d_true >= 0.1249 and d_fake <= 0.0001` is support.
+          - `out["rows"] = {"summary 要約": {d_true, d_fake, verdict_support}, "by_cond 条件ごと": summary}`.
+        - Results files: e54b_Qwen2.5-1.5B-Instruct.json and e54b_Qwen3-4B.json.
+        - exp.yaml: families e54b_q15 and e54b_q4b (keys d_true, d_fake).
+          - Observations:
+            - o_e54b_q15_d_true 0.0625
+            - o_e54b_q15_d_fake -0.03125
+            - o_e54b_q4b_d_true -0.0625
+            - o_e54b_q4b_d_fake -0.046875
+          - v_contradict from both d_true observations. h_pair_by_checker_output refuted, b_ done.
+          - Commit 9433f5b.
+
+        **Recorded values by condition** (named / closure / fake)
+
+        | Model | acc | order_robust | anti_robust |
+        |---|---|---|---|
+        | 1.5B | .484 / .594 / .422 | .156 / .219 / .125 | .156 / .172 / .281 |
+        | 4B | .359 / .453 / .4375 | .109 / .047 / .0625 | .109 / .031 / .031 |
+
+        **h_aid_used_with_example on main**
+        - exp.yaml line 4999 (h_) and 5477 (b_).
+        - Facts near line 18110: `- {is: v_refer, from: h_aid_used_with_example, to: {is: v_raise, from: [scratchpad, application_example], to: redefinition_following}}`.
+        - v_ground from d_road_checker. Issue #761.
+        - Registration commit 2bc20c5. Its message says E55 showed 4B reading the checker output when two usage examples were added, and asks whether that extends to scratchpad.
+
+        4. Errors and fixes
+        - The auto-merge didn't apply to #1189 because of the `-2` suffix. Disclosed in the PR body; it needs a manual merge.
+        - delete_trigger on trig_01VyxkgF3PUT7yNqSWmwH3iG was denied by the classifier. I left it; it fired harmlessly.
+
+        5. Problem Solving
+        - The checker path's "add one line" delivery is now closed in two formats:
+          - E44b refutes reliance on it;
+          - E54b refutes order stability from it.
+        - E54's stability rise did not reproduce. Calling it noise is an interpretation, not verified.
+        - The 1.5B model does read the line's content: the fake line raises same-wrong-answer stability.
+
+        6. All user messages
+        - No user-role messages in this segment, only system notifications, heartbeat firings and stop hooks. The security quotes in section 1 remain in force.
+
+        7. Pending Tasks
+        - Next heavy experiment: h_aid_used_with_example (#761).
+          - Read E55's script and results first (grep e55 in exp/experiments and exp.yaml).
+          - Design the pre-registration: scratchpad plus application examples raising redefinition_following.
+          - Branch `claude/h_aid_used_with_example`; check it isn't already used. Draft PR, assign, subscribe, 9-minute checks.
+        - PRs awaiting manual merge: #1132, #1165, #1176, #1179, #1187, #1188, #1189. #1183 and #1119 stay Draft.
+        - After #1187 merges: b_identifier_raises_consistency_more_concepts. This is top priority.
+        - After merges, remove worktrees .wt_rae, .wt_rqf, .wt_twin, .wt_iod, .wt_blc and .wt_vbc and their branches.
+
+        8. Current Work
+        - After #1190 merged and the heartbeat was updated, I started investigating h_aid_used_with_example. Last command output:
+          - registration commit 2bc20c5 message: 「登録: h_aid_used_with_example（落ちた補助も、使い方の例を添えれば効く）… E54 の検査器の出力も同じ形で読まれなかったが、E55 で使い方の例を 2 つ添えると 4B は読んだ。… その対として、E55 の効き方が検査器の出力の外にも及ぶかを、反証された scratchpad で問う。」
+          - definitions: `scratchpad: {display: 途中経過の書き出し, extends: inference, mod: stage_to_v_speak_reason}`, `conflict_case` (line 190), `context_following` (line 319).
+
+        9. Optional Next Step
+        - Continue with h_aid_used_with_example (the heartbeat's H3 次: 「次は h_aid_used_with_example（使い方の例を添える）」):
+          - read E55's script and results, and the earlier scratchpad experiment (refuted) that measured redefinition_following;
+          - write a pre-registered script comparing scratchpad with and without two application examples;
+          - commit it alone, push, open a Draft PR on branch claude/h_aid_used_with_example, and run it in the background.
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8Y9BCWRB121FKW5M7J8CYSY}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: ontology.v_level}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.measurement_family}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.family_axis}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.axis_value}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_file_of}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_rows_of}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_axis_of}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_value_of}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_spell}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_entry_of}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_metric_of}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.mean_value}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.hyp_mixed}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.item_done}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_ground}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_contradict}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: ontology.v_refer}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.v_raise}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.application_example}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.redefinition_following}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.stage_to_v_speak_reason}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.conflict_case}
+- {is: v_refer, from: 01M8Y9BCWRB121FKW5M7J8CYSY, to: exp.context_following}
