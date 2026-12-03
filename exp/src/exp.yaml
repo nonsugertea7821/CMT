@@ -4464,6 +4464,18 @@ individuals:
   o_e44_decoy_edges: {is: observation}
   o_e44_control_edges: {is: observation}
   o_e44_decoy_closure_below_support: {is: observation}
+  e54b_q15: {is: measurement_family}
+  e54b_q15_cond: {is: family_axis, val: {text: cond}}
+  e54b_q15_cond_d_true: {is: axis_value, val: {text: d_true}}
+  e54b_q15_cond_d_fake: {is: axis_value, val: {text: d_fake}}
+  o_e54b_q15_d_true: {is: observation}
+  o_e54b_q15_d_fake: {is: observation}
+  e54b_q4b: {is: measurement_family}
+  e54b_q4b_cond: {is: family_axis, val: {text: cond}}
+  e54b_q4b_cond_d_true: {is: axis_value, val: {text: d_true}}
+  e54b_q4b_cond_d_fake: {is: axis_value, val: {text: d_fake}}
+  o_e54b_q4b_d_true: {is: observation}
+  o_e54b_q4b_d_fake: {is: observation}
   e54a: {is: measurement_family}
   e54a_cond: {is: family_axis, val: {text: cond}}
   e54a_cond_named: {is: axis_value, val: {text: 'named'}}
@@ -6671,8 +6683,8 @@ individuals:
   h_model_writes_by_name: {is: hyp_untested}
   h_model_misses_named_mod: {is: hyp_refuted}
   b_model_misses_named_mod: {is: item_done}
-  h_pair_by_checker_output: {is: hyp_untested}
-  b_pair_by_checker_output: {is: item_queued}
+  h_pair_by_checker_output: {is: hyp_refuted}
+  b_pair_by_checker_output: {is: item_done}
   h_checker_output_read_when_taught: {is: hyp_mixed}
   b_checker_output_read_when_taught: {is: item_done}
   b_model_writes_by_name: {is: item_queued}
@@ -8456,6 +8468,24 @@ facts:
   - {is: v_metric_of, from: e44, to: accuracy}
   - {is: v_metric_of, from: e44, to: order_robust_accuracy}
   - {is: v_metric_of, from: e44, to: logit_margin}
+  - {is: v_file_of, from: 'e54b_Qwen2.5-1.5B-Instruct.json', to: e54b_q15}
+  - {is: v_rows_of, from: [rows], to: e54b_q15}
+  - {is: v_axis_of, from: e54b_q15_cond, to: e54b_q15}
+  - {is: v_value_of, from: e54b_q15_cond_d_true, to: e54b_q15_cond}
+  - {is: v_spell, from: e54b_q15_cond_d_true, to: d_true}
+  - {is: v_value_of, from: e54b_q15_cond_d_fake, to: e54b_q15_cond}
+  - {is: v_spell, from: e54b_q15_cond_d_fake, to: d_fake}
+  - {is: v_entry_of, from: '{cond}', to: e54b_q15}
+  - {is: v_metric_of, from: e54b_q15, to: mean_value}
+  - {is: v_file_of, from: 'e54b_Qwen3-4B.json', to: e54b_q4b}
+  - {is: v_rows_of, from: [rows], to: e54b_q4b}
+  - {is: v_axis_of, from: e54b_q4b_cond, to: e54b_q4b}
+  - {is: v_value_of, from: e54b_q4b_cond_d_true, to: e54b_q4b_cond}
+  - {is: v_spell, from: e54b_q4b_cond_d_true, to: d_true}
+  - {is: v_value_of, from: e54b_q4b_cond_d_fake, to: e54b_q4b_cond}
+  - {is: v_spell, from: e54b_q4b_cond_d_fake, to: d_fake}
+  - {is: v_entry_of, from: '{cond}', to: e54b_q4b}
+  - {is: v_metric_of, from: e54b_q4b, to: mean_value}
   - {is: v_file_of, from: 'e54_Qwen2.5-1.5B-Instruct.json', to: e54a}
   - {is: v_rows_of, from: [items, '{cond}'], to: e54a}
   - {is: v_axis_of, from: e54a_cond, to: e54a}
@@ -18862,6 +18892,12 @@ facts:
   - {is: v_refer, from: o_e44_decoy_edges, to: {is: v_level, from: e44.decoy_edges.accuracy, to: 0.2083333}}
   - {is: v_refer, from: o_e44_control_edges, to: {is: v_level, from: e44.control_edges.accuracy, to: 0.2916667}}
   - {is: v_refer, from: o_e44_decoy_closure_below_support, to: {is: v_come_before, from: e44.decoy_closure.accuracy, to: 0.75}}
+  - {is: v_refer, from: o_e54b_q15_d_true, to: {is: v_level, from: e54b_q15.d_true.mean_value, to: 0.0625}}
+  - {is: v_refer, from: o_e54b_q15_d_fake, to: {is: v_level, from: e54b_q15.d_fake.mean_value, to: -0.03125}}
+  - {is: v_contradict, from: o_e54b_q15_d_true, to: h_pair_by_checker_output}
+  - {is: v_refer, from: o_e54b_q4b_d_true, to: {is: v_level, from: e54b_q4b.d_true.mean_value, to: -0.0625}}
+  - {is: v_refer, from: o_e54b_q4b_d_fake, to: {is: v_level, from: e54b_q4b.d_fake.mean_value, to: -0.046875}}
+  - {is: v_contradict, from: o_e54b_q4b_d_true, to: h_pair_by_checker_output}
   - {is: v_refer, from: o_e54a_named, to: {is: v_level, from: e54a.named.accuracy, to: 0.75}}
   - {is: v_refer, from: o_e54a_named_robust, to: {is: v_level, from: e54a.named.order_robust_accuracy, to: 0.09375}}
   - {is: v_refer, from: o_e54a_named_edges, to: {is: v_level, from: e54a.named_edges.accuracy, to: 0.59375}}
