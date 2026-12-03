@@ -1,0 +1,20 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T20:59:43.574Z（UTC）
+individuals:
+  01M8YV9E2PHMSEM6T3HVCC4SMP:
+    is: model_utterance
+    display: 発言 7365
+    val:
+      order: 7365
+      text: |
+        Of the four sentences you flagged, three needed no registration, and the fourth was wrong and is now corrected and registered:
+        - **No verdict on the 1.5B run:** this is the measured result. The layer 8 score (AUC) was 0.620, which falls between the two pre-registered lines. I recorded it in exp.yaml as two observations: above the refute line and below the support line.
+        - **The table header:** this is a column label, not a claim.
+        - **More consistent across uses than the per-concept comparison, but not distinguishable from chance:** this is measured. All four uses scored between 0.586 and 0.652, and p was 0.095.
+        - **"Placing the definition farther away" would give more not-followed cases:** this was an unverified claim, and the system says the opposite.
+          - **Distance:** `h_distance_does_not_lower` is supported, meaning distance from the question doesn't lower following.
+          - **Preceding definitions:** `h_preceding_definitions_lower` is supported instead, meaning other definitions placed before it do lower following.
+          - **Registered:** I added `b_usage_following_by_sense_shift_preceding` to #1203, as a check on `h_usage_following_by_sense_shift`. It means measuring again with other definitions placed before the target, to get more cases where the model doesn't follow.
+          - **Recorded:** the commit message records the mistake and the correction. Adding a check item to an existing hypothesis means #1203 needs your review before merging.
+facts:
+- {is: v_say, from: session_model, to: 01M8YV9E2PHMSEM6T3HVCC4SMP}
+- {is: exp.v_answer, from: 01M8YV9E2PHMSEM6T3HVCC4SMP, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
