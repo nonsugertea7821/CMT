@@ -1210,6 +1210,23 @@ individuals:
   geo_region_place_split_cond_held_chain_M2: {is: axis_value, val: {text: held_chain_M2}}
   geo_region_place_split_cond_chain_R: {is: axis_value, val: {text: chain_R}}
   geo_region_place_split_cond_chain_P: {is: axis_value, val: {text: chain_P}}
+  geo_region_place_by_state_fields: {is: measurement_family}
+  geo_region_place_by_state_fields_cond: {is: family_axis, val: {text: cond}}
+  geo_region_place_by_state_fields_cond_n_C: {is: axis_value, val: {text: n_C}}
+  geo_region_place_by_state_fields_cond_n_chain: {is: axis_value, val: {text: n_chain}}
+  geo_region_place_by_state_fields_cond_n_state: {is: axis_value, val: {text: n_state}}
+  geo_region_place_by_state_fields_cond_K_n1: {is: axis_value, val: {text: K_n1}}
+  geo_region_place_by_state_fields_cond_K_n0: {is: axis_value, val: {text: K_n0}}
+  geo_region_place_by_state_fields_cond_J_median: {is: axis_value, val: {text: J_median}}
+  geo_region_place_by_state_fields_cond_J_n_low: {is: axis_value, val: {text: J_n_low}}
+  geo_region_place_by_state_fields_cond_J_n_high: {is: axis_value, val: {text: J_n_high}}
+  geo_region_place_by_state_fields_cond_K_auc: {is: axis_value, val: {text: K_auc}}
+  geo_region_place_by_state_fields_cond_K_dev: {is: axis_value, val: {text: K_dev}}
+  geo_region_place_by_state_fields_cond_K_perm_p: {is: axis_value, val: {text: K_perm_p}}
+  geo_region_place_by_state_fields_cond_J_auc: {is: axis_value, val: {text: J_auc}}
+  geo_region_place_by_state_fields_cond_J_dev: {is: axis_value, val: {text: J_dev}}
+  geo_region_place_by_state_fields_cond_J_perm_p: {is: axis_value, val: {text: J_perm_p}}
+  geo_region_place_by_state_fields_cond_n_usable: {is: axis_value, val: {text: n_usable}}
   geo_region_place_across_readouts: {is: measurement_family}
   geo_region_place_across_readouts_cond: {is: family_axis, val: {text: cond}}
   geo_region_place_across_readouts_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
@@ -6000,6 +6017,12 @@ individuals:
   o_rps_held_chain_m1: {is: observation}
   o_rps_held_chain_m2: {is: observation}
   o_rps_chain_r: {is: observation}
+  o_rsf_k_n1: {is: observation}
+  o_rsf_k_auc: {is: observation}
+  o_rsf_k_p: {is: observation}
+  o_rsf_j_auc: {is: observation}
+  o_rsf_j_dev: {is: observation}
+  o_rsf_j_p: {is: observation}
   o_rar_n_t: {is: observation}
   o_rar_n_c: {is: observation}
   o_rar_agree_t: {is: observation}
@@ -6571,8 +6594,8 @@ individuals:
   b_region_place_across_readouts: {is: item_done}
   h_region_place_by_genus_size: {is: hyp_untested}
   b_region_place_by_genus_size: {is: item_queued}
-  h_region_place_by_state_fields: {is: hyp_untested}
-  b_region_place_by_state_fields: {is: item_queued}
+  h_region_place_by_state_fields: {is: hyp_mixed}
+  b_region_place_by_state_fields: {is: item_done}
   h_differentia_place_needs_pairs: {is: hyp_refuted}
   b_differentia_place_needs_pairs: {is: item_done}
   h_identifier_point_by_token_positions: {is: hyp_untested}
@@ -10492,6 +10515,41 @@ facts:
   - {is: v_spell, from: geo_region_place_split_cond_chain_P, to: chain_P}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_split}
   - {is: v_metric_of, from: geo_region_place_split, to: mean_value}
+  - {is: v_file_of, from: geo_region_place_by_state_fields.json, to: geo_region_place_by_state_fields}
+  - {is: v_rows_of, from: [rows], to: geo_region_place_by_state_fields}
+  - {is: v_axis_of, from: geo_region_place_by_state_fields_cond, to: geo_region_place_by_state_fields}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_C, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_C, to: n_C}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_chain, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_chain, to: n_chain}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_state, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_state, to: n_state}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_n1, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_n1, to: K_n1}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_n0, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_n0, to: K_n0}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_median, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_median, to: J_median}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_n_low, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_n_low, to: J_n_low}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_n_high, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_n_high, to: J_n_high}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_auc, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_auc, to: K_auc}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_dev, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_dev, to: K_dev}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_perm_p, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_perm_p, to: K_perm_p}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_auc, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_auc, to: J_auc}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_dev, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_dev, to: J_dev}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_perm_p, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_perm_p, to: J_perm_p}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_usable, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_usable, to: n_usable}
+  - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_state_fields}
+  - {is: v_metric_of, from: geo_region_place_by_state_fields, to: mean_value}
   - {is: v_file_of, from: geo_region_place_across_readouts.json, to: geo_region_place_across_readouts}
   - {is: v_rows_of, from: [rows], to: geo_region_place_across_readouts}
   - {is: v_axis_of, from: geo_region_place_across_readouts_cond, to: geo_region_place_across_readouts}
@@ -17868,6 +17926,14 @@ facts:
   - {is: v_contradict, from: o_rps_acc_p_m1, to: h_region_place_split}
   - {is: v_contradict, from: o_rps_acc_p_m2, to: h_region_place_split}
   - {is: v_refer, from: o_rar_n_t, to: {is: v_level, from: geo_region_place_across_readouts.n_T.mean_value, to: 53.0}}
+  - {is: v_refer, from: o_rsf_k_n1, to: {is: v_level, from: geo_region_place_by_state_fields.K_n1.mean_value, to: 10.0}}
+  - {is: v_refer, from: o_rsf_k_auc, to: {is: v_level, from: geo_region_place_by_state_fields.K_auc.mean_value, to: 0.3937908496732026}}
+  - {is: v_refer, from: o_rsf_k_p, to: {is: v_level, from: geo_region_place_by_state_fields.K_perm_p.mean_value, to: 0.2613}}
+  - {is: v_refer, from: o_rsf_j_auc, to: {is: v_level, from: geo_region_place_by_state_fields.J_auc.mean_value, to: 0.32189542483660133}}
+  - {is: v_refer, from: o_rsf_j_dev, to: {is: v_level, from: geo_region_place_by_state_fields.J_dev.mean_value, to: 0.17810457516339867}}
+  - {is: v_refer, from: o_rsf_j_p, to: {is: v_level, from: geo_region_place_by_state_fields.J_perm_p.mean_value, to: 0.0412}}
+  - {is: v_support, from: o_rsf_j_auc, to: h_region_place_by_state_fields}
+  - {is: v_contradict, from: o_rsf_k_p, to: h_region_place_by_state_fields}
   - {is: v_refer, from: o_rar_n_c, to: {is: v_level, from: geo_region_place_across_readouts.n_C.mean_value, to: 35.0}}
   - {is: v_refer, from: o_rar_agree_t, to: {is: v_level, from: geo_region_place_across_readouts.agree_T.mean_value, to: 0.660377358490566}}
   - {is: v_refer, from: o_rar_p, to: {is: v_level, from: geo_region_place_across_readouts.perm_p.mean_value, to: 0.0}}
