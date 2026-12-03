@@ -1,0 +1,209 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T08:55:29.156Z（UTC）
+individuals:
+  01M8XHVA440HTPNFKHG7FB6GC3:
+    is: session_summary
+    display: 発言 7152
+    val:
+      order: 7152
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, ListAgents, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent
+
+        **Standing rules (all still apply)**
+        - Repo and tools:
+          - nonsugertea7821/CMT at /home/user/CMT.
+          - Python is /home/user/venv/bin/python. CPU only.
+          - Use Qwen models from the local cache (HF_HUB_OFFLINE=1).
+        - Writing:
+          - Use plain Japanese in conversation and PR bodies.
+          - Don't overclaim. Separate fact from interpretation.
+          - Label side paths わき道.
+        - Git:
+          - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+          - Commit trailer:
+            ```
+            Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+            Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+            ```
+          - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+        - GitHub (gh api REST only):
+          - Create a PR: `gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x -F draft=true`.
+          - Set its body: `gh api -X PATCH .../pulls/N -F body=@file` (write the file in the scratchpad).
+          - Assign every PR: `gh api -X POST .../issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+          - Watch every PR with subscribe_pr_activity.
+          - Undraft: `gh api -X POST .../pulls/N/ccr/ready_for_review`.
+          - CI: `gh api .../commits/<sha>/check-runs`.
+          - Issue search must include `is:issue`.
+          - Claude never merges.
+          - Never push empty commits, or close and reopen a PR, to kick CI.
+          - Fix a conflict by merging origin/main in. Resolve with python, keeping both sides; for state lines, keep each PR's verified state.
+          - Resolving (`git add`) and `git commit` are separate Bash calls.
+        - Fetching main: always use `git fetch -q origin main:refs/remotes/origin/main` and base on origin/main.
+        - Experiments:
+          - Pre-register in a commit touching only the script (`git add -f`), then push.
+          - Results go in a later commit (`git add -f` the result files).
+          - Never rerun a recorded script or overwrite a results file.
+          - Disclose any correction.
+          - Don't run tc or ec locally.
+          - Run heavy jobs with **Bash run_in_background**, never nohup. Add a send_later check every 9 minutes.
+          - An unjudged result stays Draft.
+        - System YAML:
+          - Add no comments.
+          - Edit, `git add` and `git commit` are separate Bash calls.
+          - States: h_ becomes hyp_supported, hyp_refuted or hyp_mixed; b_ becomes item_done.
+          - Observations use v_level at full precision.
+          - A measurement family is: measurement_family, `_cond` family_axis, axis_value per key, v_file_of, `v_rows_of [rows]` (or `[]` when the summary is at the top level of the json), v_axis_of, v_value_of plus v_spell per key, `v_entry_of '{cond}'`, `v_metric_of mean_value`.
+          - exp.yaml uses no `exp.` prefix.
+        - Hypothesis registration:
+          - Every new hypothesis gets v_ground to a decision in the same PR.
+          - Before registering, grep for an existing hypothesis with the same formula.
+          - CLAUDE.md: anything "worth doing" must be registered as a hypothesis before it is proposed.
+        - Worktrees:
+          - Worktrees go in /home/user/CMT/.wt_*.
+          - After a merge, run `git worktree remove --force .wt_X && git branch -D <branch>` from /home/user/CMT.
+        - Don't use `sleep` in Bash.
+        - Stop hooks:
+          - Negation hook: answer briefly whether each flagged sentence is a checked fact, an unverified claim (register it) or a progress report.
+          - Don't write the phrase "ロードマップの位置" in conversation; it goes only in PR bodies.
+
+        **Security constraints (verbatim)**
+        - 「Pagesに出すなら脆弱性気を付けてね」
+        - 「あとsession_logは読まないように」
+        - Later clarified:
+          - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+          - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+          - 「あとブランチ切れば消えるってのもある」
+        - Never expose claude/session-log-* in Pages or the ledger, and never base work on it.
+        - GPU offer: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」.
+          - Train from scratch only. Never download weights.
+          - No pickle, no trust_remote_code.
+        - Standing direction:
+          - 「d_road_regionは掘り続けるべきだ」
+          - Identifier-ization is top priority.
+          - 「式の識別子化に成功してるならもう識別子も表示語も全部辞書に移していいのでは…日本語化の方を進めて」
+
+        **Heartbeat (trig_01L92Xn7LSTHrmqt7enEcCPG)**
+        - Updated at 08:21Z: run_once_at 2026-12-03T09:22:00Z, enabled true.
+        - Its prompt now records:
+          - 済: shared_inference refuted (#1181 merged).
+          - 今: h_identifier_read_with_display_and_prosody (issue #945).
+          - L1: twins not judged (#1183 Draft).
+        - Each firing: first set run_once_at about 61 minutes ahead with enabled true, then work through the steps.
+
+        2. Key Technical Concepts
+        - Readout selection by model behavior failed in all formats:
+          - Two-choice (#1176): mixed.
+          - One-word continuation (#1179): mixed.
+          - Pair prompt (#1181): refuted.
+          - So the path of using region readings to check placement was abandoned.
+        - Twin finding (sys_primitive_by_symmetry):
+          - Uses facts only, through the closed relations of the 6 base words.
+          - Nodes are mostly isolated in facts (711 of 799), so twins are individuals and strings.
+        - E58 cross-usage consistency:
+          - 24 G2c concepts, near condition.
+          - Four usages: apply, para, explain, recite. joint = share of concepts where all four margins are > 0.
+          - E58 near joint: M1 0.458, M2 0.708.
+        - #945 design compares how the concept is named:
+          - disp: display word (as in E58).
+          - id: meaningless identifier X, 3 syllables drawn with Random(0).
+          - id_disp: "X（L）".
+          - id_disp_pros: id_disp plus #1127's BOUND comma rule on the definition sentence.
+        - #945 judgement, with A = joint(id_disp) − joint(id) and B = joint(id_disp_pros) − joint(id_disp), each with a one-sided exact McNemar p:
+          - Support: in both models, A > 0 with p ≤ 0.1 and B > 0 with p ≤ 0.1.
+          - Refute: in both models, A ≤ 0 or B ≤ 0.
+          - Otherwise mixed.
+
+        3. Files and Code Sections
+        - **exp/experiments/sys_twins_flag_synonyms.py** (#1183, branch claude/h_twins_flag_synonyms, worktree .wt_twin)
+          - Uses sps.build and closed relations; groups elements by identical non-empty signature; takes adjacent pairs that pass swap_ok.
+          - Compares node pairs on same display or same body against a sibling baseline with Fisher; n < 20 → not judged.
+          - Results:
+            - n_classes 199, members 566, twin pairs 367, node twin pairs 0 → not_judged.
+          - exp.yaml:
+            - Family sys_twins_flag_synonyms, with `v_rows_of []` and keys n_classes, n_class_members, n_twin_pairs, n_node_twin_pairs.
+            - Observations o_twin_* use v_level 199, 566, 367, 0.
+            - Inserted after the sys_primitive_by_symmetry_fix anchors.
+          - Commits: 5726d45, df44f71.
+          - PR body is in the scratchpad, pr1183.md.
+        - **exp/experiments/geo_readout_by_shared_inference.py** results (#1181, merged)
+          - Commit 37a4fd6.
+          - Observations o_rsh_*; the family was inserted before geo_region_place_same_predicates.
+        - **#1179 branch (.wt_rqf)**: merge commit b67bf9d resolved 5 conflict blocks.
+        - **exp/experiments/e_identifier_display_prosody.py** (#1184, branch claude/h_identifier_read_with_display_and_prosody, worktree .wt_idp, pre-registration 54cb214)
+          - Imports e58_cross_usage_consistency as e58, and Runner and ROOT from e1_context_injection.
+          - CONDS = ("disp", "id", "id_disp", "id_disp_pros"); MODELS = ("Qwen2.5-1.5B-Instruct", "Qwen3-4B").
+          - BOUND = re.compile(r'(?<=[^\s、])([のでをにがとはへも])(?=[一-鿿゠-ヿ])').
+          - A Swap wrapper applies `s.replace(L, to)` to every user string. e58.nll is patched temporarily so the answers are substituted too.
+          - pros() masks L before inserting commas.
+          - run(args) writes results/e_identifier_display_prosody_<model>.json with names, rows and summary (e58.summarize).
+          - judge():
+            - Computes per-model joint, A, p_A, b_A, c_A, B, p_B, disp_minus_e58 and id_minus_disp.
+            - Writes results/e_identifier_display_prosody.json as `{"rows": {"summary": {...joint_<cond>_M1/M2, A_M1, p_A_M1, B_M1, p_B_M1, disp_minus_e58_M1, id_minus_disp_M1, ..., verdict_support, verdict_refute}}, "per_model": ..., "verdict": ...}`.
+          - ROOT is exp/experiments, so results land in exp/experiments/results/.
+          - The dry check was disclosed in the docstring (example: "mimeku（顧客）：当プロジェクトでは、契約を、締結済みの、…").
+
+        4. Errors and fixes
+        - **Wrong interpretation in commit df44f71** ("concepts all distinguishable by facts"): corrected in the #1183 PR body (711 nodes are isolated).
+        - **Issue search returned 422** without `is:issue`: added it. The trigger prompt now notes this.
+        - **#1179 merge conflict** with #1181's results: resolved keeping both sides and the correct states.
+        - **Forgot to update the heartbeat first** at the 08:20 firing: did it right after.
+        - **Negation stop hooks**: answered per sentence. No registrations were needed.
+
+        5. Problem Solving
+        - Region readout selection is closed: refuted.
+        - Concept-level synonym detection through facts is infeasible because nodes are isolated in facts. The definition side is covered by #1122.
+        - Now testing whether display word and prosody help an identifier-named concept be used consistently.
+
+        6. All user messages
+        - No user-role messages in this segment, only system notifications, hooks and heartbeat firings. The security quotes in section 1 remain in force.
+
+        7. Pending Tasks
+        - #1184: monitor the run (background task bvr4q5em1, log at /tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/idp.log). The script runs M1, then M2, then --judge. When it finishes:
+          - Add to exp.yaml: a family over results/e_identifier_display_prosody.json with `v_rows_of [rows]` and entry '{cond}' over the summary keys, plus o_idp_* observations.
+          - Set the state on h_identifier_read_with_display_and_prosody (exp.yaml) and its b_, and add v_support/v_contradict links (mixed takes both).
+          - Commit with `git add -f` for the three json files.
+          - Write the PR body (reference #945; include the full roadmap section) and undraft after CI if judged.
+          - Stop the pending send_later checks.
+        - #1132, #1165, #1176 and #1179 await the user's manual merge. #1183 stays Draft (not judged). After merges, remove .wt_rae, .wt_rqf and .wt_twin and their branches.
+        - At the 09:22Z heartbeat, update the trigger prompt state.
+
+        8. Current Work
+        - Monitoring #1184's experiment. At 08:44Z M1 had done 91/96 measurements, and the process (pids 472/473) was running.
+        - The next send_later check (trig_01TsFF5vdaKBxA9XBJCeP5PY) fires at 08:54Z with the message "#1184 の実験の進みを scratchpad/idp.log で確かめる（止まっていれば、終わったモデルの結果ファイルを残して、残りのモデルから run_in_background で走らせ直す）。"
+
+        9. Optional Next Step
+        - When the 08:54Z check fires, check progress with `grep -v "Loading weights" <idp.log> | tail -2`, pgrep and the results files.
+        - If it stopped, rerun only the missing model(s), then --judge, with Bash run_in_background in /home/user/CMT/.wt_idp. Then re-arm send_later for 9 minutes.
+        - When it completes, record the results as in Pending Tasks.
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8XHVA440HTPNFKHG7FB6GC3}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.hyp_mixed}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.item_done}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: ontology.v_level}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.measurement_family}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.family_axis}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.axis_value}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_file_of}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_rows_of}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_axis_of}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_value_of}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_spell}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_entry_of}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_metric_of}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.mean_value}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_ground}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.shared_inference}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_support}
+- {is: v_refer, from: 01M8XHVA440HTPNFKHG7FB6GC3, to: exp.v_contradict}
