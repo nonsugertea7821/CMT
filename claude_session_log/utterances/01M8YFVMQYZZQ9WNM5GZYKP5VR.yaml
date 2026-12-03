@@ -1,0 +1,29 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T17:39:57.310Z（UTC）
+individuals:
+  01M8YFVMQYZZQ9WNM5GZYKP5VR:
+    is: model_utterance
+    display: 発言 7288
+    val:
+      order: 7288
+      text: |
+        I didn't run a new experiment this pass. The hypothesis I registered an hour ago repeats a question E60 had already answered.
+
+        - **What I found:** h_example_raises_redefinition_following (#1192 merged; issue #1193) asks whether examples alone make the model follow a redefinition more often. E60 (h_examples_raise_apply, refuted) already tested that on the same 24 conflict questions with both models.
+
+          | Model | Accuracy (no examples → 8 examples) | Concepts up / down |
+          |---|---|---|
+          | 1.5B | 0.583 → 0.708 | 12 / 12 |
+          | 4B | 0.75 → 0.875 | 11 / 13 |
+
+          Accuracy rose, but which concepts improved did not line up. E67's rise from 0.500 to 0.625 looks like the same pattern, though I didn't test E67 concept by concept.
+        - **What I did:**
+          - Opened PR #1194. It links E60's two concept-by-concept comparisons to the hypothesis as counter-evidence and marks it refuted.
+          - The PR uses only existing results, with no pre-registration, so it won't auto-merge. It needs your review.
+          - The open question for you: is E60's "apply the definition" the same thing as "follow the redefinition"? I read it as the same. If you read them as different, the fallback is to run E68 on all 48 questions with both models.
+        - **My mistake:** before registering, I searched only for the same formula text, so I missed E60's hypothesis, which says the same thing in different words. I've added a rule to the hourly pass: also search by meaning for an earlier experiment that measured the same question.
+        - **Open PRs:** none merged since the last pass, and none has a conflict.
+
+        Roadmap: checker road, step H3. Adding a single line was already ruled out, and adding examples now looks ruled out as well. The hourly pass at 18:38Z will choose the next hypothesis on this road or move to another road.
+facts:
+- {is: v_say, from: session_model, to: 01M8YFVMQYZZQ9WNM5GZYKP5VR}
+- {is: exp.v_answer, from: 01M8YFVMQYZZQ9WNM5GZYKP5VR, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
