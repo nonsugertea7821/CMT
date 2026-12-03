@@ -1,0 +1,23 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T01:08:12.973Z（UTC）
+individuals:
+  01M8WQ3Q1D4AD6PWNDX5NZTP5H:
+    is: model_utterance
+    display: 発言 6995
+    val:
+      order: 6995
+      text: |
+        #1152 (h_region_place_by_agreement, supported) has merged automatically. The next test, h_region_place_by_neighbors (#1151), is now running on both models in the background, with its method and verdict rule committed first in Draft PR #1153.
+
+        - **What it tests:** whether a pair's reading stops shifting with the vocabulary when it is read from the 15 nodes nearest the midpoint (taking whichever parent group is most common among them), instead of from just one nearest node.
+        - **Verdict rule:** the same thresholds as #1148, which read pairs from the centre of each parent group, so the three ways of reading stay comparable.
+          - **Supported** if under 10% of pairs shift in both models, with kappa ≥ 0.4 and p ≤ 0.05.
+          - **Refuted** if 20% or more shift in either model, or kappa < 0.4.
+          - **Mixed** otherwise, and also when one reading dominates in either model (95% or more, or 5% or less, "chain").
+        - **What random vectors gave:** before committing the method, I ran the same reading on random vectors.
+          - 21% of pairs shifted, and 89% read as "chain".
+          - So pure chance already sits about at the 20% refute threshold. I kept the thresholds unchanged so the result stays comparable with the earlier tests. The script's notes record this, and I'll show the random-vector numbers next to the real result.
+
+        I'll check on the run every 9 minutes; the first check is at 01:18 UTC. When it finishes I'll record the result in PR #1153.
+facts:
+- {is: v_say, from: session_model, to: 01M8WQ3Q1D4AD6PWNDX5NZTP5H}
+- {is: exp.v_answer, from: 01M8WQ3Q1D4AD6PWNDX5NZTP5H, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
