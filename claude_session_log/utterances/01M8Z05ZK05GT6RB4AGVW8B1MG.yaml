@@ -1,0 +1,206 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T22:25:13.312Z（UTC）
+individuals:
+  01M8Z05ZK05GT6RB4AGVW8B1MG:
+    is: session_summary
+    display: 発言 7390
+    val:
+      order: 7390
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, ListAgents, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent
+
+        **Standing rules (all still apply)**
+        - Repo and tools:
+          - nonsugertea7821/CMT at /home/user/CMT.
+          - Python is /home/user/venv/bin/python. CPU only.
+          - Use Qwen models from the local cache with HF_HUB_OFFLINE=1. Cached: 0.5B, 1.5B-Instruct, Qwen3-4B.
+        - Writing:
+          - Plain Japanese in PR bodies. Conversation replies have been in English.
+          - Don't overclaim. Separate fact from interpretation.
+          - Label side paths わき道.
+        - Git:
+          - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+          - Commit trailer:
+            ```
+            Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+            Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+            ```
+          - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+        - GitHub (gh api REST only; GraphQL and porcelain are refused):
+          - Create a PR: `gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x [-F draft=true]`.
+          - Set its body: `gh api -X PATCH .../pulls/N -F body=@file`. Write the file in /tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/.
+          - Assign every PR: `gh api -X POST .../issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+          - Watch every PR with subscribe_pr_activity.
+          - Undraft: `gh api -X POST .../pulls/N/ccr/ready_for_review`.
+          - CI: `gh api .../commits/<sha>/check-runs`.
+          - Issue search must include `is:issue`. The newest issues can be listed with `issues?state=all&per_page=6`.
+          - Claude never merges.
+          - Never push empty commits, never close and reopen a PR, never push to merged branches.
+          - auto_merge.py judges a PR as a hypothesis PR only when its branch matches `^claude/(h_[a-z0-9_]+)$`.
+          - Adding a b_ item to an existing hypothesis forces manual review.
+        - Fetching main: `git fetch -q origin main:refs/remotes/origin/main`.
+        - Worktrees: `git worktree add -q -b <branch> .wt_x origin/main`.
+        - Experiments:
+          - Pre-register in a commit touching only the script (`git add -f`), then push. Results go in a later commit.
+          - Never rerun a recorded script or overwrite results.
+          - Don't run tc or ec locally.
+          - Heavy jobs: run with Bash run_in_background. The default background limit is 30 minutes, so pass `timeout` up to 7200000. Never use nohup or `&`. Add a send_later check every 9 minutes.
+          - An unjudged result stays Draft.
+        - System YAML:
+          - Add no comments.
+          - Edit, `git add` and `git commit` are separate Bash calls.
+          - Observations use v_level at full precision.
+          - exp.yaml uses no `exp.` prefix.
+        - Hypothesis registration:
+          - Every new hypothesis gets v_ground in the same PR.
+          - Before registering, grep for the same formula and also search by meaning for an experiment that already measured the same question.
+        - Don't use `sleep`.
+        - Stop hooks: for each flagged negation sentence, answer briefly whether it is a checked fact, an unverified claim (register it), or a progress report.
+        - Don't write ロードマップの位置 in conversation; it goes only in PR bodies.
+
+        **Security constraints (verbatim, still in force)**
+        - 「Pagesに出すなら脆弱性気を付けてね」
+        - 「あとsession_logは読まないように」
+        - Later clarified:
+          - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+          - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+          - 「あとブランチ切れば消えるってのもある」
+        - Never expose claude/session-log-* in Pages or the ledger, and never base work on it.
+        - GPU offer: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」. Train from scratch only. No pickle, no trust_remote_code.
+
+        **Standing direction**
+        - 「d_road_regionは掘り続けるべきだ」
+        - Identifier-ization is top priority (b_identifier_raises_consistency_more_concepts, after #1187 merges).
+
+        **Heartbeat trig_01L92Xn7LSTHrmqt7enEcCPG**
+        - Next fire at 22:43Z.
+        - Each firing: first update_trigger with run_once_at about 61 minutes ahead and enabled true, then work through steps 1–6 of the stored prompt (PR check, road order, register, run, implications, report).
+
+        2. Key Technical Concepts
+
+        - **E70 (h_usage_following_by_sense_shift)**
+          - Formula: `{v_depend, from: redefinition_following, to: [hidden_state, sense_difference_vector]}`.
+          - d_c: the mean word_state of the new-sense sentences minus the old-sense sentences (sense_pairs_ja.json, no definition), centered across the 24 concepts.
+          - D_cu: the state at the first occurrence of the term inside the body of the usage prompt (E58's four usages, unswapped), with the definition prefix minus without it, centered per usage.
+          - score = cos(D̃, d̃).
+          - follow = E58 near margin > 0.
+          - Statistics: AUC and perm_p (scores shuffled within each usage, 10000 times, seed 0).
+          - Judged on 1.5B at L8. Precondition: at least 10 cases in each class. Support if AUC ≥ 0.65 and p ≤ 0.05; refute if AUC ≤ 0.55.
+        - **E71**: the same yardstick, but the prefix is E7's gl55-last.
+          - Prefix: HEADER 「以下は当プロジェクトの用語集である。回答はこの用語集の定義に従うこと。\n」, then the other definitions shuffled with Random(it["id"]), then the target definition, then "\n\n".
+          - Placed in the user message.
+          - Follow is re-measured by monkeypatching `e58.prefix_of`.
+        - **System facts read this segment**
+          - h_distance_does_not_lower is supported: distance does not lower following.
+          - h_preceding_definitions_lower is supported, with scope model_4b and glossary, from E7. The only E7 result file is e7_Qwen3-4B.json.
+        - **exp.yaml family pattern**: v_file_of, `v_rows_of [layers]`, the layer axis, the stat axis, `v_entry_of '{stat}'`, `v_metric_of mean_value`. References look like `e70.8.auc.mean_value`.
+
+        3. Files and Code Sections
+
+        - **exp/experiments/e70_usage_following_by_sense_shift.py** (.wt_ufs, branch claude/h_usage_following_by_sense_shift, PR #1203)
+          - Pre-registration commit d686949.
+          - Exports `bodies(it, pair)`, `first_state(r, body, pre, label)` (locates the body with `text.index(body)`, takes the first label occurrence after it, uses offset mapping, returns a dict per layer) and `auc(score, follow)`.
+          - Results: results/e70_Qwen2.5-1.5B-Instruct.json and results/e70_Qwen3-4B.json.
+        - **exp/experiments/e71_sense_shift_under_glossary.py**: pre-registration commit 821f8f2. CI passed.
+          - Imports e58 as a module, word_state, LAYERS and spearman from e68, and bodies, first_state and auc from e70.
+          - Writes results/e71_<model>.json with rows, summary (e58.summarize), layers and judgment.
+        - **exp.yaml on #1203**
+          - Commits:
+            - 1f79d14: 1.5B observations.
+            - The next commit: the b_ item.
+            - 0f683fb: 4B results and observations.
+          - Added:
+            - Families e70 and e70_4b.
+            - o_e70_{15b,4b}_L{8,14,20}_{auc,perm_p,auc_specific,spearman_concept,mean_score}.
+            - o_e70_15b_L8_auc_above_refute_line (v_come_after 0.55) and o_e70_15b_L8_auc_below_support_line (v_come_before 0.65).
+            - `b_usage_following_by_sense_shift_preceding: {is: item_queued}` with v_check to h_usage_following_by_sense_shift.
+          - No support or contradict link.
+        - **Scratchpad scripts**
+          - e70_yaml.py (args: fam, short, tag) generates e70_<tag>_ent.txt and e70_<tag>_rel.txt. It can be adapted for e71 by sed-replacing e70_ with e71_.
+          - pr_ufs.md holds the current #1203 body: full E70 table, interpretation, correction disclosure and roadmap.
+        - **Logs**: e71_15b.log (current run) and e71_15b_killed.log (the killed run, 8 concepts).
+
+        4. Errors and fixes
+
+        - **First E71 1.5B run killed.** It was started without a timeout, so the 30-minute default stopped it at 8/24 with no result file. I saved its log as e71_15b_killed.log and restarted it with timeout 7200000 (task b2pla6vm4, started about 22:15Z). Margins for the first concepts match the killed run exactly. This must be disclosed in the #1203 body.
+        - **Wrong suggestion corrected.** I first said that placing the definition farther away would give more failures. h_distance_does_not_lower is supported, so I switched to preceding definitions and disclosed the change in the commit and the PR body.
+        - **Stale reminders.** Several reminders fired after their work was already done; I just said so.
+
+        5. Problem Solving
+
+        E70 results (both not judged):
+
+        | Model | Layer | AUC | p | Notes |
+        |---|---|---|---|---|
+        | 1.5B | 8 | 0.620 | 0.095 | apply 0.586, para 0.652, explain 0.650, recite 0.652 |
+        | 1.5B | 14 | 0.608 | 0.26 | |
+        | 1.5B | 20 | 0.658 | 0.17 | |
+        | 4B | 8 | 0.706 | 0.075 | 7 not-followed cases, only in apply and recite; Spearman 0.44 |
+        | 4B | 14 | 0.673 | 0.077 | |
+        | 4B | 20 | 0.475 | 0.75 | |
+
+        - The killed E71 1.5B run had 6 not-followed cases out of 32 in its first 8 concepts:
+          - 営業日: all four usages negative.
+          - 売上: explain negative.
+          - 大人: apply −4.344.
+
+        6. All user messages
+
+        - None in this segment. Only system notifications, heartbeat firings, PR events and stop hooks arrived. The security quotes in section 1 remain in force.
+
+        7. Pending Tasks
+
+        - PRs awaiting manual merge: #1132, #1165, #1176, #1179, #1187, #1188, #1189, #1194, #1201.
+        - PRs staying Draft: #1200, #1203, #1191, #1183, #1119, #903.
+        - After #1187 merges: b_identifier_raises_consistency_more_concepts. This is top priority.
+        - Remove worktrees after their PRs resolve: .wt_rae, .wt_rqf, .wt_twin, .wt_iod, .wt_blc, .wt_vbc, .wt_aid, .wt_ex, .wt_rcd, .wt_rdl, .wt_ufs. .wt_rss is already removed.
+        - E71:
+          - When 1.5B finishes: record results and observations, judge, and link v_support or v_contradict if judged.
+          - Then the 4B run. It is estimated at about 2.4 hours and could exceed the 2-hour limit. Options: add partial saving (a disclosed procedural correction), split the run, or skip it since 4B is record-only.
+          - Update the #1203 body: E71 results plus the disclosure of the killed run.
+
+        8. Current Work
+
+        - E71 1.5B is running again (task b2pla6vm4, log scratchpad/e71_15b.log, 2-hour limit). It was at 2/24 at 22:24Z, at about 3 minutes per concept, so it should finish around 23:30Z.
+        - Reminders are set for 22:34Z (trig_01GCBo2K3h87F1A8YDAfkdoR) and the heartbeat at 22:43Z.
+
+        9. Optional Next Step
+
+        - On the next reminder or heartbeat, check e71_15b.log progress.
+        - When the run completes:
+          - read the judgment;
+          - `git add -f` results/e71_Qwen2.5-1.5B-Instruct.json, then commit and push;
+          - generate e71 observations, adapting e70_yaml.py, and insert them after the o_e70_4b lines;
+          - if judged, link v_support or v_contradict to h_usage_following_by_sense_shift;
+          - rewrite the #1203 body, including the disclosure of the killed first run;
+          - decide how to run 4B within the 2-hour limit.
+        - The reminder text being followed: 「E71 1.5B 再実行（b2pla6vm4）の進みを scratchpad/e71_15b.log で確かめる（22:24Z で 2/24、前の実行と margin 一致）。終わりは 23:30Z ごろ。終わっていれば記録へ。」
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8Z05ZK05GT6RB4AGVW8B1MG}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: ontology.v_level}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_ground}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: ontology.v_depend}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.redefinition_following}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.hidden_state}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.sense_difference_vector}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_file_of}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_rows_of}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_entry_of}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_metric_of}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.mean_value}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: ontology.v_come_after}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: ontology.v_come_before}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.item_queued}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_check}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_support}
+- {is: v_refer, from: 01M8Z05ZK05GT6RB4AGVW8B1MG, to: exp.v_contradict}
