@@ -1,0 +1,28 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T13:49:14.921Z（UTC）
+individuals:
+  01M8Y2N6S9QKV53M4H9NWGBNJG:
+    is: model_utterance
+    display: 発言 7223
+    val:
+      order: 7223
+      text: |
+        I've finished E44b and pushed the result to PR #1189. It refutes h_verdict_by_checker: checking with 96 items instead of E44's 24, adding the checker's line does not make the model's answers reliable.
+
+        | Condition | Accuracy (96 items) |
+        |---|---|
+        | No checker line (baseline) | 0.208 |
+        | Checker line showing the full dependency chain added | **0.427** |
+
+        - **The line does help:** the model leans more toward the right answer in 80 of the 96 items (sign test p = 1.0e-11).
+        - **But it isn't enough:** accuracy stays below the pre-registered refute line of 0.5, even though the line almost states the answer. The model still mostly follows the surface wording.
+        - **No item is stable under option order:** in both conditions, no item stays correct when the two answer options are swapped. The model is also pulled by where an option sits.
+        - **E44's 0.542 was within normal spread:** across seeds the added-line accuracy ranges from 0.29 to 0.58, so leaving the 24-item E44 result undecided was right.
+
+        This only shows that Qwen3-4B, given the line in this format, doesn't rely on it. Whether other formats work wasn't tested. Two such hypotheses are already registered and untested, so I added nothing new: adding an example of how to use the checker's output (h_aid_used_with_example), and judging pairs from the checker's output (h_pair_by_checker_output).
+
+        h_verdict_by_checker and its check item are now marked refuted and done in exp.yaml. The PR body has the result table, the interpretation and the roadmap section.
+
+        CI is still running. I'm watching the PR and will take it out of Draft once the checks pass; it should then meet the auto-merge conditions. I also updated the hourly heartbeat prompt: base_layer_in_checker is supported (#1188, waiting for your merge), verdict_by_checker is refuted (#1189), and the next steps on the checker path are those two hypotheses.
+facts:
+- {is: v_say, from: session_model, to: 01M8Y2N6S9QKV53M4H9NWGBNJG}
+- {is: exp.v_answer, from: 01M8Y2N6S9QKV53M4H9NWGBNJG, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
