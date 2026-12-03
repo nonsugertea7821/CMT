@@ -1,0 +1,26 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T21:10:31.782Z（UTC）
+individuals:
+  01M8YVX73686N9QDPWRSRPZ7A3:
+    is: model_utterance
+    display: 発言 7371
+    val:
+      order: 7371
+      text: |
+        The 4B run of E70 is done, and both models' results are now in #1203 and exp.yaml. There's no verdict, so #1203 stays a Draft.
+
+        | Model | Layer | Score (AUC; 0.5 is chance) | p |
+        |---|---|---|---|
+        | 1.5B (judged) | 8 | 0.620 | 0.095 |
+        | 4B (recorded only) | 8 | 0.706 | 0.075 |
+        | 4B | 20 | 0.475 | 0.75 |
+
+        - **Both models point the same way at layer 8:** in the uses where the model follows the definition, the term's state tends to move toward the new meaning. There are too few not-followed cases to separate this from chance: 16 for 1.5B and 7 for 4B.
+        - **4B also shows it per concept:** the correlation across concepts is 0.44, against 0.16 for 1.5B. This matches E68 and E69, where 4B's difference was also positive, and it bears on `h_region_choice_by_model`.
+        - **4B at layer 20 loses the effect:** at the deepest layer, the shift direction no longer predicts following. That's one model only.
+
+        Next on the region road is measuring again with other definitions placed before the target, so the model fails more often (`b_usage_following_by_sense_shift_preceding`). That will settle whether the shift direction can predict following.
+
+        Roadmap: this advances the region road (`d_road_region`).
+facts:
+- {is: v_say, from: session_model, to: 01M8YVX73686N9QDPWRSRPZ7A3}
+- {is: exp.v_answer, from: 01M8YVX73686N9QDPWRSRPZ7A3, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
