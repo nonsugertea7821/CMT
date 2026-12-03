@@ -1245,6 +1245,16 @@ individuals:
   geo_region_place_across_readouts_cond_agree_T_word_neighbors: {is: axis_value, val: {text: agree_T_word_neighbors}}
   geo_region_place_across_readouts_cond_agree_T_genus_neighbors: {is: axis_value, val: {text: agree_T_genus_neighbors}}
   geo_region_place_across_readouts_cond_lopsided: {is: axis_value, val: {text: lopsided}}
+  geo_region_place_by_genus_size: {is: measurement_family}
+  geo_region_place_by_genus_size_cond: {is: family_axis, val: {text: cond}}
+  geo_region_place_by_genus_size_cond_n_C: {is: axis_value, val: {text: n_C}}
+  geo_region_place_by_genus_size_cond_n_chain: {is: axis_value, val: {text: n_chain}}
+  geo_region_place_by_genus_size_cond_n_state: {is: axis_value, val: {text: n_state}}
+  geo_region_place_by_genus_size_cond_n_genus_C: {is: axis_value, val: {text: n_genus_C}}
+  geo_region_place_by_genus_size_cond_auc: {is: axis_value, val: {text: auc}}
+  geo_region_place_by_genus_size_cond_dev: {is: axis_value, val: {text: dev}}
+  geo_region_place_by_genus_size_cond_perm_p: {is: axis_value, val: {text: perm_p}}
+  geo_region_place_by_genus_size_cond_n_T: {is: axis_value, val: {text: n_T}}
   sys_base_layer_by_use: {is: measurement_family}
   sys_base_layer_by_use_cond: {is: family_axis, val: {text: cond}}
   sys_base_layer_by_use_cond_base_errors: {is: axis_value, val: {text: base_errors}}
@@ -6030,6 +6040,10 @@ individuals:
   o_rar_chain_c: {is: observation}
   o_rar_agree_word_neighbors: {is: observation}
   o_rar_agree_genus_neighbors: {is: observation}
+  o_rgz_n_genus: {is: observation}
+  o_rgz_auc: {is: observation}
+  o_rgz_dev: {is: observation}
+  o_rgz_p: {is: observation}
   o_geo_rbr_pairs: {is: observation}
   o_geo_rbr_l0: {is: observation}
   o_geo_rbr_l2: {is: observation}
@@ -6592,8 +6606,8 @@ individuals:
   b_region_place_split: {is: item_done}
   h_region_place_across_readouts: {is: hyp_refuted}
   b_region_place_across_readouts: {is: item_done}
-  h_region_place_by_genus_size: {is: hyp_untested}
-  b_region_place_by_genus_size: {is: item_queued}
+  h_region_place_by_genus_size: {is: hyp_refuted}
+  b_region_place_by_genus_size: {is: item_done}
   h_region_place_by_state_fields: {is: hyp_mixed}
   b_region_place_by_state_fields: {is: item_done}
   h_differentia_place_needs_pairs: {is: hyp_refuted}
@@ -10587,6 +10601,27 @@ facts:
   - {is: v_spell, from: geo_region_place_across_readouts_cond_lopsided, to: lopsided}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_across_readouts}
   - {is: v_metric_of, from: geo_region_place_across_readouts, to: mean_value}
+  - {is: v_file_of, from: geo_region_place_by_genus_size.json, to: geo_region_place_by_genus_size}
+  - {is: v_rows_of, from: [rows], to: geo_region_place_by_genus_size}
+  - {is: v_axis_of, from: geo_region_place_by_genus_size_cond, to: geo_region_place_by_genus_size}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_n_C, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_C, to: n_C}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_n_chain, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_chain, to: n_chain}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_n_state, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_state, to: n_state}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_n_genus_C, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_genus_C, to: n_genus_C}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_auc, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_auc, to: auc}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_dev, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_dev, to: dev}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_perm_p, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_perm_p, to: perm_p}
+  - {is: v_value_of, from: geo_region_place_by_genus_size_cond_n_T, to: geo_region_place_by_genus_size_cond}
+  - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_T, to: n_T}
+  - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_genus_size}
+  - {is: v_metric_of, from: geo_region_place_by_genus_size, to: mean_value}
   - {is: v_file_of, from: sys_base_layer_by_use.json, to: sys_base_layer_by_use}
   - {is: v_rows_of, from: [rows], to: sys_base_layer_by_use}
   - {is: v_axis_of, from: sys_base_layer_by_use_cond, to: sys_base_layer_by_use}
@@ -17941,6 +17976,11 @@ facts:
   - {is: v_refer, from: o_rar_agree_word_neighbors, to: {is: v_level, from: geo_region_place_across_readouts.agree_T_word_neighbors.mean_value, to: 0.6792452830188679}}
   - {is: v_refer, from: o_rar_agree_genus_neighbors, to: {is: v_level, from: geo_region_place_across_readouts.agree_T_genus_neighbors.mean_value, to: 0.8867924528301887}}
   - {is: v_contradict, from: o_rar_n_c, to: h_region_place_across_readouts}
+  - {is: v_refer, from: o_rgz_n_genus, to: {is: v_level, from: geo_region_place_by_genus_size.n_genus_C.mean_value, to: 2.0}}
+  - {is: v_refer, from: o_rgz_auc, to: {is: v_level, from: geo_region_place_by_genus_size.auc.mean_value, to: 0.47058823529411764}}
+  - {is: v_refer, from: o_rgz_dev, to: {is: v_level, from: geo_region_place_by_genus_size.dev.mean_value, to: 0.02941176470588236}}
+  - {is: v_refer, from: o_rgz_p, to: {is: v_level, from: geo_region_place_by_genus_size.perm_p.mean_value, to: 0.4814}}
+  - {is: v_contradict, from: o_rgz_dev, to: h_region_place_by_genus_size}
   - {is: v_contradict, from: o_dpp_sites, to: h_differentia_place_needs_pairs}
   - {is: v_refer, from: o_geo_rbr_pairs, to: {is: v_level, from: geo_region_built_by_reading.summary.n_pairs.mean_value, to: 10019}}
   - {is: v_refer, from: o_geo_rbr_l0, to: {is: v_near, from: geo_region_built_by_reading.summary.T_L0.mean_value, to: 0.624, new: 0.001}}
