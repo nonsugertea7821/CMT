@@ -1,0 +1,29 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T23:31:46.315Z（UTC）
+individuals:
+  01M8Z3ZV0BR5Z9VW6GNGCM3SMJ:
+    is: model_utterance
+    display: 発言 7399
+    val:
+      order: 7399
+      text: |
+        E71 on 1.5B finished, and the hypothesis is refuted.
+
+        **The result:** I checked whether the shift in a term's internal state, after a definition is placed before the question, points toward the new meaning more strongly in the usages where the model actually follows that definition. The pre-registered judgment uses 1.5B at layer 8, and there the answer is no: AUC 0.489 with p 0.53, below the 0.55 refutation line. The precondition held, with 77 cases followed and 19 not.
+
+        Placing the definition at the end of a 55-entry glossary raised the not-followed cases only from 16 to 19. Compared with E70 (the definition placed right before the question), layer 8 lost its signal: para, explain and recite all fell to about 0.39. So E70's layer-8 AUC of 0.620 probably depended on how the definition was placed.
+
+        **What's recorded:**
+        - **#1203:** result file, observations in `exp.yaml` linked with `v_contradict`, hypothesis status set to refuted, and both queued items marked done. I also rewrote the PR description, including a note that the first run was stopped at 8/24 by the 30-minute limit before writing any result. I restarted it with a 2-hour limit, and the first 8 concepts matched exactly.
+        - **Merge:** #1203 adds a check item to an existing hypothesis, so it needs your manual merge. It stays Draft until CI passes.
+
+        **What follows from it:** layer 20, which I recorded but did not use for judging, gave AUC 0.717 with p 0.0056. In E70 on 1.5B it was 0.658. I only noticed it after seeing the results, so it isn't evidence; on 4B, layer 20 in E70 was 0.475.
+
+        **New hypothesis (#1205):** `h_usage_following_by_late_layer_shift`, which says whether following shows up in this direction depends on which layer you read. It's linked to `d_road_region` and needs a fresh test with the layer fixed in advance on different material. It's registration only, so it should merge automatically.
+
+        **Skipped:** E71 on 4B was for the record only, and the 1.5B judgment already settles the hypothesis. It would likely run past the 2-hour limit, so I haven't run it.
+
+        **Roadmap:** this closes reading definition-following from layer 8 on the region path (`d_road_region`), and the next step there is the late-layer test.
+facts:
+- {is: v_say, from: session_model, to: 01M8Z3ZV0BR5Z9VW6GNGCM3SMJ}
+- {is: exp.v_answer, from: 01M8Z3ZV0BR5Z9VW6GNGCM3SMJ, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
+- {is: v_refer, from: 01M8Z3ZV0BR5Z9VW6GNGCM3SMJ, to: exp.v_contradict}
