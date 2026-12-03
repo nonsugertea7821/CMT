@@ -1,0 +1,25 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T20:44:23.885Z（UTC）
+individuals:
+  01M8YTDBYDDFNE3WRFSR6GWWS4:
+    is: model_utterance
+    display: 発言 7353
+    val:
+      order: 7353
+      text: |
+        This round I registered a new hypothesis, `h_usage_following_by_sense_shift`, in #1202. It's a registration-only PR, so it merges automatically once checks pass; checks are running now.
+
+        **What it tests:** whether you can tell, for each concept and each of its 4 uses, whether the model follows a new definition. The signal is the direction the term's internal state moves when the definition is placed before the question. If that move points from the term's old meaning toward its new meaning, the hypothesis predicts the model follows the definition there.
+        - The earlier comparison (E68 and E69) worked per concept, 24 in all, and showed no difference there. This one works per use, giving 96 cases.
+        - I searched for earlier experiments asking the same question, by meaning as well as by matching text. None compares the shift for each use with whether the model followed.
+
+        **Next experiment (E70):** the script is written and saved at `/tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/e70_usage_following_by_sense_shift.py`. Its pass/fail rule:
+        - **Judged on:** the 1.5B model at layer 8, measured by how well the shift direction separates followed from not-followed cases (AUC; 0.5 is chance).
+        - **Supported** if that score is at least 0.65 and the shuffle test gives p ≤ 0.05; **refuted** if the score is 0.55 or lower.
+        - **Small sample:** in the existing results (E58), the 1.5B model failed to follow in 16 of 96 cases. That's enough to judge but noisy. The 4B model failed in only 7, so its numbers are recorded but not judged.
+
+        At 20:53Z I'll check whether #1202 has merged. If it has, I'll open the hypothesis branch, commit the script before running it, and start the 1.5B run.
+
+        **Roadmap:** this advances the region road (`d_road_region`); the identifier work's next step is still waiting on #1187 to merge.
+facts:
+- {is: v_say, from: session_model, to: 01M8YTDBYDDFNE3WRFSR6GWWS4}
+- {is: exp.v_answer, from: 01M8YTDBYDDFNE3WRFSR6GWWS4, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
