@@ -1189,6 +1189,27 @@ individuals:
   geo_region_place_by_neighbors_cond_chain_all_k45_M2: {is: axis_value, val: {text: chain_all_k45_M2}}
   geo_region_place_by_neighbors_cond_perm_p: {is: axis_value, val: {text: perm_p}}
   geo_region_place_by_neighbors_cond_lopsided: {is: axis_value, val: {text: lopsided}}
+  geo_region_place_split: {is: measurement_family}
+  geo_region_place_split_cond: {is: family_axis, val: {text: cond}}
+  geo_region_place_split_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
+  geo_region_place_split_cond_n_S: {is: axis_value, val: {text: n_S}}
+  geo_region_place_split_cond_n_U: {is: axis_value, val: {text: n_U}}
+  geo_region_place_split_cond_acc_R_M1: {is: axis_value, val: {text: acc_R_M1}}
+  geo_region_place_split_cond_acc_U_R_M1: {is: axis_value, val: {text: acc_U_R_M1}}
+  geo_region_place_split_cond_acc_P_M1: {is: axis_value, val: {text: acc_P_M1}}
+  geo_region_place_split_cond_acc_U_P_M1: {is: axis_value, val: {text: acc_U_P_M1}}
+  geo_region_place_split_cond_acc_A_M1: {is: axis_value, val: {text: acc_A_M1}}
+  geo_region_place_split_cond_acc_U_A_M1: {is: axis_value, val: {text: acc_U_A_M1}}
+  geo_region_place_split_cond_held_chain_M1: {is: axis_value, val: {text: held_chain_M1}}
+  geo_region_place_split_cond_acc_R_M2: {is: axis_value, val: {text: acc_R_M2}}
+  geo_region_place_split_cond_acc_U_R_M2: {is: axis_value, val: {text: acc_U_R_M2}}
+  geo_region_place_split_cond_acc_P_M2: {is: axis_value, val: {text: acc_P_M2}}
+  geo_region_place_split_cond_acc_U_P_M2: {is: axis_value, val: {text: acc_U_P_M2}}
+  geo_region_place_split_cond_acc_A_M2: {is: axis_value, val: {text: acc_A_M2}}
+  geo_region_place_split_cond_acc_U_A_M2: {is: axis_value, val: {text: acc_U_A_M2}}
+  geo_region_place_split_cond_held_chain_M2: {is: axis_value, val: {text: held_chain_M2}}
+  geo_region_place_split_cond_chain_R: {is: axis_value, val: {text: chain_R}}
+  geo_region_place_split_cond_chain_P: {is: axis_value, val: {text: chain_P}}
   sys_base_layer_by_use: {is: measurement_family}
   sys_base_layer_by_use_cond: {is: family_axis, val: {text: cond}}
   sys_base_layer_by_use_cond_base_errors: {is: axis_value, val: {text: base_errors}}
@@ -5954,6 +5975,13 @@ individuals:
   o_rpn_p: {is: observation}
   o_rpn_unstable_k45_m1: {is: observation}
   o_rpn_unstable_k45_m2: {is: observation}
+  o_rps_acc_p_m1: {is: observation}
+  o_rps_acc_r_m1: {is: observation}
+  o_rps_acc_p_m2: {is: observation}
+  o_rps_acc_r_m2: {is: observation}
+  o_rps_held_chain_m1: {is: observation}
+  o_rps_held_chain_m2: {is: observation}
+  o_rps_chain_r: {is: observation}
   o_geo_rbr_pairs: {is: observation}
   o_geo_rbr_l0: {is: observation}
   o_geo_rbr_l2: {is: observation}
@@ -6512,8 +6540,8 @@ individuals:
   b_region_place_by_agreement: {is: item_done}
   h_region_place_by_neighbors: {is: hyp_refuted}
   b_region_place_by_neighbors: {is: item_done}
-  h_region_place_split: {is: hyp_untested}
-  b_region_place_split: {is: item_queued}
+  h_region_place_split: {is: hyp_refuted}
+  b_region_place_split: {is: item_done}
   h_differentia_place_needs_pairs: {is: hyp_refuted}
   b_differentia_place_needs_pairs: {is: item_done}
   h_identifier_point_by_token_positions: {is: hyp_untested}
@@ -10390,6 +10418,49 @@ facts:
   - {is: v_spell, from: geo_region_place_by_neighbors_cond_lopsided, to: lopsided}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_neighbors}
   - {is: v_metric_of, from: geo_region_place_by_neighbors, to: mean_value}
+  - {is: v_file_of, from: geo_region_place_split.json, to: geo_region_place_split}
+  - {is: v_rows_of, from: [rows], to: geo_region_place_split}
+  - {is: v_axis_of, from: geo_region_place_split_cond, to: geo_region_place_split}
+  - {is: v_value_of, from: geo_region_place_split_cond_n_pairs, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_n_pairs, to: n_pairs}
+  - {is: v_value_of, from: geo_region_place_split_cond_n_S, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_n_S, to: n_S}
+  - {is: v_value_of, from: geo_region_place_split_cond_n_U, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_n_U, to: n_U}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_R_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_R_M1, to: acc_R_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_U_R_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_U_R_M1, to: acc_U_R_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_P_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_P_M1, to: acc_P_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_U_P_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_U_P_M1, to: acc_U_P_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_A_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_A_M1, to: acc_A_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_U_A_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_U_A_M1, to: acc_U_A_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_held_chain_M1, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_held_chain_M1, to: held_chain_M1}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_R_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_R_M2, to: acc_R_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_U_R_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_U_R_M2, to: acc_U_R_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_P_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_P_M2, to: acc_P_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_U_P_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_U_P_M2, to: acc_U_P_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_A_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_A_M2, to: acc_A_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_acc_U_A_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_acc_U_A_M2, to: acc_U_A_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_held_chain_M2, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_held_chain_M2, to: held_chain_M2}
+  - {is: v_value_of, from: geo_region_place_split_cond_chain_R, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_chain_R, to: chain_R}
+  - {is: v_value_of, from: geo_region_place_split_cond_chain_P, to: geo_region_place_split_cond}
+  - {is: v_spell, from: geo_region_place_split_cond_chain_P, to: chain_P}
+  - {is: v_entry_of, from: '{cond}', to: geo_region_place_split}
+  - {is: v_metric_of, from: geo_region_place_split, to: mean_value}
   - {is: v_file_of, from: sys_base_layer_by_use.json, to: sys_base_layer_by_use}
   - {is: v_rows_of, from: [rows], to: sys_base_layer_by_use}
   - {is: v_axis_of, from: sys_base_layer_by_use_cond, to: sys_base_layer_by_use}
@@ -17719,6 +17790,15 @@ facts:
   - {is: v_refer, from: o_rpn_unstable_k45_m1, to: {is: v_level, from: geo_region_place_by_neighbors.unstable_k45_M1.mean_value, to: 0.13381995133819952}}
   - {is: v_refer, from: o_rpn_unstable_k45_m2, to: {is: v_level, from: geo_region_place_by_neighbors.unstable_k45_M2.mean_value, to: 0.12165450121654502}}
   - {is: v_contradict, from: o_rpn_unstable_m1, to: h_region_place_by_neighbors}
+  - {is: v_refer, from: o_rps_acc_p_m1, to: {is: v_level, from: geo_region_place_split.acc_P_M1.mean_value, to: 0.36496350364963503}}
+  - {is: v_refer, from: o_rps_acc_r_m1, to: {is: v_level, from: geo_region_place_split.acc_R_M1.mean_value, to: 0.43309002433090027}}
+  - {is: v_refer, from: o_rps_acc_p_m2, to: {is: v_level, from: geo_region_place_split.acc_P_M2.mean_value, to: 0.3260340632603406}}
+  - {is: v_refer, from: o_rps_acc_r_m2, to: {is: v_level, from: geo_region_place_split.acc_R_M2.mean_value, to: 0.39902676399026765}}
+  - {is: v_refer, from: o_rps_held_chain_m1, to: {is: v_level, from: geo_region_place_split.held_chain_M1.mean_value, to: 0.30413625304136255}}
+  - {is: v_refer, from: o_rps_held_chain_m2, to: {is: v_level, from: geo_region_place_split.held_chain_M2.mean_value, to: 0.26034063260340634}}
+  - {is: v_refer, from: o_rps_chain_r, to: {is: v_level, from: geo_region_place_split.chain_R.mean_value, to: 0.8029197080291971}}
+  - {is: v_contradict, from: o_rps_acc_p_m1, to: h_region_place_split}
+  - {is: v_contradict, from: o_rps_acc_p_m2, to: h_region_place_split}
   - {is: v_contradict, from: o_dpp_sites, to: h_differentia_place_needs_pairs}
   - {is: v_refer, from: o_geo_rbr_pairs, to: {is: v_level, from: geo_region_built_by_reading.summary.n_pairs.mean_value, to: 10019}}
   - {is: v_refer, from: o_geo_rbr_l0, to: {is: v_near, from: geo_region_built_by_reading.summary.T_L0.mean_value, to: 0.624, new: 0.001}}
