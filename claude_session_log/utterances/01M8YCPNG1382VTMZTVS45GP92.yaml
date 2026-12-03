@@ -1,0 +1,34 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T16:44:48.513Z（UTC）
+individuals:
+  01M8YCPNG1382VTMZTVS45GP92:
+    is: model_utterance
+    display: 発言 7281
+    val:
+      order: 7281
+      text: |
+        E67 is finished and gave no verdict. Adding two worked examples raised the 1.5B model's accuracy on the 24 rule-type questions, but writing out the steps added nothing on top of the examples.
+
+        | Condition | Accuracy (24 questions) |
+        |---|---|
+        | Direct answer | 0.500 |
+        | Steps first | 0.458 |
+        | Examples + steps first | 0.625 |
+        | Examples + direct answer | 0.625 |
+
+        - **Why no verdict:**
+          - "Examples + steps first" beat "steps first" by 0.167, exactly the support threshold.
+          - It did not beat "examples + direct answer" at all (0 against the 0.125 needed).
+          - It also didn't fall low enough to refute (0.0417 or less).
+          - So h_aid_used_with_example stays untested and PR #1191 stays Draft. The results and observations are pushed (`4999a16`).
+        - **What it suggests (not verified):**
+          - The gain looks like it comes from the examples themselves.
+          - On the 20 remap-type questions, examples partly undid the harm that writing out steps did in E9: 0.50 rose to 0.65, still below the direct answer's 0.80.
+          - The difference is only 3–4 of 24 questions, so it isn't separated from chance.
+        - **New hypothesis:** h_example_raises_redefinition_following ("examples alone raise how often the model follows a redefinition"). It's tied to the checker road decision.
+          - Registered in a registration-only PR, #1192.
+          - Testing it should start by adding more questions.
+
+        Roadmap: this advanced the checker road, step H3. Adding a single line was already ruled out, and this tested adding examples instead.
+facts:
+- {is: v_say, from: session_model, to: 01M8YCPNG1382VTMZTVS45GP92}
+- {is: exp.v_answer, from: 01M8YCPNG1382VTMZTVS45GP92, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
