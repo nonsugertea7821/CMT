@@ -1,0 +1,37 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T02:12:03.003Z（UTC）
+individuals:
+  01M8WTRK9VD4HS0HNTJHA3YE44:
+    is: model_utterance
+    display: 発言 7010
+    val:
+      order: 7010
+      text: |
+        I tested h_region_place_split and it was **refuted**, recorded in Draft PR #1156. The method and verdict rule were committed before the run.
+
+        **How it was tested:** two placements, built from the earlier single-word reading, were compared with a second way of reading the region that wasn't used to build them. That second reading takes the majority of the 15 nodes nearest each pair's midpoint.
+        - **Region-only placement:** uses the region reading for every pair.
+        - **Split placement:** uses it only for the 152 pairs that are stable in both models, and puts the rest in the parent "chain".
+
+        **Result:** the split matched the neighbours reading worse than region-only in both models.
+
+        | Model | Split | Region only |
+        |---|---|---|
+        | Qwen2.5-1.5B | 0.365 | 0.433 |
+        | Qwen3-4B | 0.326 | 0.399 |
+
+        Both gaps are more than 0.05, so it's refuted.
+
+        **The bigger finding:** even region-only matches the neighbours reading less than half the time.
+        - On the 152 stable pairs it matches only 45% of the time.
+        - The single-word reading leans heavily toward "chain"; the neighbours reading leans toward "state".
+        - So "stable" in #1152 meant stable when the vocabulary changes, not when the way of reading changes. These two ways of reading the region disagree about which pairs are "chain".
+
+        **Next:** I registered h_region_place_across_readouts in PR #1157 (registration-only, so it should merge automatically).
+        - It tests whether enough pairs (at least 10% of the 411) stay the same across vocabulary, both models and all three ways of reading.
+        - If so, only those pairs would be placed by region; if not, the region line returns to placement by the system's rules.
+        - It can be measured from the recorded results without running the models.
+
+        #1156 comes out of Draft once its CI passes. Your manual review of #1132 is still pending.
+facts:
+- {is: v_say, from: session_model, to: 01M8WTRK9VD4HS0HNTJHA3YE44}
+- {is: exp.v_answer, from: 01M8WTRK9VD4HS0HNTJHA3YE44, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
