@@ -1238,6 +1238,18 @@ individuals:
   geo_region_place_by_genus_size_cond_dev: {is: axis_value, val: {text: dev}}
   geo_region_place_by_genus_size_cond_perm_p: {is: axis_value, val: {text: perm_p}}
   geo_region_place_by_genus_size_cond_n_T: {is: axis_value, val: {text: n_T}}
+  geo_region_place_by_partial_overlap: {is: measurement_family}
+  geo_region_place_by_partial_overlap_cond: {is: family_axis, val: {text: cond}}
+  geo_region_place_by_partial_overlap_cond_n_C: {is: axis_value, val: {text: n_C}}
+  geo_region_place_by_partial_overlap_cond_n_outside: {is: axis_value, val: {text: n_outside}}
+  geo_region_place_by_partial_overlap_cond_n_P_outside: {is: axis_value, val: {text: n_P_outside}}
+  geo_region_place_by_partial_overlap_cond_n_D: {is: axis_value, val: {text: n_D}}
+  geo_region_place_by_partial_overlap_cond_n_P_D: {is: axis_value, val: {text: n_P_D}}
+  geo_region_place_by_partial_overlap_cond_chain_D: {is: axis_value, val: {text: chain_D}}
+  geo_region_place_by_partial_overlap_cond_state_P: {is: axis_value, val: {text: state_P}}
+  geo_region_place_by_partial_overlap_cond_state_Q: {is: axis_value, val: {text: state_Q}}
+  geo_region_place_by_partial_overlap_cond_gap: {is: axis_value, val: {text: gap}}
+  geo_region_place_by_partial_overlap_cond_perm_p: {is: axis_value, val: {text: perm_p}}
   sys_base_layer_by_use: {is: measurement_family}
   sys_base_layer_by_use_cond: {is: family_axis, val: {text: cond}}
   sys_base_layer_by_use_cond_base_errors: {is: axis_value, val: {text: base_errors}}
@@ -6021,6 +6033,12 @@ individuals:
   o_rgz_auc: {is: observation}
   o_rgz_dev: {is: observation}
   o_rgz_p: {is: observation}
+  o_rpx_n_p_d: {is: observation}
+  o_rpx_state_p: {is: observation}
+  o_rpx_state_q: {is: observation}
+  o_rpx_gap: {is: observation}
+  o_rpx_p: {is: observation}
+  o_rpx_chain_d: {is: observation}
   o_geo_rbr_pairs: {is: observation}
   o_geo_rbr_l0: {is: observation}
   o_geo_rbr_l2: {is: observation}
@@ -6581,8 +6599,8 @@ individuals:
   b_region_place_by_neighbors: {is: item_done}
   h_region_place_split: {is: hyp_refuted}
   b_region_place_split: {is: item_done}
-  h_region_place_by_partial_overlap: {is: hyp_untested}
-  b_region_place_by_partial_overlap: {is: item_queued}
+  h_region_place_by_partial_overlap: {is: hyp_supported}
+  b_region_place_by_partial_overlap: {is: item_done}
   h_region_place_across_readouts: {is: hyp_refuted}
   b_region_place_across_readouts: {is: item_done}
   h_region_place_by_genus_size: {is: hyp_refuted}
@@ -10566,6 +10584,31 @@ facts:
   - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_T, to: n_T}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_genus_size}
   - {is: v_metric_of, from: geo_region_place_by_genus_size, to: mean_value}
+  - {is: v_file_of, from: geo_region_place_by_partial_overlap.json, to: geo_region_place_by_partial_overlap}
+  - {is: v_rows_of, from: [rows], to: geo_region_place_by_partial_overlap}
+  - {is: v_axis_of, from: geo_region_place_by_partial_overlap_cond, to: geo_region_place_by_partial_overlap}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_n_C, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_n_C, to: n_C}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_n_outside, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_n_outside, to: n_outside}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_n_P_outside, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_n_P_outside, to: n_P_outside}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_n_D, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_n_D, to: n_D}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_n_P_D, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_n_P_D, to: n_P_D}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_chain_D, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_chain_D, to: chain_D}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_state_P, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_state_P, to: state_P}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_state_Q, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_state_Q, to: state_Q}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_gap, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_gap, to: gap}
+  - {is: v_value_of, from: geo_region_place_by_partial_overlap_cond_perm_p, to: geo_region_place_by_partial_overlap_cond}
+  - {is: v_spell, from: geo_region_place_by_partial_overlap_cond_perm_p, to: perm_p}
+  - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_partial_overlap}
+  - {is: v_metric_of, from: geo_region_place_by_partial_overlap, to: mean_value}
   - {is: v_file_of, from: sys_base_layer_by_use.json, to: sys_base_layer_by_use}
   - {is: v_rows_of, from: [rows], to: sys_base_layer_by_use}
   - {is: v_axis_of, from: sys_base_layer_by_use_cond, to: sys_base_layer_by_use}
@@ -17917,6 +17960,13 @@ facts:
   - {is: v_refer, from: o_rgz_dev, to: {is: v_level, from: geo_region_place_by_genus_size.dev.mean_value, to: 0.02941176470588236}}
   - {is: v_refer, from: o_rgz_p, to: {is: v_level, from: geo_region_place_by_genus_size.perm_p.mean_value, to: 0.4814}}
   - {is: v_contradict, from: o_rgz_dev, to: h_region_place_by_genus_size}
+  - {is: v_refer, from: o_rpx_n_p_d, to: {is: v_level, from: geo_region_place_by_partial_overlap.n_P_D.mean_value, to: 50.0}}
+  - {is: v_refer, from: o_rpx_state_p, to: {is: v_level, from: geo_region_place_by_partial_overlap.state_P.mean_value, to: 0.98}}
+  - {is: v_refer, from: o_rpx_state_q, to: {is: v_level, from: geo_region_place_by_partial_overlap.state_Q.mean_value, to: 0.6046511627906976}}
+  - {is: v_refer, from: o_rpx_gap, to: {is: v_level, from: geo_region_place_by_partial_overlap.gap.mean_value, to: 0.37534883720930234}}
+  - {is: v_refer, from: o_rpx_p, to: {is: v_level, from: geo_region_place_by_partial_overlap.perm_p.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_rpx_chain_d, to: {is: v_level, from: geo_region_place_by_partial_overlap.chain_D.mean_value, to: 0.1935483870967742}}
+  - {is: v_support, from: o_rpx_gap, to: h_region_place_by_partial_overlap}
   - {is: v_contradict, from: o_dpp_sites, to: h_differentia_place_needs_pairs}
   - {is: v_refer, from: o_geo_rbr_pairs, to: {is: v_level, from: geo_region_built_by_reading.summary.n_pairs.mean_value, to: 10019}}
   - {is: v_refer, from: o_geo_rbr_l0, to: {is: v_near, from: geo_region_built_by_reading.summary.T_L0.mean_value, to: 0.624, new: 0.001}}
