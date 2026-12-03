@@ -1,0 +1,227 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T07:00:23.990Z（UTC）
+individuals:
+  01M8XB8JSPY1GJ7GAME96D6FCP:
+    is: session_summary
+    display: 発言 7123
+    val:
+      order: 7123
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, ListAgents, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent
+
+        **Standing rules (all still apply)**
+        - Repo and tools:
+          - nonsugertea7821/CMT at /home/user/CMT.
+          - Python is /home/user/venv/bin/python. CPU only (4 cores, 15 GB).
+          - Use Qwen models from the local cache (HF_HUB_OFFLINE=1).
+        - Writing:
+          - Use plain Japanese in conversation and PR bodies.
+          - Don't overclaim. Separate fact from interpretation.
+          - Label side paths わき道.
+        - Git:
+          - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+          - Commit trailer:
+            ```
+            Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+            Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+            ```
+          - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+        - GitHub (gh api REST only; GraphQL and `gh pr` are refused):
+          - Create a PR: `gh api -X POST repos/nonsugertea7821/CMT/pulls -f title=... -f head=... -f base=main -f body=x -F draft=true`.
+          - Set its body: `gh api -X PATCH .../pulls/N -F body=@file` (write the file in the scratchpad).
+          - Assign every PR: `gh api -X POST .../issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+          - Watch every PR with subscribe_pr_activity.
+          - Undraft: `gh api -X POST .../pulls/N/ccr/ready_for_review`.
+          - CI: `gh api .../commits/<sha>/check-runs`.
+          - Find issues: `gh api -X GET search/issues -f q='repo:nonsugertea7821/CMT is:issue <name>'`.
+          - Claude never merges.
+          - Never push empty commits, or close and reopen a PR, to kick CI.
+          - Fix a conflict by merging origin/main in. Resolve with python, keeping both sides; for state lines, keep each PR's verified state.
+          - Resolving (`git add`) and `git commit` are separate Bash calls.
+        - Fetching main: always use `git fetch -q origin main:refs/remotes/origin/main` and base on origin/main.
+        - Experiments:
+          - Pre-register in a commit touching only the script (`git add -f`), then push.
+          - Results go in a later commit (`git add -f` the json and the partial npy files).
+          - Never rerun a recorded script or overwrite a results file.
+          - Disclose any correction.
+          - Don't run tc or ec locally.
+          - Run heavy jobs with **Bash run_in_background**, never nohup (nohup runs died twice on container restarts). Add a send_later check every 9 minutes.
+        - System YAML:
+          - Add no comments.
+          - Edit, `git add` and `git commit` are separate Bash calls.
+          - States: h_ becomes hyp_supported, hyp_refuted or hyp_mixed (mixed takes both a v_support and a v_contradict); b_ becomes item_done.
+          - Observations use v_level at full float precision.
+          - A measurement family is: measurement_family, `_cond` family_axis, axis_value per key, v_file_of, `v_rows_of [rows]`, v_axis_of, v_value_of plus v_spell per key, `v_entry_of '{cond}'`, `v_metric_of mean_value`.
+          - exp.yaml uses no `exp.` prefix.
+        - Hypothesis registration:
+          - Every new hypothesis gets v_ground to a decision in the same PR.
+          - Before registering, grep for an existing hypothesis with the same formula, and check every word is defined.
+          - Registration-only PRs auto-merge.
+          - CLAUDE.md: anything "worth doing" must be registered as a hypothesis before it is proposed.
+        - Worktrees:
+          - Worktrees go in /home/user/CMT/.wt_*.
+          - After a merge, run `git worktree remove --force .wt_X && git branch -D <branch>` from /home/user/CMT.
+        - Don't use `sleep` in Bash.
+        - Stop hooks:
+          - Negation hook: answer briefly whether each flagged sentence is a checked fact, an unverified claim (register it) or a progress report.
+          - "ロードマップの位置": only in PR bodies. Don't write that phrase in conversation, or the hook demands the full section.
+
+        **Security constraints (verbatim)**
+        - 「Pagesに出すなら脆弱性気を付けてね」
+        - 「あとsession_logは読まないように」
+        - Later clarified:
+          - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+          - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+          - 「あとブランチ切れば消えるってのもある」
+        - Never expose claude/session-log-* in Pages or the ledger, and never base work on it.
+        - GPU offer: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」.
+          - Train from scratch only. Never download weights.
+          - No pickle, no trust_remote_code.
+        - Standing direction:
+          - 「d_road_regionは掘り続けるべきだ」
+          - Identifier-ization is top priority.
+          - 「式の識別子化に成功してるならもう識別子も表示語も全部辞書に移していいのでは…日本語化の方を進めて」
+
+        **Heartbeat (trig_01L92Xn7LSTHrmqt7enEcCPG)**
+        - Updated at 06:16Z: run_once_at 2026-12-03T07:17:00Z, enabled true.
+        - Its prompt now records:
+          - 済: #1176 and #1179 mixed.
+          - 今: h_readout_by_shared_inference (#1180 registration; the experiment follows).
+          - 次: if a reading is chosen, test "partial overlap → state" with it. If not, drop region readings and check placement directly with the system's rules and the model's answers. Then h_identifier_read_with_display_and_prosody (#945).
+          - Also the rule: run in a tracked background task, never nohup.
+        - Each firing: first set run_once_at about 61 minutes ahead with enabled true, then work through the steps.
+
+        2. Key Technical Concepts
+        - 411 joint-collision verb pairs, read on two models: M1 = Qwen2.5-1.5B-Instruct (float32), M2 = Qwen3-4B (bfloat16).
+        - Readings from #1159's geo_region_place_across_readouts.json:
+          - Columns: word, genus and neighbors, each for M1 and M2.
+          - y = 1 means chain: the pair's midpoint falls outside the region of the genus's other children.
+        - Item draw (same in #1176, #1179, #1181), seeded with random.Random(0):
+          - Two anchors per pair.
+          - 4 siblings per anchor: nodes with the same extends.
+          - 1 control (far) per anchor: a node outside that genus.
+        - Readout choice: AUC of the pair score m against each model's own reading column, with a one-sided permutation p.
+        - Judgement:
+          - Support if some reading has AUC ≥ 0.6, p ≤ 0.0167 and beats the other readings by ≥ 0.05, in every usable model.
+          - Precondition for a usable model: partner beats control in ≥ 0.6 of items.
+        - Continuation-likelihood weight: log P(w」|prefix) − log P(w」|「言葉は「」), with the prefix and w」 tokenized separately and concatenated.
+
+        3. Files and Code Sections
+        - **exp/experiments/geo_readout_by_answer_effect.py** (#1176, branch claude/h_readout_by_answer_effect, worktree .wt_rae)
+          - Two-choice format. Result: mixed.
+          - Precondition: pre_M1 0.359, pre_M2 0.512.
+          - AUCs: genus 0.675 / 0.650, neighbors 0.646 / 0.660, word 0.577 / 0.549 (M1 / M2).
+          - PR body written. Head b63a0d1 (merged main; kept both state lines). CI passed, clean.
+        - **exp/experiments/geo_readout_by_question_format.py** (#1179, branch claude/h_readout_by_question_format, worktree .wt_rqf)
+          - COND = "「{x}」と意味が近い言葉は「", NEUTRAL = "言葉は「", CLOSE = "」".
+          - Judgement:
+            - Both models fail the precondition → refute.
+            - Both usable and a reading is chosen → support.
+            - Otherwise mixed.
+          - Result (json, M1 and M2 partials):
+            - pre 0.835 / 0.813, sib_win 0.517 / 0.510.
+            - AUCs: word 0.447 / 0.382, genus 0.554 / 0.516, neighbors 0.477 / 0.464.
+            - chosen = [] → mixed.
+          - exp.yaml:
+            - Family geo_readout_by_question_format has 43 axis keys, inserted before the `geo_region_place_same_predicates: {is: measurement_family}` line.
+            - 19 observations o_rqf_{pre, m_mean, sib_win, auc_*, auc_stable_*}_{m1,m2} plus o_rqf_n_usable, inserted before `o_rsp_n_r`.
+            - Facts inserted before the same_predicates v_file_of line; v_refer lines before the o_rsp_n_r v_refer.
+            - Links: v_support from o_rqf_pre_m1; v_contradict from o_rqf_auc_genus_m1.
+            - State: hyp_mixed / item_done.
+          - Commits: dc38ab9 (pre-registration), 8e91d69 (results), 87a75cb (merged main). CI passed, clean.
+          - PR body written; it discloses the two container restarts.
+        - **exp/experiments/geo_readout_by_shared_inference.py** (#1181, branch claude/h_readout_by_shared_inference, worktree .wt_rsh, pre-registration commit 675b556)
+          - Prompts:
+            - PAIR = "「{u}」や「{v}」のような言葉は「", asked in both orders.
+            - ONE = "「{x}」のような言葉は「".
+            - NEUTRAL = "言葉は「".
+          - Per pair:
+            - S = union of the two anchors' sibling samples; Z = the 2 controls.
+            - e2 = mean weight under the two pair-prompt orders; e1 = mean weight under the two one-word prompts.
+            - m = −mean_{s∈S}(e2(s) − e1(s)).
+            - Precondition: mean_S e2 > e2(z), counted per (pair, z); usable if the share is ≥ 0.6.
+          - Judgement (#1176 form):
+            - No usable model → mixed.
+            - Support as in the shared judgement above.
+            - Every reading AUC < 0.55 or p > 0.2 in all usable models → refute.
+            - Otherwise mixed.
+          - score() saves its partial every 100 batches (results/geo_readout_by_shared_inference_{M1,M2}.partial.npy) and resumes from the saved count.
+          - Summary keys include pre_, m_mean_, e2_sib_mean_, e1_sib_mean_, usable_, auc_*, p_*, n_chain_*, auc_stable_*, n_stable_*, n_usable, chosen, verdict_support.
+          - Pair count: 12103 sequences per model.
+        - **exp/src/exp.yaml**: registrations that are now on main:
+          - h_readout_by_question_format (#1177): `ontology.v_rely(task_performance, [midpoint_membership, syntax.concept_expression, syntax.extends, question_format])`.
+          - h_readout_by_shared_inference (#1180): `ontology.v_rely(task_performance, [midpoint_membership, shared_inference, question_format])`.
+          - Both have v_ground from d_road_region.
+
+        4. Errors and fixes
+        - **Container restarts** (05:54Z, 06:04Z) killed the nohup runs of #1179 during M2. Resumed from the M1 partial, then ran it as a tracked run_in_background task, which finished. Disclosed in the commit and the PR.
+        - **Merge conflicts** on the state lines in #1176 and #1179 after registrations merged. Resolved keeping both sides, merged and pushed.
+        - **delete_trigger was denied** by the auto-mode classifier. The stale trigger just fired harmlessly; don't retry.
+        - **Stop hooks**:
+          - The roadmap hook fired after I mentioned the roadmap phrase in conversation. Don't say it.
+          - The negation hook needed per-sentence answers.
+          - Registered h_readout_by_shared_inference because I had proposed it in conversation.
+
+        5. Problem Solving
+        - Readout selection through model behavior so far:
+          - Two-choice is unusable: position bias.
+          - Continuation likelihood is usable, but the model barely separates partner from siblings, so no reading is chosen.
+          - #1176's genus/neighbors correlation likely came from the two-choice format.
+        - Now testing a pair-vs-single prompt behavior (#1181) as something closer to the midpoint region.
+
+        6. All user messages
+        - No user messages in this segment, only notifications, hooks and heartbeat firings. The security quotes in section 1 remain in force.
+
+        7. Pending Tasks
+        - #1181: monitor the run (background task bcblsf7xv, log at scratchpad/rsh.log). When it finishes:
+          - Write the exp.yaml family and observations (o_rsh_ prefix), state, and links.
+          - Commit with the json and both partials.
+          - Write the PR body (reference the issue for h_readout_by_shared_inference — find its number), undraft after CI.
+        - #1176, #1179, #1165, #1132 await the user's manual merge. After merges, remove .wt_rae and .wt_rqf and their branches.
+        - At the 07:17Z heartbeat, update the trigger prompt state.
+
+        8. Current Work
+        - Monitoring #1181's experiment. Last check (06:49Z): "Qwen/Qwen2.5-1.5B-Instruct 8000 12103", running, uptime 44 min.
+        - A send_later check (trig_01MDWVzZ4TNKc3Nx8kENuWY7) fired at 06:59Z with the message "#1181 の実験の進みを scratchpad/rsh.log で確かめる（止まっていれば partial から再開。run_in_background で走らせる）。" I had just read that notification and had not yet checked the log.
+
+        9. Optional Next Step
+        - Check the progress with `grep -v "Loading weights" /tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/rsh.log | tail -2`, plus pgrep and uptime.
+        - If it stopped, resume from the partial with Bash run_in_background in /home/user/CMT/.wt_rsh, appending to rsh.log.
+        - Then re-arm send_later for 9 minutes with the same message.
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M8XB8JSPY1GJ7GAME96D6FCP}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.hyp_supported}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.hyp_refuted}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.hyp_mixed}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_support}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_contradict}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.item_done}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: ontology.v_level}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.measurement_family}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.family_axis}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.axis_value}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_file_of}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_rows_of}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_axis_of}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_value_of}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_spell}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_entry_of}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_metric_of}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.mean_value}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.v_ground}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: ontology.v_refer}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.task_performance}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: syntax.concept_expression}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: syntax.extends}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.question_format}
+- {is: v_refer, from: 01M8XB8JSPY1GJ7GAME96D6FCP, to: exp.shared_inference}
