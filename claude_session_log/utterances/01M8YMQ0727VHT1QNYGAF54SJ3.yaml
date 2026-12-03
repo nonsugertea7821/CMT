@@ -1,0 +1,31 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-03T19:04:48.098Z（UTC）
+individuals:
+  01M8YMQ0727VHT1QNYGAF54SJ3:
+    is: model_utterance
+    display: 発言 7316
+    val:
+      order: 7316
+      text: |
+        E68 is finished, and PR #1195 is ready for your review. CI passed and the PR is no longer a Draft. It reports a refutation on Qwen2.5-1.5B.
+
+        **What was tested:** whether the concepts where all four uses follow a redefinition together (E58) are the ones whose new-meaning example sentences form their own cluster in the model. The cluster score per concept is how often the midpoint of two new-meaning sentences lands nearest the remaining new-meaning sentence (chance is 0.25).
+
+        **Results at the registered layer (8):**
+
+        | Model | Overall cluster score | Gap (all four follow − not) | Permutation p | Verdict |
+        |---|---|---|---|---|
+        | 1.5B | 0.403 | −0.072 | 0.72 | refuted |
+        | 4B (record only) | 0.396 | +0.122 | 0.25 | not judged |
+
+        - **1.5B:** the precondition (overall score at least 0.40) passed by a hair, and the gap is below the refutation line of 0.05. Layers 14 and 20 also show negative gaps.
+        - **4B:** the precondition is not met, so it is not used for the verdict. Its gap points the other way, and I can't tell from this whether that is a real model difference or noise.
+        - **Scope:** with only 3 sentences per meaning, the refutation means "no difference visible at this grain", not more.
+
+        **Why this matters:** this hypothesis has the same formula as the region road (d_road_region) itself. So the road's premise fails on this one measure for 1.5B. Before changing the road, it should be measured another way, with the definition placed in context, the same condition the four-use consistency was measured under.
+
+        I registered that as h_region_choice_under_definition in PR #1196, a registration only. CI on it is still running, and it should merge automatically once CI passes.
+
+        One reminder fired after the work it checked was already done; I couldn't delete it (permission was refused), so it was a no-op.
+facts:
+- {is: v_say, from: session_model, to: 01M8YMQ0727VHT1QNYGAF54SJ3}
+- {is: exp.v_answer, from: 01M8YMQ0727VHT1QNYGAF54SJ3, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
