@@ -1,0 +1,23 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T10:27:35.012Z（UTC）
+individuals:
+  01M909GNF4Z073TKDDXCYY2FGR:
+    is: model_utterance
+    display: 発言 7516
+    val:
+      order: 7516
+      text: |
+        良い案だと思います。窓から溢れたとき、Claude Code が実際にしているのは文脈の要約です。なので、溢れの失敗の仕組みにそのまま近く、しかも安く測れます。仮説 2 つを #1221 に足しました。
+
+        - **`h_summary_lowers_consistency_claude`:** 要約を経た文脈では、Claude が使い方をまたいで概念をそろえて扱う度合いが下がるか。
+        - **`h_cscl_raises_consistency_after_summary_claude`:** 要約を経るとき、定義を概念式で置くとそれが保たれるか。根拠の決定は、定義の正本を概念式に置く決定（d_source_of_truth_in_cscl）です。
+        - 足した概念は 2 つです。`derived_passage`（文脈から導いた文章）と `derived_passage_injection`（それを文章で渡すこと）。概念を足しているので、#1221 は手で見る PR になります。
+
+        測り方の見通しです（まだ事前登録していません）。
+        1. 1 体目のサブエージェントに、定義と関係のない長い作業の文章をまとめて要約させます。
+        2. 2 体目は要約だけを読んで、当てはめ・言い換え・理由の 3 つに答えます。
+        3. 定義を自然言語で書いた場合と、概念式で書いた場合を比べます。
+
+        この並べ方なら、形式化が強いモデルのどこを補助するかを、実際に起きる失敗の上で測れます。
+facts:
+- {is: v_say, from: session_model, to: 01M909GNF4Z073TKDDXCYY2FGR}
+- {is: exp.v_answer, from: 01M909GNF4Z073TKDDXCYY2FGR, to: 01M909FB0VA4EDY19W48HPM0X4}
