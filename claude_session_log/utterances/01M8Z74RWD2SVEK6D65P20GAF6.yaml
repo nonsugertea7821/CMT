@@ -1,0 +1,36 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T00:26:53.709Z（UTC）
+individuals:
+  01M8Z74RWD2SVEK6D65P20GAF6:
+    is: model_utterance
+    display: 発言 7422
+    val:
+      order: 7422
+      text: |
+        E72 finished, and the pre-registered judgment is support for `h_usage_following_by_late_layer_shift` on 1.5B. When the term's state is read at layer 20, it does move toward the new meaning more in the usages where the model follows the definition.
+
+        | Layer | AUC | p |
+        |---|---|---|
+        | 8 | 0.496 | 0.46 |
+        | 14 | 0.485 | 0.77 |
+        | 20 (pre-registered) | 0.709 | 0.0145 |
+
+        All three pre-registered conditions held: layer 20 at or above 0.65, p at or below 0.05, and layer 20 at least 0.10 above layer 8 (the gap is 0.213). There were 77 cases followed and 19 not.
+
+        Across the three ways of placing the definition (E70, E71, E72), layer 20 stays between 0.66 and 0.72. Layers 8 and 14 move around between 0.49 and 0.62.
+
+        **How far it goes:**
+        - The signal comes mainly from apply (0.734).
+        - para and recite score 0.957, but each rests on a single not-followed case (営業日).
+        - explain points the wrong way at 0.375.
+        - So this supports reading layer 20 across all usages together. It doesn't yet show you could watch each usage separately.
+
+        **Interruption:** the container restarted at 16 of 24 concepts. The run resumed from its per-concept save and measured only the remaining 8; this is disclosed in #1207.
+
+        **Recorded:** #1207 has the result file, the three observations linked as support, the hypothesis set to supported, and a rewritten description. It stays Draft until CI passes.
+
+        **New hypothesis (#1208):** `h_late_layer_shift_by_model`. It asks whether the layer that works has to be chosen per model. On 4B, layer 20 gave 0.475 in E70. 4B has 36 layers against 1.5B's 28, so the same relative depth would be around layer 26. It's registration only, so it should merge automatically.
+
+        **Roadmap:** this advances the region path (`d_road_region`). The next step is that cross-model check, which decides whether one internal-state monitor can serve both models.
+facts:
+- {is: v_say, from: session_model, to: 01M8Z74RWD2SVEK6D65P20GAF6}
+- {is: exp.v_answer, from: 01M8Z74RWD2SVEK6D65P20GAF6, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
