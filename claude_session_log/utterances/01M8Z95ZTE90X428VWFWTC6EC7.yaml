@@ -1,0 +1,23 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T01:02:30.734Z（UTC）
+individuals:
+  01M8Z95ZTE90X428VWFWTC6EC7:
+    is: model_utterance
+    display: 発言 7449
+    val:
+      order: 7449
+      text: |
+        E73 (4B, #1211) gave no verdict, so the PR stays Draft and the hypothesis stays untested.
+
+        - **Premise:** just met. 86 cases followed the new definition and exactly 10 did not.
+        - **Layer 26:** AUC 0.670, p 0.037. Layer 26 sits at the same relative depth as 1.5B's layer 20, and it passed both support lines.
+        - **Layer 20:** AUC 0.588. Support needed 0.55 or lower and refutation needed 0.65 or higher, so it fell between the lines.
+        - **Layers 8 and 14:** 0.600 and 0.644.
+
+        What it suggests (my reading): the deeper layer reads best on 4B too, but layer 20 is still above chance, so I can't say the layer has to be re-picked per model. On 4B, 9 of the 10 not-followed cases are in apply, so the score is essentially apply's alone. Comparing models this way also compares how the usages are mixed. Separating the two needs not-followed cases outside apply, which is the question h_late_layer_shift_by_usage (#1210) already asks. So I registered no new hypothesis.
+
+        I wrote the observations into exp.yaml without linking them to the hypothesis (commit 1cc93fb). CI will report on the push, and I cancelled the 01:07Z progress check since the run is done.
+
+        Roadmap: the region path (d_road_region) moved one step. Whether the layer must be chosen per model is still open.
+facts:
+- {is: v_say, from: session_model, to: 01M8Z95ZTE90X428VWFWTC6EC7}
+- {is: exp.v_answer, from: 01M8Z95ZTE90X428VWFWTC6EC7, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
