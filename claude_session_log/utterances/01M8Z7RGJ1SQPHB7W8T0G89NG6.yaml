@@ -1,0 +1,24 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T00:37:40.545Z（UTC）
+individuals:
+  01M8Z7RGJ1SQPHB7W8T0G89NG6:
+    is: model_utterance
+    display: 発言 7436
+    val:
+      order: 7436
+      text: |
+        I've started the next run, E73 (Draft PR #1211). It tests whether reading "does the model follow the new definition" from the internal state works on the 4B model too.
+
+        - **Why:** on the 1.5B model, the late layer 20 read following well. On the 4B model, layer 20 did not (0.475 in an earlier run).
+        - **What it compares:** layer 20 against layer 26. Layer 26 sits at the same relative depth in 4B's 36 layers that layer 20 sits in 1.5B's 28.
+        - **Pass/fail lines, committed before the run:**
+          - Supported (pick the layer per model, by relative depth) if layer 26 scores at least 0.65 with p ≤ 0.05 and layer 20 stays at or below 0.55.
+          - Refuted if layer 20 alone reaches 0.65 with p ≤ 0.05.
+          - Anything else gives no verdict.
+        - **Risk:** the 4B model may refuse the new definition too rarely for the test to count. It needs at least 10 such cases; the earlier 4B run had only 7. If it falls short, there will be no verdict and the PR stays Draft.
+
+        The run has just started loading the model. It saves after each concept, so it can resume if the container restarts. A check is scheduled for 00:47Z.
+
+        #1208 merged, and issues #1209 and #1210 were created for its two hypotheses. #1203 still needs your manual merge.
+facts:
+- {is: v_say, from: session_model, to: 01M8Z7RGJ1SQPHB7W8T0G89NG6}
+- {is: exp.v_answer, from: 01M8Z7RGJ1SQPHB7W8T0G89NG6, to: 01M8VC5KK9WJCK8AKBYXM91VXW}
