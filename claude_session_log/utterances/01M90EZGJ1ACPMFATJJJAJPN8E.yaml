@@ -1,0 +1,37 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T12:03:04.385Z（UTC）
+individuals:
+  01M90EZGJ1ACPMFATJJJAJPN8E:
+    is: model_utterance
+    display: 発言 7575
+    val:
+      order: 7575
+      text: |
+        結果が出ているのは、短い文脈で測った一つだけです（#1216、マージ済み）。要約の実験は、仮説を登録しただけで、まだ測っていません。
+
+        **短い文脈での結果（#1216）**
+        - 題材は Qwen と同じ再定義 24 概念で、当てはめ・言い換え・理由の三つの使い方を測りました。サブエージェントに予備知識なしで答えさせ、選択肢の順を入れ替えた両方で正しいときだけ正解としました。
+        - Claude は、表示語でも識別子でも、三つとも全問正解でした。無効な答えも 0 です。
+
+        | | 当てはめ | 三つそろって正しい割合 |
+        |---|---|---|
+        | Qwen 1.5B | 0.583 | 0.458 |
+        | Qwen 4B | 0.75 | 0.75 |
+        | Claude | 1.0 | 1.0 |
+
+        - 仮説二つは、どちらも反証になりました。
+          - 「当てはめが全体の一貫を頭打ちにする」は、Claude では当てはまりません。
+          - 「識別子は表示語より一貫を上げる」も、差が 0 でした。
+        - 読み: あなたの指摘どおり、Qwen の結果にはモデルの力の差が混ざっています。この題材は、Claude には易しすぎて差が出ません。
+
+        **次に測ること（登録済み、未測定）**
+
+        Claude が実際に崩れる場面を作るため、再定義と関係の深い長い文脈を要約させ、要約だけを見て答えさせます。比べる条件は次の四つです。
+        - 要約で一貫が下がるか（`h_related_summary_lowers_consistency_claude`）
+        - 定義を概念式で置くと戻るか（`h_cscl_raises_consistency_after_summary_claude`）
+        - 要約に通さない用語集を並べて渡すと戻るか（`h_glossary_raises_consistency_after_summary_claude`）
+        - 型検査の結果を返すと戻るか（`h_checker_feedback_raises_consistency_after_summary_claude`）と、その対立の仮説
+
+        いま autocompact を設定されていたので、それに直接関わる実験です。次はこれの手順を事前登録して、サブエージェントで回します。
+facts:
+- {is: v_say, from: session_model, to: 01M90EZGJ1ACPMFATJJJAJPN8E}
+- {is: exp.v_answer, from: 01M90EZGJ1ACPMFATJJJAJPN8E, to: 01M90EZ89SMVQHGVMH3C74J4ZZ}
