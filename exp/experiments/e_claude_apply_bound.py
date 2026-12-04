@@ -48,6 +48,13 @@
     出ようがなく、h_identifier_over_display_claude は反証に落ちる。その場合の反証は「天井で差がない」の意味で読む。
   - 24 概念では検出力が低い。G2k の対照は置かない。
   - サブエージェントのモデルは指定しない（Agent ツールの既定）。どのモデルが答えたかは、セッションの記録で開示する。
+書き足し（走らせる前。答えを見る前）:
+  - 24 問の本文をこちらが Agent の指示に写すと、写し間違いが入りうる。そこで渡し方を次に変える。
+    --make が、各組の指示と 24 問の本文を results/e_claude_apply_bound/batch_<nn>.txt に書く（nn は 01〜12。組との対応は
+    batch_map.json）。ファイル名は組を表さない。サブエージェントには「このファイル一つだけを Read で読み、ほかのツールを使わず、
+    ほかのファイルを読まず、中の指示に従って JSON だけを返す」と渡す。
+  - order 0 では、正しい番号がどの問いでも 1 になる（order 1 では 2）。1 体が見る 24 問の正答の位置がそろっているので、
+    位置の癖があれば、その体の全問に効く。2 通りの順の両方で正しいときだけ hit とするので、位置の癖だけで hit にはならない。
 使い方:
   python exp/experiments/e_claude_apply_bound.py --make
   python exp/experiments/e_claude_apply_bound.py --judge
@@ -116,8 +123,15 @@ def batches():
 def make():
     OUT.mkdir(parents=True, exist_ok=True)
     b, _ = batches()
-    for (cond, u, o), rows in b.items():
+    head = ("以下の問いに答えてください。各問いは互いに独立です。各問いに、番号（1 か 2）だけで答えます。"
+            "返答は {\"q00\": \"1\", ...} の形の JSON だけにしてください（説明は書かない）。\n\n")
+    bmap = {}
+    for k, ((cond, u, o), rows) in enumerate(b.items(), 1):
         (OUT / f"prompts_{cond}_{u}_{o}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
+        body = head + "\n\n".join(f"[{r['id']}]\n{r['text']}" for r in rows) + "\n"
+        (OUT / f"batch_{k:02d}.txt").write_text(body, encoding="utf-8")
+        bmap[f"{k:02d}"] = f"{cond}_{u}_{o}"
+    (OUT / "batch_map.json").write_text(json.dumps(bmap, ensure_ascii=False, indent=1), encoding="utf-8")
     print(len(b), "batches")
 
 
