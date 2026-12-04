@@ -177,7 +177,17 @@ def judge():
     else:
         v1 = "mixed"
     v2 = "supported" if (D > 0 and p <= 0.1) else ("refuted" if D <= 0 else "mixed")
-    res = {"labels": labels, "summary": summ, "D": D, "p_D": p, "invalid": invalid,
+    flat = {}
+    for cond in CONDS:
+        for u in USAGES:
+            flat[f"acc_{u}_{cond}"] = summ[cond]["acc"][u]
+        flat[f"joint3_{cond}"] = summ[cond]["joint3"]
+    flat.update({"D": D, "p_D": p, "invalid": float(invalid)})
+    for t, m in (("Qwen2.5-1.5B-Instruct", "M1"), ("Qwen3-4B", "M2")):
+        q = qwen_three(t)
+        flat[f"acc_apply_{m}"] = q["acc"]["apply"]
+        flat[f"joint3_{m}"] = q["joint3"]
+    res = {"rows": {"summary": flat}, "labels": labels, "summary": summ, "D": D, "p_D": p, "invalid": invalid,
            "qwen_three": {t: qwen_three(t) for t in ("Qwen2.5-1.5B-Instruct", "Qwen3-4B")},
            "judgment": {"h_consistency_bound_by_apply_claude": v1, "h_identifier_over_display_claude": v2}}
     (ROOT / "results" / "e_claude_apply_bound.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
