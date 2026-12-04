@@ -4508,6 +4508,23 @@ individuals:
   e54b_q4b_cond_d_fake: {is: axis_value, val: {text: d_fake}}
   o_e54b_q4b_d_true: {is: observation}
   o_e54b_q4b_d_fake: {is: observation}
+  e67: {is: measurement_family}
+  e67_type: {is: family_axis, val: {text: type}}
+  e67_type_rule: {is: axis_value, val: {text: rule}}
+  e67_type_remap: {is: axis_value, val: {text: remap}}
+  e67_cond: {is: family_axis, val: {text: cond}}
+  e67_cond_direct: {is: axis_value, val: {text: direct}}
+  e67_cond_cot: {is: axis_value, val: {text: cot}}
+  e67_cond_taught_cot: {is: axis_value, val: {text: taught_cot}}
+  e67_cond_taught_direct: {is: axis_value, val: {text: taught_direct}}
+  o_e67_rule_direct: {is: observation}
+  o_e67_rule_cot: {is: observation}
+  o_e67_rule_taught_cot: {is: observation}
+  o_e67_rule_taught_direct: {is: observation}
+  o_e67_remap_direct: {is: observation}
+  o_e67_remap_cot: {is: observation}
+  o_e67_remap_taught_cot: {is: observation}
+  o_e67_remap_taught_direct: {is: observation}
   e54a: {is: measurement_family}
   e54a_cond: {is: family_axis, val: {text: cond}}
   e54a_cond_named: {is: axis_value, val: {text: 'named'}}
@@ -8636,6 +8653,25 @@ facts:
   - {is: v_spell, from: e54b_q4b_cond_d_fake, to: d_fake}
   - {is: v_entry_of, from: '{cond}', to: e54b_q4b}
   - {is: v_metric_of, from: e54b_q4b, to: mean_value}
+  - {is: v_file_of, from: 'e67_Qwen2.5-1.5B-Instruct.json', to: e67}
+  - {is: v_rows_of, from: [rows], to: e67}
+  - {is: v_axis_of, from: e67_type, to: e67}
+  - {is: v_value_of, from: e67_type_rule, to: e67_type}
+  - {is: v_value_of, from: e67_type_remap, to: e67_type}
+  - {is: v_denote, from: e67_type_rule, to: rule_redefinition}
+  - {is: v_denote, from: e67_type_remap, to: remap_redefinition}
+  - {is: v_axis_of, from: e67_cond, to: e67}
+  - {is: v_value_of, from: e67_cond_direct, to: e67_cond}
+  - {is: v_value_of, from: e67_cond_cot, to: e67_cond}
+  - {is: v_value_of, from: e67_cond_taught_cot, to: e67_cond}
+  - {is: v_value_of, from: e67_cond_taught_direct, to: e67_cond}
+  - {is: v_denote, from: e67_cond_cot, to: scratchpad}
+  - {is: v_denote, from: e67_cond_taught_cot, to: scratchpad}
+  - {is: v_denote, from: e67_cond_taught_cot, to: application_example}
+  - {is: v_denote, from: e67_cond_taught_direct, to: application_example}
+  - {is: v_filter_of, from: {type: '{type}'}, to: e67}
+  - {is: v_entry_of, from: '{cond}', to: e67}
+  - {is: v_metric_of, from: e67, to: accuracy}
   - {is: v_file_of, from: 'e54_Qwen2.5-1.5B-Instruct.json', to: e54a}
   - {is: v_rows_of, from: [items, '{cond}'], to: e54a}
   - {is: v_axis_of, from: e54a_cond, to: e54a}
@@ -19168,6 +19204,14 @@ facts:
   - {is: v_refer, from: o_e54b_q4b_d_true, to: {is: v_level, from: e54b_q4b.d_true.mean_value, to: -0.0625}}
   - {is: v_refer, from: o_e54b_q4b_d_fake, to: {is: v_level, from: e54b_q4b.d_fake.mean_value, to: -0.046875}}
   - {is: v_contradict, from: o_e54b_q4b_d_true, to: h_pair_by_checker_output}
+  - {is: v_refer, from: o_e67_rule_direct, to: {is: v_level, from: e67.rule.direct.accuracy, to: 0.5}}
+  - {is: v_refer, from: o_e67_rule_cot, to: {is: v_level, from: e67.rule.cot.accuracy, to: 0.4583333333333333}}
+  - {is: v_refer, from: o_e67_rule_taught_cot, to: {is: v_level, from: e67.rule.taught_cot.accuracy, to: 0.625}}
+  - {is: v_refer, from: o_e67_rule_taught_direct, to: {is: v_level, from: e67.rule.taught_direct.accuracy, to: 0.625}}
+  - {is: v_refer, from: o_e67_remap_direct, to: {is: v_level, from: e67.remap.direct.accuracy, to: 0.8}}
+  - {is: v_refer, from: o_e67_remap_cot, to: {is: v_level, from: e67.remap.cot.accuracy, to: 0.5}}
+  - {is: v_refer, from: o_e67_remap_taught_cot, to: {is: v_level, from: e67.remap.taught_cot.accuracy, to: 0.65}}
+  - {is: v_refer, from: o_e67_remap_taught_direct, to: {is: v_level, from: e67.remap.taught_direct.accuracy, to: 0.7}}
   - {is: v_refer, from: o_e54a_named, to: {is: v_level, from: e54a.named.accuracy, to: 0.75}}
   - {is: v_refer, from: o_e54a_named_robust, to: {is: v_level, from: e54a.named.order_robust_accuracy, to: 0.09375}}
   - {is: v_refer, from: o_e54a_named_edges, to: {is: v_level, from: e54a.named_edges.accuracy, to: 0.59375}}
