@@ -222,6 +222,7 @@ nodes:
   option_injection: {display: 選択肢を巻き込む文章での注入, extends: text_injection, mod: {of: [v_involve, from], with: option}}
   derived_passage: {display: 文脈から導いた文章, extends: passage, mod: {of: [v_derive, to], with: context}}
   derived_passage_injection: {display: 文脈から導いた文章を巻き込む文章での注入, extends: text_injection, mod: {of: [v_involve, from], with: derived_passage}}
+  definition_referring_context: {display: 定義を指す文脈, extends: context, mod: {of: [v_refer, from], with: definition}}
   renaming: {display: 改名, extends: text_injection, mod: {of: [v_stage, to], with: v_substitute}}
   opaque_renaming: {display: 元の語が見えない改名, extends: renaming, mod: {of: [v_involve, from], with: hidden_word}}
   semi_renaming: {display: 元の語が見える改名, extends: renaming, mod: {of: [v_involve, from], with: visible_word}}
@@ -5768,6 +5769,8 @@ individuals:
   b_summary_lowers_consistency_claude: {is: item_queued}
   h_cscl_raises_consistency_after_summary_claude: {is: hyp_untested}
   b_cscl_raises_consistency_after_summary_claude: {is: item_queued}
+  h_related_summary_lowers_consistency_claude: {is: hyp_untested}
+  b_related_summary_lowers_consistency_claude: {is: item_queued}
   h_following_trades_control: {is: hyp_untested}
   b_following_trades_control: {is: item_queued}
   h_dedicated_key_raises_following: {is: hyp_refuted}
@@ -18214,6 +18217,11 @@ facts:
   - {is: v_scope, from: model_claude, to: h_cscl_raises_consistency_after_summary_claude}
   - {is: v_check, from: b_cscl_raises_consistency_after_summary_claude, to: h_cscl_raises_consistency_after_summary_claude}
   - {is: v_ground, from: d_source_of_truth_in_cscl, to: h_cscl_raises_consistency_after_summary_claude}
+  - {is: v_refer, from: h_related_summary_lowers_consistency_claude, to: {is: v_lower, from: derived_passage_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: definition_referring_context, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_scope, from: model_claude, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_check, from: b_related_summary_lowers_consistency_claude, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_ground, from: d_metric, to: h_related_summary_lowers_consistency_claude}
   - {is: v_refer, from: h_model_can_write_cscl, to: {is: v_speak, from: model, to: concept_expression}}
   - {is: v_refer, from: h_typecheck_feedback_raises_writing, to: {is: v_raise, from: type_check_result, to: formalization_accuracy}}
   - {is: v_refer, from: h_glossary_raises_writing, to: {is: v_raise, from: glossary, to: formalization_accuracy}}
