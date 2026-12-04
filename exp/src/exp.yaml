@@ -5790,6 +5790,12 @@ individuals:
   b_cscl_raises_consistency_after_summary_claude: {is: item_queued}
   h_related_summary_lowers_consistency_claude: {is: hyp_untested}
   b_related_summary_lowers_consistency_claude: {is: item_queued}
+  h_checker_feedback_raises_consistency_after_summary_claude: {is: hyp_untested}
+  b_checker_feedback_raises_consistency_after_summary_claude: {is: item_queued}
+  h_checker_feedback_not_raise_consistency_after_summary_claude: {is: hyp_untested}
+  b_checker_feedback_not_raise_consistency_after_summary_claude: {is: item_queued}
+  h_glossary_raises_consistency_after_summary_claude: {is: hyp_untested}
+  b_glossary_raises_consistency_after_summary_claude: {is: item_queued}
   h_following_trades_control: {is: hyp_untested}
   b_following_trades_control: {is: item_queued}
   h_dedicated_key_raises_following: {is: hyp_refuted}
@@ -18291,6 +18297,21 @@ facts:
   - {is: v_scope, from: model_claude, to: h_related_summary_lowers_consistency_claude}
   - {is: v_check, from: b_related_summary_lowers_consistency_claude, to: h_related_summary_lowers_consistency_claude}
   - {is: v_ground, from: d_metric, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_refer, from: h_checker_feedback_raises_consistency_after_summary_claude, to: {is: v_raise, from: checker_feedback_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_check, from: b_checker_feedback_raises_consistency_after_summary_claude, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_ground, from: d_road_checker, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_refer, from: h_checker_feedback_not_raise_consistency_after_summary_claude, to: {is: v_not_raise, from: checker_feedback_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_check, from: b_checker_feedback_not_raise_consistency_after_summary_claude, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_ground, from: d_road_checker, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_refer, from: h_glossary_raises_consistency_after_summary_claude, to: {is: v_raise, from: glossary, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_glossary_raises_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_glossary_raises_consistency_after_summary_claude}
+  - {is: v_check, from: b_glossary_raises_consistency_after_summary_claude, to: h_glossary_raises_consistency_after_summary_claude}
+  - {is: v_ground, from: d_source_of_truth_in_cscl, to: h_glossary_raises_consistency_after_summary_claude}
   - {is: v_refer, from: h_model_can_write_cscl, to: {is: v_speak, from: model, to: concept_expression}}
   - {is: v_refer, from: h_typecheck_feedback_raises_writing, to: {is: v_raise, from: type_check_result, to: formalization_accuracy}}
   - {is: v_refer, from: h_glossary_raises_writing, to: {is: v_raise, from: glossary, to: formalization_accuracy}}
