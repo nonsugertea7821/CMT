@@ -1,0 +1,31 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T12:14:22.250Z（UTC）
+individuals:
+  01M90FM6HAG50HJKBYMP2BY4N7:
+    is: model_utterance
+    display: 発言 7587
+    val:
+      order: 7587
+      text: |
+        I ran the summary experiment on Claude (#1234). The summary did not lower consistency, which refutes the pre-registered hypothesis.
+
+        **What I measured**
+        - A record of about 15,000 characters: the project-specific definitions of 24 concepts, plus 192 remarks using those words in their everyday sense and 192 unrelated remarks.
+        - One subagent summarized it to 1,212 characters.
+        - Separate subagents answered from four different premises: the full record, the summary, the summary plus a glossary kept outside the summary, and a summary of a record with no related remarks.
+        - Each premise was tested on three uses (applying the definition, picking a paraphrase, picking the reason for an answer), with the answer options presented in both orders.
+
+        **Result**
+        - With all four premises, every one of the 24 concepts was answered consistently across all three uses (1.0). There were no invalid answers.
+        - The summary opened with "Most important: this project defines its terms in its own way, and work must follow the definitions below." It then kept all 24 definitions side by side with their everyday meanings.
+        - The hypothesis that summarization lowers consistency (`h_related_summary_lowers_consistency_claude`) is refuted.
+        - The glossary hypothesis is left unjudged, as pre-registered: the summary did not break anything, so there was nothing for the glossary to restore.
+
+        **Implication (not checked)**
+        - In this record, the definitions sat together at the top under a heading, so the summarizer could easily keep them.
+        - The breakdown you see in practice probably happens when definitions are introduced mid-conversation without a heading and get buried in later remarks.
+        - I registered that as the next check item (#1235, `b_summary_lowers_consistency_scattered_definitions`). It is registration-only, so it needs your manual review.
+
+        On the roadmap, this advances the step on creating the conditions where summarization makes Claude break down. Getting there will take a harder record.
+facts:
+- {is: v_say, from: session_model, to: 01M90FM6HAG50HJKBYMP2BY4N7}
+- {is: exp.v_answer, from: 01M90FM6HAG50HJKBYMP2BY4N7, to: 01M90EZ89SMVQHGVMH3C74J4ZZ}
