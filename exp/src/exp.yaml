@@ -4503,6 +4503,19 @@ individuals:
   o_e44_decoy_edges: {is: observation}
   o_e44_control_edges: {is: observation}
   o_e44_decoy_closure_below_support: {is: observation}
+  e44b_verdict_by_checker_more: {is: measurement_family}
+  e44b_verdict_by_checker_more_cond: {is: family_axis, val: {text: cond}}
+  e44b_verdict_by_checker_more_cond_n_items: {is: axis_value, val: {text: n_items}}
+  e44b_verdict_by_checker_more_cond_acc_decoy: {is: axis_value, val: {text: acc_decoy}}
+  e44b_verdict_by_checker_more_cond_acc_decoy_closure: {is: axis_value, val: {text: acc_decoy_closure}}
+  e44b_verdict_by_checker_more_cond_acc_gain: {is: axis_value, val: {text: acc_gain}}
+  e44b_verdict_by_checker_more_cond_n_up: {is: axis_value, val: {text: n_up}}
+  e44b_verdict_by_checker_more_cond_n_nonzero: {is: axis_value, val: {text: n_nonzero}}
+  e44b_verdict_by_checker_more_cond_sign_p: {is: axis_value, val: {text: sign_p}}
+  o_e44b_decoy: {is: observation}
+  o_e44b_decoy_closure: {is: observation}
+  o_e44b_gain: {is: observation}
+  o_e44b_sign_p: {is: observation}
   e54b_q15: {is: measurement_family}
   e54b_q15_cond: {is: family_axis, val: {text: cond}}
   e54b_q15_cond_d_true: {is: axis_value, val: {text: d_true}}
@@ -6822,8 +6835,8 @@ individuals:
   b_model_misses_extends: {is: item_done}
   h_verdict_by_question_format: {is: hyp_supported}
   b_verdict_by_question_format: {is: item_done}
-  h_verdict_by_checker: {is: hyp_untested}
-  b_verdict_by_checker: {is: item_queued}
+  h_verdict_by_checker: {is: hyp_refuted}
+  b_verdict_by_checker: {is: item_done}
   h_model_misses_mod: {is: hyp_supported}
   b_model_misses_mod: {is: item_done}
   h_verdict_by_option: {is: hyp_refuted}
@@ -8625,6 +8638,25 @@ facts:
   - {is: v_metric_of, from: e44, to: accuracy}
   - {is: v_metric_of, from: e44, to: order_robust_accuracy}
   - {is: v_metric_of, from: e44, to: logit_margin}
+  - {is: v_file_of, from: 'e44b_Qwen3-4B.json', to: e44b_verdict_by_checker_more}
+  - {is: v_rows_of, from: [rows], to: e44b_verdict_by_checker_more}
+  - {is: v_axis_of, from: e44b_verdict_by_checker_more_cond, to: e44b_verdict_by_checker_more}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_n_items, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_n_items, to: n_items}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_acc_decoy, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_acc_decoy, to: acc_decoy}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_acc_decoy_closure, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_acc_decoy_closure, to: acc_decoy_closure}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_acc_gain, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_acc_gain, to: acc_gain}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_n_up, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_n_up, to: n_up}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_n_nonzero, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_n_nonzero, to: n_nonzero}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_sign_p, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_sign_p, to: sign_p}
+  - {is: v_entry_of, from: '{cond}', to: e44b_verdict_by_checker_more}
+  - {is: v_metric_of, from: e44b_verdict_by_checker_more, to: mean_value}
   - {is: v_file_of, from: 'e54b_Qwen2.5-1.5B-Instruct.json', to: e54b_q15}
   - {is: v_rows_of, from: [rows], to: e54b_q15}
   - {is: v_axis_of, from: e54b_q15_cond, to: e54b_q15}
@@ -19184,6 +19216,11 @@ facts:
   - {is: v_refer, from: o_e44_decoy_edges, to: {is: v_level, from: e44.decoy_edges.accuracy, to: 0.2083333}}
   - {is: v_refer, from: o_e44_control_edges, to: {is: v_level, from: e44.control_edges.accuracy, to: 0.2916667}}
   - {is: v_refer, from: o_e44_decoy_closure_below_support, to: {is: v_come_before, from: e44.decoy_closure.accuracy, to: 0.75}}
+  - {is: v_refer, from: o_e44b_decoy, to: {is: v_level, from: e44b_verdict_by_checker_more.acc_decoy.mean_value, to: 0.20833333333333334}}
+  - {is: v_refer, from: o_e44b_decoy_closure, to: {is: v_level, from: e44b_verdict_by_checker_more.acc_decoy_closure.mean_value, to: 0.4270833333333333}}
+  - {is: v_refer, from: o_e44b_gain, to: {is: v_level, from: e44b_verdict_by_checker_more.acc_gain.mean_value, to: 0.21874999999999997}}
+  - {is: v_refer, from: o_e44b_sign_p, to: {is: v_level, from: e44b_verdict_by_checker_more.sign_p.mean_value, to: 1.0372054571978036e-11}}
+  - {is: v_contradict, from: o_e44b_decoy_closure, to: h_verdict_by_checker}
   - {is: v_refer, from: o_e54b_q15_d_true, to: {is: v_level, from: e54b_q15.d_true.mean_value, to: 0.0625}}
   - {is: v_refer, from: o_e54b_q15_d_fake, to: {is: v_level, from: e54b_q15.d_fake.mean_value, to: -0.03125}}
   - {is: v_contradict, from: o_e54b_q15_d_true, to: h_pair_by_checker_output}
