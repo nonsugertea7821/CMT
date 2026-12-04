@@ -449,6 +449,7 @@ individuals:
   pwc_hernandez2024_linear_relation: {is: prior_claim, display: "要旨: 一部の関係では、モデルの関係の読み出しは、主語の表現への1つの線形変換で近似できる"}
   pwc_christ2025_property_based: {is: prior_claim, display: "要旨: 関係ごとの線形演算子は関係に固有ではなく、関係をまたぐ性質を取り出している。そのため、学習していない関係への汎化は、近い関係にしか届かない"}
   model_4b: {is: open_weight_model, display: Qwen3-4B}
+  model_claude: {is: model, display: Claude}
 
   this_design: {is: model_design, display: 本設計}
 
@@ -5588,6 +5589,10 @@ individuals:
   h_consistency_pairs_control: {is: hyp_untested}
   h_consistency_bound_by_apply: {is: hyp_supported}
   b_consistency_bound_by_apply: {is: item_done}
+  h_consistency_bound_by_apply_claude: {is: hyp_untested}
+  b_consistency_bound_by_apply_claude: {is: item_queued}
+  h_identifier_over_display_claude: {is: hyp_untested}
+  b_identifier_over_display_claude: {is: item_queued}
   h_consistency_bound_by_explain: {is: hyp_supported}
   b_consistency_bound_by_explain: {is: item_done}
   h_explain_lever_transfers_to_apply_15b: {is: hyp_supported}
@@ -20228,6 +20233,14 @@ facts:
   - {is: v_refer, from: h_consistency_bound_by_apply, to: {is: ontology.v_rely, from: cross_usage_consistency, to: usage_apply}}
   - {is: v_check, from: b_consistency_bound_by_apply, to: h_consistency_bound_by_apply}
   - {is: v_ground, from: d_metric, to: h_consistency_bound_by_apply}
+  - {is: v_refer, from: h_consistency_bound_by_apply_claude, to: {is: ontology.v_rely, from: cross_usage_consistency, to: usage_apply}}
+  - {is: v_scope, from: model_claude, to: h_consistency_bound_by_apply_claude}
+  - {is: v_check, from: b_consistency_bound_by_apply_claude, to: h_consistency_bound_by_apply_claude}
+  - {is: v_ground, from: d_metric, to: h_consistency_bound_by_apply_claude}
+  - {is: v_refer, from: h_identifier_over_display_claude, to: {is: v_raise, from: syntax.identifier, to: cross_usage_consistency}}
+  - {is: v_scope, from: model_claude, to: h_identifier_over_display_claude}
+  - {is: v_check, from: b_identifier_over_display_claude, to: h_identifier_over_display_claude}
+  - {is: v_ground, from: d_road_japanese, to: h_identifier_over_display_claude}
   - {is: v_refer, from: h_consistency_bound_by_explain, to: {is: ontology.v_rely, from: cross_usage_consistency, to: usage_explain}}
   - {is: v_scope, from: model_15b, to: h_consistency_bound_by_explain}
   - {is: v_check, from: b_consistency_bound_by_explain, to: h_consistency_bound_by_explain}
