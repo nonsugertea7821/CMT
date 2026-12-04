@@ -285,7 +285,7 @@ def load(name):
                 if _r:
                     RULE_ROLE[_nid] = _r
     O = {"base": {}, "axes": {}, "nodes": {}, "individuals": {}, "facts": [],
-         "grammar": {}, "runtime": {}, "_idom": {}}
+         "grammar": {}, "runtime": {}, "_idom": {}, "_bdom": {}}
     V = {i for _, D in [(name, A)] + libs for i, x in (D.get("individuals") or {}).items() if short(x.get("is")) == "variable"}
     for fname, D in [(name, A)] + libs:
         dom = D.get("domain")
@@ -294,6 +294,8 @@ def load(name):
                 if k in O[sec]:
                     err(f"{fname}: {sec}.{k} は、ほかの層にもある")
                 O[sec][k] = v
+                if sec == "base":
+                    O["_bdom"][k] = dom   # 基礎の語を書いた層（法則 layered が基礎の語にも当たる）
         for k in D:
             if k not in ("domain", "base", "axes", "grammar", "runtime", "nodes", "individuals", "facts"):
                 err(f"{fname}: 節 {k} は、層のファイルに書けない")
@@ -1066,6 +1068,14 @@ class Ontology:
         for dom, ws in presumed_worlds().items():
             for w in ws:
                 add("presume", dom, qn_raw(w, "syntax"))
+        for w, d in self.O.get("_bdom", {}).items():   # 基礎の語の層と、節点の式がそれを使う場所
+            add("exists", w)
+            add("domain", w, d)
+        for nid, n in self.N.items():
+            for k in ("holds", "pre", "post", "always", "sometime"):
+                for h in n.get(k) or []:
+                    if isinstance(h, dict) and isinstance(h.get("is"), str) and short(h["is"]) in self.O.get("_bdom", {}):
+                        add("refer", nid, short(h["is"]))
         for lid, l in self.O.get("laws", {}).items():
             add("law_domain", lid, self.O["_idom"].get(lid))
             if any(isinstance(a, dict) and a.get("neg") for a in l.get("assume") or []):
