@@ -1,0 +1,249 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-04T10:35:36.021Z（UTC）
+individuals:
+  01M909ZB6NFS19JRE4ZSBKVVK5:
+    is: session_summary
+    display: 発言 7534
+    val:
+      order: 7534
+      text: |
+        This session is being continued from a previous conversation that ran out of context. The summary below covers the earlier portion of the conversation.
+
+        <system-reminder>
+        <tools-used-before-summary>Agent, Artifact, AskUserQuestion, Bash, Edit, Grep, ListAgents, Monitor, Read, ReadNotifications, SendMessage, Skill, SubagentHandback, TaskStop, ToolSearch, WebFetch, WebSearch, Write, mcp__claude-code-remote__add_repo, mcp__claude-code-remote__create_trigger, mcp__claude-code-remote__delete_trigger, mcp__claude-code-remote__get_trigger, mcp__claude-code-remote__list_computer_folders, mcp__claude-code-remote__list_repos, mcp__claude-code-remote__list_triggers, mcp__claude-code-remote__read_documentation, mcp__claude-code-remote__send_later, mcp__claude-code-remote__subscribe_pr_activity, mcp__claude-code-remote__unsubscribe_pr_activity, mcp__claude-code-remote__update_trigger, mcp__github__actions_get, mcp__github__actions_list, mcp__github__actions_run_trigger, mcp__github__add_issue_comment, mcp__github__create_pull_request, mcp__github__get_job_logs, mcp__github__issue_read, mcp__github__issue_write, mcp__github__list_issue_types, mcp__github__list_issues, mcp__github__list_pull_requests, mcp__github__pull_request_read, mcp__github__update_pull_request</tools-used-before-summary>
+        </system-reminder>
+        Summary:
+        1. Primary Request and Intent
+
+        **Standing rules (all still apply)**
+        - Repo and tools:
+          - nonsugertea7821/CMT at /home/user/CMT.
+          - Python is /home/user/venv/bin/python. CPU only.
+          - Use Qwen models from the local cache with HF_HUB_OFFLINE=1. Cached: 0.5B, 1.5B-Instruct, Qwen3-4B. 4B runs in bf16.
+        - Writing:
+          - Plain Japanese in PR bodies and conversation. The user writes Japanese.
+          - Don't overclaim. Separate fact from interpretation. Label side paths わき道.
+        - Git:
+          - Restore files with `git show <rev>:<path> > <path>`. Never use checkout or stash.
+          - Commit trailer:
+            ```
+            Co-Authored-By: Claude [モデル名を伏せた] <[メールアドレスを伏せた]>
+            Claude-Session: https://claude.ai/code/session_015KRKt6TNJZ7ZsQmEknANXK
+            ```
+          - PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, then the session URL.
+        - GitHub (gh api REST only; GraphQL and porcelain are refused):
+          - Create a PR with `-f body=x`, then `PATCH .../pulls/N -F body=@file`. Write body files in /tmp/claude-0/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406/scratchpad/.
+          - Assign every PR: `POST .../issues/N/assignees -f 'assignees[]=nonsugertea7821'`.
+          - Watch every PR with subscribe_pr_activity.
+          - Undraft: `POST .../pulls/N/ccr/ready_for_review`.
+          - CI: `.../commits/<sha>/check-runs`. Job logs: `.../actions/jobs/<id>/logs`.
+          - Claude never merges.
+          - Never push empty commits, never close and reopen a PR, never push to merged branches.
+          - auto_merge.py treats a PR as a hypothesis PR only when the branch matches `^claude/(h_[a-z0-9_]+)$`.
+          - auto_merge.py uses the PR's event base.sha, which can be stale. I verified this: #1216's base 99296c8 lacked the #1215 hypothesis.
+        - Fetching and worktrees:
+          - Fetch main: `git fetch -q origin main:refs/remotes/origin/main`.
+          - New worktree: `git worktree add -q -b <branch> .wt_x origin/main`.
+        - Experiments:
+          - Pre-register in a commit touching only the script (`git add -f`). Results go in a later commit.
+          - Never rerun a recorded script or overwrite results.
+          - Don't run tc or ec locally.
+          - Heavy jobs: run with Bash run_in_background and timeout 7200000. Never use nohup, `&` or `sleep`.
+          - Heavy scripts need partial save and resume. Add a send_later check every 9 minutes while one runs.
+          - An unjudged result stays Draft.
+        - System YAML:
+          - Add no comments.
+          - Edit, `git add` and `git commit` are separate Bash calls.
+          - Observations use v_level at full precision.
+          - exp.yaml uses no `exp.` prefix, but ontology verbs use `ontology.` (e.g. ontology.v_compute, ontology.v_rely).
+          - The `to` of v_depend must be a continuant.
+          - A measurement family needs v_file_of, v_rows_of, v_axis_of, v_value_of/v_spell per value, v_entry_of '{cond}', and v_metric_of mean_value. The results json needs `"rows": {"summary": {key: value}}`.
+          - Laws learned:
+            - mod_fits_to / mod_with_fits_to: the verb's slot types must fit. v_derive is from law_rule to derived; v_compute is from continuant to any.
+            - named_mod_share: an identical anonymous mod content on two nodes needs a name.
+        - Hypothesis registration and proposals:
+          - Every new hypothesis gets v_ground in the same PR.
+          - Grep for the same formula first.
+          - Proposals ("should do") must be registered as untested hypotheses before being conveyed.
+          - A v_scope line or a new concept means the registration is manual review.
+        - Stop hooks: for each flagged negation sentence, answer briefly whether it is a checked fact, an unverified claim (register it), or a progress report.
+        - Don't write ロードマップの位置 in conversation; it goes only in PR bodies.
+        - The user approved using subagents for the Claude experiment: 「OK、サブエージェントで実行」.
+
+        **Security constraints (verbatim, still in force)**
+        - 「Pagesに出すなら脆弱性気を付けてね」
+        - 「あとsession_logは読まないように」
+        - Later clarified:
+          - 「いやまあログの中身は読んだってかまわないんだけど 何のために残してるかって「過去の参照」のためだから」
+          - 「読もうと思えばsession_logも読めるよ 無差別に読んでほしくないからPagesに出してないだけ」
+          - 「あとブランチ切れば消えるってのもある」
+        - Never expose claude/session-log-* in Pages or the ledger.
+        - GPU offer: 「0->1でモデルを引っ張ってこない（悪意あるインジェクションが怖いので）前提なら私のGPU環境を貸すのもやぶさかではない」. Train from scratch only. No pickle, no trust_remote_code.
+
+        **Standing direction**
+        - 「d_road_regionは掘り続けるべきだ」
+        - Identifier-ization is top priority. Next step: b_identifier_raises_consistency_more_concepts.
+        - New line of work: measure on Claude how much formalization helps.
+          - Contrast it with natural language.
+          - Use summarization (AutoCompact-like) with definition-related long context.
+          - The user concluded that a type checker becomes essential if the summary rewrites concept expressions: 「答えが見えてきたな」.
+
+        2. Key Technical Concepts
+
+        - **E58 usages:** apply, para, explain, recite. joint = all usages have margin > 0.
+        - **Claude experiment (e_claude_apply_bound):**
+          - Setup: subagents with no context, 3 usages × 2 orders × 2 conditions (disp/id1) = 12 batches of 24 G2c items. A hit means correct in both orders.
+          - Claude results: all 1.0 for both disp and id1; D = 0, p = 1.0, invalid answers 0.
+          - Qwen recomputed on 3 usages (no recite):
+
+            | | apply | joint3 |
+            |---|---|---|
+            | 1.5B | 0.583 | 0.458 |
+            | 4B | 0.75 | 0.75 |
+
+          - h_consistency_bound_by_apply_claude and h_identifier_over_display_claude are both refuted.
+          - Interpretation: the apply bound is on Qwen's side. The material is at ceiling for Claude.
+        - **Registered hypotheses, all untested unless noted:**
+          - h_chain_length_lowers_following_claude: v_lower(chain_length, redefinition_following), scope model_claude, ground d_metric (in #1216).
+          - h_cscl_raises_following_claude: v_raise(cscl, redefinition_following), scope text_injection and model_claude, ground d_text_for_api_models.
+          - h_context_length_lowers_consistency_claude: v_lower(context_length, cross_usage_consistency), scope model_claude, ground d_metric.
+          - h_summary_lowers_consistency_claude: v_lower(derived_passage_injection, cross_usage_consistency), scope model_claude, ground d_metric.
+          - h_cscl_raises_consistency_after_summary_claude: v_raise(cscl, cross_usage_consistency), scope derived_passage_injection and model_claude, ground d_source_of_truth_in_cscl.
+          - h_related_summary_lowers_consistency_claude: the same v_lower, scope definition_referring_context and model_claude, ground d_metric.
+          - Newest, not yet in a PR: h_checker_feedback_raises_consistency_after_summary_claude: v_raise(checker_feedback_injection, cross_usage_consistency), scope derived_passage_injection and model_claude, ground d_road_checker.
+        - **Concepts added to main:**
+          - `model_claude: {is: model, display: Claude}`
+          - `derived_passage: {display: 文脈から計算した文章, extends: passage, mod: {of: [ontology.v_compute, to], with: context}}`
+          - `derived_passage_injection: {display: 文脈から導いた文章を巻き込む文章での注入, extends: text_injection, mod: {of: [v_involve, from], with: derived_passage}}`
+          - `definition_referring_context: {display: 再定義を指す文脈, extends: context, mod: {of: [v_refer, from], with: redefinition}}`
+        - **Existing concepts used:** checker_feedback_injection (extends text_injection, involves type_check_result), type_check_result.
+        - **Fact:** Qwen's h_length_does_not_lower (supported) was measured only with 500/2000-token filler (E1 `--far` default), well inside the window.
+
+        3. Files and Code Sections
+
+        - **exp/experiments/e_claude_apply_bound.py** (merged via #1216)
+          - Commits: pre-registration 86ebb4e, amendment 51f088c, results cf6cf7b, ec fix a55059d (plus the chain-length registration 65d643b).
+          - Imports e58 (prefix_of, INSTR_PARA, EXPLAIN), question_text, ROOT, and names from e_identifier_over_display_on_conflict.
+          - CONDS=("disp","id1"), USAGES=("apply","para","explain"), ORDERS=(0,1).
+          - `--make` writes prompts_<cond>_<u>_<o>.json, batch_NN.txt and batch_map.json under results/e_claude_apply_bound/.
+          - `--judge` writes results/e_claude_apply_bound.json with rows.summary keys:
+            - acc_{u}_{cond}, joint3_{cond}
+            - D, p_D, invalid
+            - acc_apply_M1, joint3_M1, acc_apply_M2, joint3_M2
+          - Judgment rules:
+            - apply-bound: support if acc_apply < 1 and < min(para, explain); refute if acc_apply == 1 or > min; otherwise mixed.
+            - identifier: support if D > 0 and p ≤ 0.1; refute if D ≤ 0; otherwise mixed.
+          - The batches were copied to the scratchpad cs/ folder (away from the answer keys) for the subagents.
+        - **exp/src/exp.yaml**
+          - All the registrations above.
+          - The e_claude_apply_bound family plus o_cab_* observations, linked with v_contradict.
+        - **Scratchpad PR bodies:** pr_agc.md (#1215), pr_cba.md (#1216), pr_ccl.md (#1221).
+
+        4. Errors and fixes
+
+        - **#1216 ec KeyError 'metric':** added `{is: v_entry_of, from: '{cond}', to: e_claude_apply_bound}` and `{is: v_metric_of, from: e_claude_apply_bound, to: mean_value}`.
+        - **#1221 mod_fits_to / mod_with_fits_to on derived_passage (v_derive):** switched to ontology.v_compute.
+        - **#1221 named_mod_share (definition_referring_context duplicated lang.definition_cycle's mod):** changed with: definition to with: redefinition.
+        - **Pasting prompts would risk transcription errors:** switched to file-based handoff, disclosed as an amendment before running.
+        - **Script edited after results to add rows.summary:** disclosed as a correction, so #1216 was manual review.
+        - **Stop hooks** repeatedly flagged negation sentences. They were answered, and h_chain_length_lowers_following_claude was registered as a result.
+
+        5. Problem Solving
+
+        - The user's point that Qwen results mix in capability was confirmed: Claude is at ceiling on the same material.
+        - The direction moved to finding material where Claude fails (summary of definition-related context), then contrasting the concept-expression definition with natural language, then a type checker for when the summary rewrites the expressions.
+        - This session's own compaction misremembered where the rule/rename classification lives; it was cited as a real example.
+
+        6. All user messages
+
+        - 「anthropicのclaudeは実験を定義できる程度には当てはめられているのに、Qwenが当てはめられないなら、その差分に結果が混ざっている」
+        - 「OK、サブエージェントで実行」
+        - 「claudeを形式化がどこまで補助するかを考えるなら自然言語と対比した方が良いだろうな」
+        - 「私はClaudeが概念を一貫して扱えなくなる現象をよく知っている 大抵はコンテキストを溢れさせた時だ」
+        - 「要約処理で測ればいいかも？」
+        - 「定義と関係のある長い文章である必要がありそう」
+        - 「これで要約が悪いって結論になったらAutoCompactの扱いは考え直す必要があるな……」
+        - 「概念式の概念そのものを要約してきたら型検査器が必須になる 答えが見えてきたな」
+        - Earlier, still in force: the security quotes above, 「d_road_regionは掘り続けるべきだ」, the GPU offer, and identifier-ization as top priority.
+
+        7. Pending Tasks
+
+        - **Branch claude/register-checker-after-summary** (worktree .wt_cas, pushed):
+          - Open the PR with a body that has ロードマップの位置 (ground d_road_checker).
+          - Assign nonsugertea7821, subscribe, and reply to the user.
+        - **10:38Z send_later** (trig_0194CFPzyZo2LqSLPaWi7vta): check #1221's final head 2f1d551 check-runs. If it is red, open a fix PR on main.
+        - **Heartbeat trig_01L92Xn7LSTHrmqt7enEcCPG** fires about 11:05Z: first update_trigger run_once_at about 61 minutes ahead, then do steps 1–6 of the stored prompt.
+        - **Future experiments** (pre-register before running):
+          - Summary-based Claude experiment: one subagent summarizes the definition plus a related long context; another answers apply/para/explain from the summary only. Conditions: natural-language definition vs concept expression, related vs unrelated context, and checker feedback.
+          - b_identifier_raises_consistency_more_concepts: Qwen, new material balanced rule-type and rename-type.
+        - **Waiting for user merge:** #1179, #1194, #1201, #1203.
+        - **Staying Draft:** #1211, #1212, #1200, #1191, #1183, #1119, #903.
+        - **Clean up local worktrees of merged branches:** .wt_iod, .wt_blc, .wt_opt, .wt_scc, .wt_agc, .wt_cba, .wt_ccl.
+
+        8. Current Work
+
+        - Right after the user's 「概念式の概念そのものを要約してきたら型検査器が必須になる 答えが見えてきたな」, I created worktree /home/user/CMT/.wt_cas on branch claude/register-checker-after-summary.
+        - I added to exp/src/exp.yaml:
+          - After `b_related_summary_lowers_consistency_claude: {is: item_queued}`:
+            ```yaml
+            h_checker_feedback_raises_consistency_after_summary_claude: {is: hyp_untested}
+            b_checker_feedback_raises_consistency_after_summary_claude: {is: item_queued}
+            ```
+          - After `- {is: v_ground, from: d_metric, to: h_related_summary_lowers_consistency_claude}`:
+            ```yaml
+            - {is: v_refer, from: h_checker_feedback_raises_consistency_after_summary_claude, to: {is: v_raise, from: checker_feedback_injection, to: cross_usage_consistency}}
+            - {is: v_scope, from: derived_passage_injection, to: h_checker_feedback_raises_consistency_after_summary_claude}
+            - {is: v_scope, from: model_claude, to: h_checker_feedback_raises_consistency_after_summary_claude}
+            - {is: v_check, from: b_checker_feedback_raises_consistency_after_summary_claude, to: h_checker_feedback_raises_consistency_after_summary_claude}
+            - {is: v_ground, from: d_road_checker, to: h_checker_feedback_raises_consistency_after_summary_claude}
+            ```
+        - Committed as 「登録: 要約を経た文脈で、型検査の結果を返すと Claude の一貫性は戻るか」 and pushed. The remote suggested the PR URL.
+        - The PR is not yet created, and the user has not yet been answered.
+
+        9. Optional Next Step
+
+        - Open the PR for claude/register-checker-after-summary, then assign and subscribe it.
+          - The body explains the user's point: summarization may rewrite concept expressions themselves, so the checker becomes required.
+          - It includes ロードマップの位置: plan from summary harm → concept expression as source of truth → checker feedback (d_road_checker, d_source_of_truth_in_cscl).
+          - It notes manual review because of the v_scope lines.
+        - Then reply briefly in Japanese to the user's 「概念式の概念そのものを要約してきたら型検査器が必須になる 答えが見えてきたな」:
+          - Agree, and point out that putting concept expressions as the source of truth alone can't protect against a summary that rewrites them, so the checker is the detector.
+          - Name the registered h_checker_feedback_raises_consistency_after_summary_claude and the PR number.
+        - Afterwards, handle the 10:38Z send_later check on #1221's CI.
+
+        If you need specific details from before compaction (like exact code snippets, error messages, or content you generated), read the full transcript at: /root/.claude/projects/-home-user-CMT/e05d2140-ce91-515f-a5fb-e6251e13d406.jsonl
+        Continue the conversation from where it left off without asking the user any further questions. Resume directly — do not acknowledge the summary, do not recap what was happening, do not preface with "I'll continue" or similar. Pick up the last task as if the break never happened.
+
+        The messages after this summary are the most recent messages from before compaction, kept verbatim. The summary was written without seeing them, so something it says has not happened yet may already have happened in them.
+facts:
+- {is: v_say, from: session_model, to: 01M909ZB6NFS19JRE4ZSBKVVK5}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: ontology.v_level}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: syntax.to}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: ontology.v_depend}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_file_of}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_rows_of}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_axis_of}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_value_of}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_spell}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_entry_of}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_metric_of}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.mean_value}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: syntax.v_derive}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: syntax.law_rule}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: std.v_compute}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_ground}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_scope}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_lower}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.chain_length}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.redefinition_following}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_raise}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.text_injection}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.context_length}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.cross_usage_consistency}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: ontology.v_involve}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: ontology.v_refer}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.type_check_result}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_contradict}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: lang.definition_cycle}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.item_queued}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.hyp_untested}
+- {is: v_refer, from: 01M909ZB6NFS19JRE4ZSBKVVK5, to: exp.v_check}
