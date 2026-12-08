@@ -5941,8 +5941,30 @@ individuals:
   h_context_length_raises_unbound_term_share_claude: {is: hyp_untested}
   b_unbound_term_share_by_anchor_vector_claude: {is: item_queued}
   b_unbound_term_share_known_cases_claude: {is: item_queued}
-  h_context_length_raises_synonym_term_share_claude: {is: hyp_untested}
-  b_synonym_term_share_by_anchor_vector_claude: {is: item_queued}
+  e_claude_synonym_share_vector: {is: measurement_family}
+  e_claude_synonym_share_vector_cond: {is: family_axis, val: {text: cond}}
+  e_claude_synonym_share_vector_cond_D: {is: axis_value, val: {text: D}}
+  e_claude_synonym_share_vector_cond_p_D: {is: axis_value, val: {text: p_D}}
+  e_claude_synonym_share_vector_cond_n_ids_used: {is: axis_value, val: {text: n_ids_used}}
+  e_claude_synonym_share_vector_cond_n_ids_anchored: {is: axis_value, val: {text: n_ids_anchored}}
+  e_claude_synonym_share_vector_cond_share_early: {is: axis_value, val: {text: share_early}}
+  e_claude_synonym_share_vector_cond_share_late: {is: axis_value, val: {text: share_late}}
+  e_claude_synonym_share_vector_cond_n_near_early: {is: axis_value, val: {text: n_near_early}}
+  e_claude_synonym_share_vector_cond_n_near_late: {is: axis_value, val: {text: n_near_late}}
+  e_claude_synonym_share_vector_cond_known_hit: {is: axis_value, val: {text: known_hit}}
+  e_claude_synonym_share_vector_cond_n_known: {is: axis_value, val: {text: n_known}}
+  o_ssv_d: {is: observation}
+  o_ssv_p_d: {is: observation}
+  o_ssv_n_ids_used: {is: observation}
+  o_ssv_n_ids_anchored: {is: observation}
+  o_ssv_share_early: {is: observation}
+  o_ssv_share_late: {is: observation}
+  o_ssv_n_near_early: {is: observation}
+  o_ssv_n_near_late: {is: observation}
+  o_ssv_known_hit: {is: observation}
+  o_ssv_n_known: {is: observation}
+  h_context_length_raises_synonym_term_share_claude: {is: hyp_mixed}
+  b_synonym_term_share_by_anchor_vector_claude: {is: item_done}
   b_term_drift_in_session_log_claude: {is: item_queued}
   h_summary_lowers_consistency_claude: {is: hyp_untested}
   b_summary_lowers_consistency_claude: {is: item_queued}
@@ -18643,6 +18665,44 @@ facts:
   - {is: v_scope, from: model_claude, to: h_context_length_raises_synonym_term_share_claude}
   - {is: v_check, from: b_synonym_term_share_by_anchor_vector_claude, to: h_context_length_raises_synonym_term_share_claude}
   - {is: v_ground, from: d_metric, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_file_of, from: e_claude_synonym_share_vector.json, to: e_claude_synonym_share_vector}
+  - {is: v_rows_of, from: [rows], to: e_claude_synonym_share_vector}
+  - {is: v_axis_of, from: e_claude_synonym_share_vector_cond, to: e_claude_synonym_share_vector}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_D, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_D, to: D}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_p_D, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_p_D, to: p_D}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_n_ids_used, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_n_ids_used, to: n_ids_used}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_n_ids_anchored, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_n_ids_anchored, to: n_ids_anchored}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_share_early, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_share_early, to: share_early}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_share_late, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_share_late, to: share_late}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_n_near_early, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_n_near_early, to: n_near_early}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_n_near_late, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_n_near_late, to: n_near_late}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_known_hit, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_known_hit, to: known_hit}
+  - {is: v_value_of, from: e_claude_synonym_share_vector_cond_n_known, to: e_claude_synonym_share_vector_cond}
+  - {is: v_spell, from: e_claude_synonym_share_vector_cond_n_known, to: n_known}
+  - {is: v_entry_of, from: '{cond}', to: e_claude_synonym_share_vector}
+  - {is: v_metric_of, from: e_claude_synonym_share_vector, to: mean_value}
+  - {is: v_refer, from: o_ssv_d, to: {is: v_level, from: e_claude_synonym_share_vector.D.mean_value, to: 0.0011940593026787227}}
+  - {is: v_refer, from: o_ssv_p_d, to: {is: v_level, from: e_claude_synonym_share_vector.p_D.mean_value, to: 0.12488751124887511}}
+  - {is: v_refer, from: o_ssv_n_ids_used, to: {is: v_level, from: e_claude_synonym_share_vector.n_ids_used.mean_value, to: 47.0}}
+  - {is: v_refer, from: o_ssv_n_ids_anchored, to: {is: v_level, from: e_claude_synonym_share_vector.n_ids_anchored.mean_value, to: 72.0}}
+  - {is: v_refer, from: o_ssv_share_early, to: {is: v_level, from: e_claude_synonym_share_vector.share_early.mean_value, to: 0.998894783377542}}
+  - {is: v_refer, from: o_ssv_share_late, to: {is: v_level, from: e_claude_synonym_share_vector.share_late.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_ssv_n_near_early, to: {is: v_level, from: e_claude_synonym_share_vector.n_near_early.mean_value, to: 4524.0}}
+  - {is: v_refer, from: o_ssv_n_near_late, to: {is: v_level, from: e_claude_synonym_share_vector.n_near_late.mean_value, to: 4841.0}}
+  - {is: v_refer, from: o_ssv_known_hit, to: {is: v_level, from: e_claude_synonym_share_vector.known_hit.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_ssv_n_known, to: {is: v_level, from: e_claude_synonym_share_vector.n_known.mean_value, to: 1.0}}
+  - {is: v_support, from: o_ssv_d, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_contradict, from: o_ssv_p_d, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_qualify, from: lim_single_case, to: h_context_length_raises_synonym_term_share_claude}
   - {is: v_refer, from: h_summary_lowers_consistency_claude, to: {is: v_lower, from: derived_passage_injection, to: cross_usage_consistency}}
   - {is: v_scope, from: model_claude, to: h_summary_lowers_consistency_claude}
   - {is: v_check, from: b_summary_lowers_consistency_claude, to: h_summary_lowers_consistency_claude}
