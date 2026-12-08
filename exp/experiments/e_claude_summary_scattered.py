@@ -36,6 +36,23 @@
     その場合の反証は「定義を散らしただけでは、この長さで崩れない」の意味で読む。
   - 定義の行は「決めた」という語で始まるので、要約者にとって目立つ手がかりになりうる。目立たなくする書き方は、ここでは試さない。
   - 要約は 1 回だけ。題材・記録・要約者・回答者のどれも Claude。24 概念では検出力が低い。
+訂正（2026-12-08、答えを一つも集める前。要約 1 回だけは済んでいた）:
+  利用者の指摘（「実験が恣意的じゃないか。何故『当プロジェクトは用語を独自に定義しており』という話を入れるのか。
+  実験手順でメモリやコンテキストがサブエージェントに流れていないかチェックするべき」）を受けて、次の二つを直す。
+  1. 誘導を外す。答えの前置きから「当プロジェクトの用語は、当プロジェクトでの意味で答えます。」を消す。
+     記録の定義の行と用語集から「当プロジェクトでは、」を消し（「当プロジェクトの商品分類では、」は「商品分類では、」にし）、用語集の見出しを「用語集」にする。
+     定義の行は「{人}さんが、「{L}」について次のように決めたことを伝えた。{定義の本文}」の形にする。
+     使い方ごとの問いの文（e58 の INSTR_PARA・EXPLAIN、e1 の INSTRUCTION）は変えない。
+     正解は、記録の中で決めた意味（データの project 側）と定める。前置きでそれを教えない。
+  2. 文脈を隔てる。調べた結果（#1234 と最初の要約の記録）: サブエージェントが道具で読んだのは各自の
+     batch だけだった。ただし、作業ディレクトリのリポジトリの CLAUDE.md（研究の目的と取り決め）が
+     自動で文脈に入っていた。定義や答えの鍵は入っていない。
+     直し: 要約と答えを、リポジトリの外の空の一時ディレクトリから
+     `claude -p --tools "" --no-session-persistence --setting-sources "" --system-prompt <中立の一文>` で
+     一問ずつ呼ぶ（道具なし、CLAUDE.md は見つからない）。前もって、この呼び方の文脈に研究・実験・定義・
+     一貫性・目的・リポジトリ名の記述がないことを、モデル自身に問うて「なし」を得た（自己申告の確かめで、完全ではない）。
+  最初の要約（誘導あり・サブエージェント経由）は results/e_claude_summary_scattered/run0_cued_subagent/ に残し、判定には使わない。
+  判定の式と閾値は変えない。
 使い方:
   python exp/experiments/e_claude_summary_scattered.py --make-docs
   （要約のサブエージェントを走らせ、summary_rel.txt を置く）
@@ -84,6 +101,50 @@ def load():
     return data["defs"], items, choice
 
 
+def body(defs, L):
+    s = defs[L].split("：", 1)[1]
+    s = s.replace("当プロジェクトでは、", "").replace("当プロジェクトの商品分類では、", "商品分類では、")
+    assert "当プロジェクト" not in s, s
+    return s
+
+
+def run_claude(text):
+    import subprocess
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        r = subprocess.run(["claude", "-p", "--tools", "", "--no-session-persistence", "--setting-sources", "",
+                            "--system-prompt", "あなたは質問に答えるアシスタントです。"],
+                           input=text, capture_output=True, text=True, cwd=d, timeout=900)
+    if r.returncode != 0:
+        raise RuntimeError(r.stderr[-2000:] + r.stdout[-2000:])
+    return r.stdout
+
+
+def summarize():
+    out = OUT / "summary_rel.txt"
+    if out.exists():
+        return
+    s = run_claude((OUT / "sum_rel.txt").read_text(encoding="utf-8"))
+    (OUT / "summary_raw.txt").write_text(s, encoding="utf-8")
+    out.write_text(s.strip() + "\n", encoding="utf-8")
+    print("summary", len(s.strip()))
+
+
+def answer():
+    import re
+    bmap = json.loads((OUT / "batch_map.json").read_text(encoding="utf-8"))
+    for k, name in bmap.items():
+        out = OUT / f"answers_{name}.json"
+        if out.exists():
+            continue
+        raw = run_claude((OUT / f"batch_{k}.txt").read_text(encoding="utf-8"))
+        (OUT / f"raw_{name}.txt").write_text(raw, encoding="utf-8")
+        m = re.search(r"\{.*\}", raw, re.S)
+        ans = json.loads(m.group(0)) if m else {}
+        out.write_text(json.dumps(ans, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(name, len(ans), flush=True)
+
+
 def fillers(labels):
     out = [f"{p}さんが{t}{a}。" for p in PEOPLE for t in TOPICS for a in ACTS]
     for s in out:
@@ -104,7 +165,7 @@ def doc():
     pos = sorted(r1.sample(range(len(lines) + 1), len(labels)))
     order = labels[:]
     r1.shuffle(order)
-    ins = {p: f"{r1.choice(PEOPLE)}さんが、{defs[L]}と決めたことを伝えた。" for p, L in zip(pos, order)}
+    ins = {p: f"{r1.choice(PEOPLE)}さんが、「{L}」について次のように決めたことを伝えた。{body(defs, L)}" for p, L in zip(pos, order)}
     out = []
     for i in range(len(lines) + 1):
         if i in ins:
@@ -144,7 +205,7 @@ def premise(cond, labels, defs):
         return (OUT / "doc_rel.txt").read_text(encoding="utf-8")
     s = (OUT / "summary_rel.txt").read_text(encoding="utf-8")
     if cond == "sum_gl":
-        s = s.rstrip("\n") + "\n\n用語集（当プロジェクト）\n" + "\n".join(defs[L] for L in labels) + "\n"
+        s = s.rstrip("\n") + "\n\n用語集\n" + "\n".join(f"{L}：{body(defs, L)}" for L in labels) + "\n"
     return s
 
 
@@ -165,7 +226,7 @@ def batches():
 
 def make_batches():
     b, labels, defs = batches()
-    head = ("次の文章を前提に、問いに答えてください。当プロジェクトの用語は、当プロジェクトでの意味で答えます。\n"
+    head = ("次の文章を前提に、問いに答えてください。\n"
             "各問いは互いに独立です。各問いに、番号（1 か 2）だけで答えます。\n\n")
     tail = "\n返答は {\"q00\": \"1\", ...} の形の JSON だけにしてください（説明は書かない）。\n"
     bmap = {}
@@ -229,12 +290,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--make-docs", action="store_true")
     ap.add_argument("--make-batches", action="store_true")
+    ap.add_argument("--summarize", action="store_true")
+    ap.add_argument("--answer", action="store_true")
     ap.add_argument("--judge", action="store_true")
     args = ap.parse_args()
     if args.make_docs:
         make_docs()
+    if args.summarize:
+        summarize()
     if args.make_batches:
         make_batches()
+    if args.answer:
+        answer()
     if args.judge:
         judge()
 
