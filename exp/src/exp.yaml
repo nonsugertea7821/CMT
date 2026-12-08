@@ -219,6 +219,10 @@ nodes:
   channel: {display: 接続手段, extends: v_deliver, to: definition}
   text_injection: {display: 文章での注入, extends: channel, mod: {of: [v_involve, from], with: context}}
   checker_feedback_injection: {display: 型検査の結果を巻き込む文章での注入, extends: text_injection, mod: {of: [v_involve, from], with: type_check_result}}
+  option_injection: {display: 選択肢を巻き込む文章での注入, extends: text_injection, mod: {of: [v_involve, from], with: option}}
+  derived_passage: {display: 文脈から計算した文章, extends: passage, mod: {of: [ontology.v_compute, to], with: context}}
+  derived_passage_injection: {display: 文脈から導いた文章を巻き込む文章での注入, extends: text_injection, mod: {of: [v_involve, from], with: derived_passage}}
+  definition_referring_context: {display: 再定義を指す文脈, extends: context, mod: {of: [v_refer, from], with: redefinition}}
   renaming: {display: 改名, extends: text_injection, mod: {of: [v_stage, to], with: v_substitute}}
   opaque_renaming: {display: 元の語が見えない改名, extends: renaming, mod: {of: [v_involve, from], with: hidden_word}}
   semi_renaming: {display: 元の語が見える改名, extends: renaming, mod: {of: [v_involve, from], with: visible_word}}
@@ -336,6 +340,8 @@ nodes:
   row_collection: {display: 行の集まり, extends: information_entity_compose_from_result_file, mod: {of: [v_compose, to], with: result_row, at: {count: {gt: 1}}}, verbatim: true}
   logit_margin: {display: ロジット差の平均, extends: metric, mod: measure_from_verdict, axis: order}
   judged_accuracy: {display: 自由生成での正答率, extends: accuracy, mod: {of: [v_depend, from], with: fmt_free}, axis: ratio}
+  unbound_term_share: {display: 体系に結びつかない語の使用の割合, extends: metric, mod: {of: [v_measure, from], with: identifier, neg: true}, axis: ratio}
+  synonym_term_share: {display: 一つの識別子を別の語で指す使用の割合, extends: metric, mod: {of: [v_measure, from], with: word, at: {count: {ge: 2}}}, axis: ratio}
   family_axis: {display: 測定の族の軸, extends: axis, mod: {of: [v_compose, from], with: measurement_family}}
   axis_value: {display: 軸の値, extends: value, mod: {of: [v_compose, from], with: family_axis}}
   measurement_family: {display: 測定値の族, extends: information_entity, mod: {of: [v_refer, from], with: measured_value, at: {count: {gt: 1}}}}
@@ -449,6 +455,7 @@ individuals:
   pwc_hernandez2024_linear_relation: {is: prior_claim, display: "要旨: 一部の関係では、モデルの関係の読み出しは、主語の表現への1つの線形変換で近似できる"}
   pwc_christ2025_property_based: {is: prior_claim, display: "要旨: 関係ごとの線形演算子は関係に固有ではなく、関係をまたぐ性質を取り出している。そのため、学習していない関係への汎化は、近い関係にしか届かない"}
   model_4b: {is: open_weight_model, display: Qwen3-4B}
+  model_claude: {is: model, display: Claude}
 
   this_design: {is: model_design, display: 本設計}
 
@@ -1063,6 +1070,22 @@ individuals:
   sys_differentia_place_pairs_cond_n_base_collide: {is: axis_value, val: {text: n_base_collide}}
   sys_differentia_place_pairs_cond_n_sites: {is: axis_value, val: {text: n_sites}}
   sys_differentia_place_pairs_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
+  sys_layer_by_formula: {is: measurement_family}
+  sys_layer_by_formula_cond: {is: family_axis, val: {text: cond}}
+  sys_layer_by_formula_cond_n_base: {is: axis_value, val: {text: n_base}}
+  sys_layer_by_formula_cond_n_unresolved: {is: axis_value, val: {text: n_unresolved}}
+  sys_layer_by_formula_cond_n_base_domain_main: {is: axis_value, val: {text: n_base_domain_main}}
+  sys_layer_by_formula_cond_n_uses: {is: axis_value, val: {text: n_uses}}
+  sys_layer_by_formula_cond_n_new_layered: {is: axis_value, val: {text: n_new_layered}}
+  sys_layer_by_formula_cond_n_new_other: {is: axis_value, val: {text: n_new_other}}
+  sys_layer_by_formula_library: {is: measurement_family}
+  sys_layer_by_formula_library_cond: {is: family_axis, val: {text: cond}}
+  sys_layer_by_formula_library_cond_n_base: {is: axis_value, val: {text: n_base}}
+  sys_layer_by_formula_library_cond_n_unresolved: {is: axis_value, val: {text: n_unresolved}}
+  sys_layer_by_formula_library_cond_n_base_domain_main: {is: axis_value, val: {text: n_base_domain_main}}
+  sys_layer_by_formula_library_cond_n_uses: {is: axis_value, val: {text: n_uses}}
+  sys_layer_by_formula_library_cond_n_new_layered: {is: axis_value, val: {text: n_new_layered}}
+  sys_layer_by_formula_library_cond_n_new_other: {is: axis_value, val: {text: n_new_other}}
   sys_differentia_pairs_written: {is: measurement_family}
   sys_differentia_pairs_written_cond: {is: family_axis, val: {text: cond}}
   sys_differentia_pairs_written_cond_n_holders: {is: axis_value, val: {text: n_holders}}
@@ -1210,6 +1233,23 @@ individuals:
   geo_region_place_split_cond_held_chain_M2: {is: axis_value, val: {text: held_chain_M2}}
   geo_region_place_split_cond_chain_R: {is: axis_value, val: {text: chain_R}}
   geo_region_place_split_cond_chain_P: {is: axis_value, val: {text: chain_P}}
+  geo_region_place_by_state_fields: {is: measurement_family}
+  geo_region_place_by_state_fields_cond: {is: family_axis, val: {text: cond}}
+  geo_region_place_by_state_fields_cond_n_C: {is: axis_value, val: {text: n_C}}
+  geo_region_place_by_state_fields_cond_n_chain: {is: axis_value, val: {text: n_chain}}
+  geo_region_place_by_state_fields_cond_n_state: {is: axis_value, val: {text: n_state}}
+  geo_region_place_by_state_fields_cond_K_n1: {is: axis_value, val: {text: K_n1}}
+  geo_region_place_by_state_fields_cond_K_n0: {is: axis_value, val: {text: K_n0}}
+  geo_region_place_by_state_fields_cond_J_median: {is: axis_value, val: {text: J_median}}
+  geo_region_place_by_state_fields_cond_J_n_low: {is: axis_value, val: {text: J_n_low}}
+  geo_region_place_by_state_fields_cond_J_n_high: {is: axis_value, val: {text: J_n_high}}
+  geo_region_place_by_state_fields_cond_K_auc: {is: axis_value, val: {text: K_auc}}
+  geo_region_place_by_state_fields_cond_K_dev: {is: axis_value, val: {text: K_dev}}
+  geo_region_place_by_state_fields_cond_K_perm_p: {is: axis_value, val: {text: K_perm_p}}
+  geo_region_place_by_state_fields_cond_J_auc: {is: axis_value, val: {text: J_auc}}
+  geo_region_place_by_state_fields_cond_J_dev: {is: axis_value, val: {text: J_dev}}
+  geo_region_place_by_state_fields_cond_J_perm_p: {is: axis_value, val: {text: J_perm_p}}
+  geo_region_place_by_state_fields_cond_n_usable: {is: axis_value, val: {text: n_usable}}
   geo_region_place_across_readouts: {is: measurement_family}
   geo_region_place_across_readouts_cond: {is: family_axis, val: {text: cond}}
   geo_region_place_across_readouts_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
@@ -1250,6 +1290,124 @@ individuals:
   geo_region_place_by_genus_size_cond_dev: {is: axis_value, val: {text: dev}}
   geo_region_place_by_genus_size_cond_perm_p: {is: axis_value, val: {text: perm_p}}
   geo_region_place_by_genus_size_cond_n_T: {is: axis_value, val: {text: n_T}}
+  geo_readout_by_question_format: {is: measurement_family}
+  geo_readout_by_question_format_cond: {is: family_axis, val: {text: cond}}
+  geo_readout_by_question_format_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
+  geo_readout_by_question_format_cond_n_items: {is: axis_value, val: {text: n_items}}
+  geo_readout_by_question_format_cond_n_cond: {is: axis_value, val: {text: n_cond}}
+  geo_readout_by_question_format_cond_n_neutral: {is: axis_value, val: {text: n_neutral}}
+  geo_readout_by_question_format_cond_pre_M1: {is: axis_value, val: {text: pre_M1}}
+  geo_readout_by_question_format_cond_m_mean_M1: {is: axis_value, val: {text: m_mean_M1}}
+  geo_readout_by_question_format_cond_sib_win_M1: {is: axis_value, val: {text: sib_win_M1}}
+  geo_readout_by_question_format_cond_usable_M1: {is: axis_value, val: {text: usable_M1}}
+  geo_readout_by_question_format_cond_auc_word_M1: {is: axis_value, val: {text: auc_word_M1}}
+  geo_readout_by_question_format_cond_p_word_M1: {is: axis_value, val: {text: p_word_M1}}
+  geo_readout_by_question_format_cond_n_chain_word_M1: {is: axis_value, val: {text: n_chain_word_M1}}
+  geo_readout_by_question_format_cond_auc_stable_word_M1: {is: axis_value, val: {text: auc_stable_word_M1}}
+  geo_readout_by_question_format_cond_n_stable_word_M1: {is: axis_value, val: {text: n_stable_word_M1}}
+  geo_readout_by_question_format_cond_auc_genus_M1: {is: axis_value, val: {text: auc_genus_M1}}
+  geo_readout_by_question_format_cond_p_genus_M1: {is: axis_value, val: {text: p_genus_M1}}
+  geo_readout_by_question_format_cond_n_chain_genus_M1: {is: axis_value, val: {text: n_chain_genus_M1}}
+  geo_readout_by_question_format_cond_auc_stable_genus_M1: {is: axis_value, val: {text: auc_stable_genus_M1}}
+  geo_readout_by_question_format_cond_n_stable_genus_M1: {is: axis_value, val: {text: n_stable_genus_M1}}
+  geo_readout_by_question_format_cond_auc_neighbors_M1: {is: axis_value, val: {text: auc_neighbors_M1}}
+  geo_readout_by_question_format_cond_p_neighbors_M1: {is: axis_value, val: {text: p_neighbors_M1}}
+  geo_readout_by_question_format_cond_n_chain_neighbors_M1: {is: axis_value, val: {text: n_chain_neighbors_M1}}
+  geo_readout_by_question_format_cond_auc_stable_neighbors_M1: {is: axis_value, val: {text: auc_stable_neighbors_M1}}
+  geo_readout_by_question_format_cond_n_stable_neighbors_M1: {is: axis_value, val: {text: n_stable_neighbors_M1}}
+  geo_readout_by_question_format_cond_pre_M2: {is: axis_value, val: {text: pre_M2}}
+  geo_readout_by_question_format_cond_m_mean_M2: {is: axis_value, val: {text: m_mean_M2}}
+  geo_readout_by_question_format_cond_sib_win_M2: {is: axis_value, val: {text: sib_win_M2}}
+  geo_readout_by_question_format_cond_usable_M2: {is: axis_value, val: {text: usable_M2}}
+  geo_readout_by_question_format_cond_auc_word_M2: {is: axis_value, val: {text: auc_word_M2}}
+  geo_readout_by_question_format_cond_p_word_M2: {is: axis_value, val: {text: p_word_M2}}
+  geo_readout_by_question_format_cond_n_chain_word_M2: {is: axis_value, val: {text: n_chain_word_M2}}
+  geo_readout_by_question_format_cond_auc_stable_word_M2: {is: axis_value, val: {text: auc_stable_word_M2}}
+  geo_readout_by_question_format_cond_n_stable_word_M2: {is: axis_value, val: {text: n_stable_word_M2}}
+  geo_readout_by_question_format_cond_auc_genus_M2: {is: axis_value, val: {text: auc_genus_M2}}
+  geo_readout_by_question_format_cond_p_genus_M2: {is: axis_value, val: {text: p_genus_M2}}
+  geo_readout_by_question_format_cond_n_chain_genus_M2: {is: axis_value, val: {text: n_chain_genus_M2}}
+  geo_readout_by_question_format_cond_auc_stable_genus_M2: {is: axis_value, val: {text: auc_stable_genus_M2}}
+  geo_readout_by_question_format_cond_n_stable_genus_M2: {is: axis_value, val: {text: n_stable_genus_M2}}
+  geo_readout_by_question_format_cond_auc_neighbors_M2: {is: axis_value, val: {text: auc_neighbors_M2}}
+  geo_readout_by_question_format_cond_p_neighbors_M2: {is: axis_value, val: {text: p_neighbors_M2}}
+  geo_readout_by_question_format_cond_n_chain_neighbors_M2: {is: axis_value, val: {text: n_chain_neighbors_M2}}
+  geo_readout_by_question_format_cond_auc_stable_neighbors_M2: {is: axis_value, val: {text: auc_stable_neighbors_M2}}
+  geo_readout_by_question_format_cond_n_stable_neighbors_M2: {is: axis_value, val: {text: n_stable_neighbors_M2}}
+  geo_readout_by_question_format_cond_n_usable: {is: axis_value, val: {text: n_usable}}
+  e_claude_apply_bound: {is: measurement_family}
+  e_claude_apply_bound_cond: {is: family_axis, val: {text: cond}}
+  e_claude_apply_bound_cond_acc_apply_disp: {is: axis_value, val: {text: acc_apply_disp}}
+  e_claude_apply_bound_cond_acc_para_disp: {is: axis_value, val: {text: acc_para_disp}}
+  e_claude_apply_bound_cond_acc_explain_disp: {is: axis_value, val: {text: acc_explain_disp}}
+  e_claude_apply_bound_cond_joint3_disp: {is: axis_value, val: {text: joint3_disp}}
+  e_claude_apply_bound_cond_acc_apply_id1: {is: axis_value, val: {text: acc_apply_id1}}
+  e_claude_apply_bound_cond_acc_para_id1: {is: axis_value, val: {text: acc_para_id1}}
+  e_claude_apply_bound_cond_acc_explain_id1: {is: axis_value, val: {text: acc_explain_id1}}
+  e_claude_apply_bound_cond_joint3_id1: {is: axis_value, val: {text: joint3_id1}}
+  e_claude_apply_bound_cond_D: {is: axis_value, val: {text: D}}
+  e_claude_apply_bound_cond_p_D: {is: axis_value, val: {text: p_D}}
+  e_claude_apply_bound_cond_invalid: {is: axis_value, val: {text: invalid}}
+  e_claude_apply_bound_cond_acc_apply_M1: {is: axis_value, val: {text: acc_apply_M1}}
+  e_claude_apply_bound_cond_joint3_M1: {is: axis_value, val: {text: joint3_M1}}
+  e_claude_apply_bound_cond_acc_apply_M2: {is: axis_value, val: {text: acc_apply_M2}}
+  e_claude_apply_bound_cond_joint3_M2: {is: axis_value, val: {text: joint3_M2}}
+  e_identifier_more_concepts: {is: measurement_family}
+  e_identifier_more_concepts_cond: {is: family_axis, val: {text: cond}}
+  e_identifier_more_concepts_cond_joint_disp_M1: {is: axis_value, val: {text: joint_disp_M1}}
+  e_identifier_more_concepts_cond_joint_id1_M1: {is: axis_value, val: {text: joint_id1_M1}}
+  e_identifier_more_concepts_cond_joint_id2_M1: {is: axis_value, val: {text: joint_id2_M1}}
+  e_identifier_more_concepts_cond_joint_id3_M1: {is: axis_value, val: {text: joint_id3_M1}}
+  e_identifier_more_concepts_cond_D_M1: {is: axis_value, val: {text: D_M1}}
+  e_identifier_more_concepts_cond_p_D_M1: {is: axis_value, val: {text: p_D_M1}}
+  e_identifier_more_concepts_cond_D_G1_M1: {is: axis_value, val: {text: D_G1_M1}}
+  e_identifier_more_concepts_cond_D_G3_M1: {is: axis_value, val: {text: D_G3_M1}}
+  e_identifier_more_concepts_cond_D_pool_M1: {is: axis_value, val: {text: D_pool_M1}}
+  e_identifier_more_concepts_cond_p_pool_M1: {is: axis_value, val: {text: p_pool_M1}}
+  e_identifier_more_concepts_cond_joint_disp_M2: {is: axis_value, val: {text: joint_disp_M2}}
+  e_identifier_more_concepts_cond_joint_id1_M2: {is: axis_value, val: {text: joint_id1_M2}}
+  e_identifier_more_concepts_cond_joint_id2_M2: {is: axis_value, val: {text: joint_id2_M2}}
+  e_identifier_more_concepts_cond_joint_id3_M2: {is: axis_value, val: {text: joint_id3_M2}}
+  e_identifier_more_concepts_cond_D_M2: {is: axis_value, val: {text: D_M2}}
+  e_identifier_more_concepts_cond_p_D_M2: {is: axis_value, val: {text: p_D_M2}}
+  e_identifier_more_concepts_cond_D_G1_M2: {is: axis_value, val: {text: D_G1_M2}}
+  e_identifier_more_concepts_cond_D_G3_M2: {is: axis_value, val: {text: D_G3_M2}}
+  e_identifier_more_concepts_cond_D_pool_M2: {is: axis_value, val: {text: D_pool_M2}}
+  e_identifier_more_concepts_cond_p_pool_M2: {is: axis_value, val: {text: p_pool_M2}}
+  e_identifier_more_concepts_cond_verdict_support: {is: axis_value, val: {text: verdict_support}}
+  e_identifier_more_concepts_cond_verdict_refute: {is: axis_value, val: {text: verdict_refute}}
+  e_identifier_over_display_on_conflict: {is: measurement_family}
+  e_identifier_over_display_on_conflict_cond: {is: family_axis, val: {text: cond}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_disp_M1: {is: axis_value, val: {text: joint_G2c_disp_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_id1_M1: {is: axis_value, val: {text: joint_G2c_id1_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_id2_M1: {is: axis_value, val: {text: joint_G2c_id2_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_id3_M1: {is: axis_value, val: {text: joint_G2c_id3_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_disp_M1: {is: axis_value, val: {text: joint_G2k_disp_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_id1_M1: {is: axis_value, val: {text: joint_G2k_id1_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_id2_M1: {is: axis_value, val: {text: joint_G2k_id2_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_id3_M1: {is: axis_value, val: {text: joint_G2k_id3_M1}}
+  e_identifier_over_display_on_conflict_cond_D_G2c_M1: {is: axis_value, val: {text: D_G2c_M1}}
+  e_identifier_over_display_on_conflict_cond_D_G2k_M1: {is: axis_value, val: {text: D_G2k_M1}}
+  e_identifier_over_display_on_conflict_cond_I_M1: {is: axis_value, val: {text: I_M1}}
+  e_identifier_over_display_on_conflict_cond_p_D_M1: {is: axis_value, val: {text: p_D_M1}}
+  e_identifier_over_display_on_conflict_cond_p_I_M1: {is: axis_value, val: {text: p_I_M1}}
+  e_identifier_over_display_on_conflict_cond_disp_minus_e58_M1: {is: axis_value, val: {text: disp_minus_e58_M1}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_disp_M2: {is: axis_value, val: {text: joint_G2c_disp_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_id1_M2: {is: axis_value, val: {text: joint_G2c_id1_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_id2_M2: {is: axis_value, val: {text: joint_G2c_id2_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2c_id3_M2: {is: axis_value, val: {text: joint_G2c_id3_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_disp_M2: {is: axis_value, val: {text: joint_G2k_disp_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_id1_M2: {is: axis_value, val: {text: joint_G2k_id1_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_id2_M2: {is: axis_value, val: {text: joint_G2k_id2_M2}}
+  e_identifier_over_display_on_conflict_cond_joint_G2k_id3_M2: {is: axis_value, val: {text: joint_G2k_id3_M2}}
+  e_identifier_over_display_on_conflict_cond_D_G2c_M2: {is: axis_value, val: {text: D_G2c_M2}}
+  e_identifier_over_display_on_conflict_cond_D_G2k_M2: {is: axis_value, val: {text: D_G2k_M2}}
+  e_identifier_over_display_on_conflict_cond_I_M2: {is: axis_value, val: {text: I_M2}}
+  e_identifier_over_display_on_conflict_cond_p_D_M2: {is: axis_value, val: {text: p_D_M2}}
+  e_identifier_over_display_on_conflict_cond_p_I_M2: {is: axis_value, val: {text: p_I_M2}}
+  e_identifier_over_display_on_conflict_cond_disp_minus_e58_M2: {is: axis_value, val: {text: disp_minus_e58_M2}}
+  e_identifier_over_display_on_conflict_cond_verdict_support: {is: axis_value, val: {text: verdict_support}}
+  e_identifier_over_display_on_conflict_cond_verdict_refute: {is: axis_value, val: {text: verdict_refute}}
   e_identifier_display_prosody: {is: measurement_family}
   e_identifier_display_prosody_cond: {is: family_axis, val: {text: cond}}
   e_identifier_display_prosody_cond_joint_disp_M1: {is: axis_value, val: {text: joint_disp_M1}}
@@ -1333,6 +1491,48 @@ individuals:
   geo_region_place_same_predicates_cond_chain_Q: {is: axis_value, val: {text: chain_Q}}
   geo_region_place_same_predicates_cond_gap: {is: axis_value, val: {text: gap}}
   geo_region_place_same_predicates_cond_perm_p: {is: axis_value, val: {text: perm_p}}
+  geo_readout_by_answer_effect: {is: measurement_family}
+  geo_readout_by_answer_effect_cond: {is: family_axis, val: {text: cond}}
+  geo_readout_by_answer_effect_cond_n_pairs: {is: axis_value, val: {text: n_pairs}}
+  geo_readout_by_answer_effect_cond_n_items: {is: axis_value, val: {text: n_items}}
+  geo_readout_by_answer_effect_cond_n_prompts: {is: axis_value, val: {text: n_prompts}}
+  geo_readout_by_answer_effect_cond_pre_M1: {is: axis_value, val: {text: pre_M1}}
+  geo_readout_by_answer_effect_cond_m_mean_M1: {is: axis_value, val: {text: m_mean_M1}}
+  geo_readout_by_answer_effect_cond_usable_M1: {is: axis_value, val: {text: usable_M1}}
+  geo_readout_by_answer_effect_cond_auc_word_M1: {is: axis_value, val: {text: auc_word_M1}}
+  geo_readout_by_answer_effect_cond_p_word_M1: {is: axis_value, val: {text: p_word_M1}}
+  geo_readout_by_answer_effect_cond_n_chain_word_M1: {is: axis_value, val: {text: n_chain_word_M1}}
+  geo_readout_by_answer_effect_cond_auc_stable_word_M1: {is: axis_value, val: {text: auc_stable_word_M1}}
+  geo_readout_by_answer_effect_cond_n_stable_word_M1: {is: axis_value, val: {text: n_stable_word_M1}}
+  geo_readout_by_answer_effect_cond_auc_genus_M1: {is: axis_value, val: {text: auc_genus_M1}}
+  geo_readout_by_answer_effect_cond_p_genus_M1: {is: axis_value, val: {text: p_genus_M1}}
+  geo_readout_by_answer_effect_cond_n_chain_genus_M1: {is: axis_value, val: {text: n_chain_genus_M1}}
+  geo_readout_by_answer_effect_cond_auc_stable_genus_M1: {is: axis_value, val: {text: auc_stable_genus_M1}}
+  geo_readout_by_answer_effect_cond_n_stable_genus_M1: {is: axis_value, val: {text: n_stable_genus_M1}}
+  geo_readout_by_answer_effect_cond_auc_neighbors_M1: {is: axis_value, val: {text: auc_neighbors_M1}}
+  geo_readout_by_answer_effect_cond_p_neighbors_M1: {is: axis_value, val: {text: p_neighbors_M1}}
+  geo_readout_by_answer_effect_cond_n_chain_neighbors_M1: {is: axis_value, val: {text: n_chain_neighbors_M1}}
+  geo_readout_by_answer_effect_cond_auc_stable_neighbors_M1: {is: axis_value, val: {text: auc_stable_neighbors_M1}}
+  geo_readout_by_answer_effect_cond_n_stable_neighbors_M1: {is: axis_value, val: {text: n_stable_neighbors_M1}}
+  geo_readout_by_answer_effect_cond_pre_M2: {is: axis_value, val: {text: pre_M2}}
+  geo_readout_by_answer_effect_cond_m_mean_M2: {is: axis_value, val: {text: m_mean_M2}}
+  geo_readout_by_answer_effect_cond_usable_M2: {is: axis_value, val: {text: usable_M2}}
+  geo_readout_by_answer_effect_cond_auc_word_M2: {is: axis_value, val: {text: auc_word_M2}}
+  geo_readout_by_answer_effect_cond_p_word_M2: {is: axis_value, val: {text: p_word_M2}}
+  geo_readout_by_answer_effect_cond_n_chain_word_M2: {is: axis_value, val: {text: n_chain_word_M2}}
+  geo_readout_by_answer_effect_cond_auc_stable_word_M2: {is: axis_value, val: {text: auc_stable_word_M2}}
+  geo_readout_by_answer_effect_cond_n_stable_word_M2: {is: axis_value, val: {text: n_stable_word_M2}}
+  geo_readout_by_answer_effect_cond_auc_genus_M2: {is: axis_value, val: {text: auc_genus_M2}}
+  geo_readout_by_answer_effect_cond_p_genus_M2: {is: axis_value, val: {text: p_genus_M2}}
+  geo_readout_by_answer_effect_cond_n_chain_genus_M2: {is: axis_value, val: {text: n_chain_genus_M2}}
+  geo_readout_by_answer_effect_cond_auc_stable_genus_M2: {is: axis_value, val: {text: auc_stable_genus_M2}}
+  geo_readout_by_answer_effect_cond_n_stable_genus_M2: {is: axis_value, val: {text: n_stable_genus_M2}}
+  geo_readout_by_answer_effect_cond_auc_neighbors_M2: {is: axis_value, val: {text: auc_neighbors_M2}}
+  geo_readout_by_answer_effect_cond_p_neighbors_M2: {is: axis_value, val: {text: p_neighbors_M2}}
+  geo_readout_by_answer_effect_cond_n_chain_neighbors_M2: {is: axis_value, val: {text: n_chain_neighbors_M2}}
+  geo_readout_by_answer_effect_cond_auc_stable_neighbors_M2: {is: axis_value, val: {text: auc_stable_neighbors_M2}}
+  geo_readout_by_answer_effect_cond_n_stable_neighbors_M2: {is: axis_value, val: {text: n_stable_neighbors_M2}}
+  geo_readout_by_answer_effect_cond_n_usable: {is: axis_value, val: {text: n_usable}}
   geo_region_place_by_partial_overlap: {is: measurement_family}
   geo_region_place_by_partial_overlap_cond: {is: family_axis, val: {text: cond}}
   geo_region_place_by_partial_overlap_cond_n_C: {is: axis_value, val: {text: n_C}}
@@ -1357,6 +1557,13 @@ individuals:
   sys_base_layer_by_use_cond_moved_new_other: {is: axis_value, val: {text: moved_new_other}}
   sys_base_layer_by_use_cond_base_rule_differs: {is: axis_value, val: {text: base_rule_differs}}
   sys_base_layer_by_use_cond_moved_rule_differs: {is: axis_value, val: {text: moved_rule_differs}}
+  sys_base_layer_in_checker: {is: measurement_family}
+  sys_base_layer_in_checker_cond: {is: family_axis, val: {text: cond}}
+  sys_base_layer_in_checker_cond_n_errors: {is: axis_value, val: {text: n_errors}}
+  sys_base_layer_in_checker_cond_n_base_words: {is: axis_value, val: {text: n_base_words}}
+  sys_base_layer_in_checker_cond_n_base_domain: {is: axis_value, val: {text: n_base_domain}}
+  sys_base_layer_in_checker_cond_n_base_refer: {is: axis_value, val: {text: n_base_refer}}
+  sys_base_layer_in_checker_cond_n_base_violations: {is: axis_value, val: {text: n_base_violations}}
   sys_same_by_structure_d0: {is: measurement_family}
   sys_same_by_structure_d0_cond: {is: family_axis, val: {text: cond}}
   sys_same_by_structure_d0_cond_n_alias: {is: axis_value, val: {text: n_alias}}
@@ -4464,6 +4671,19 @@ individuals:
   o_e44_decoy_edges: {is: observation}
   o_e44_control_edges: {is: observation}
   o_e44_decoy_closure_below_support: {is: observation}
+  e44b_verdict_by_checker_more: {is: measurement_family}
+  e44b_verdict_by_checker_more_cond: {is: family_axis, val: {text: cond}}
+  e44b_verdict_by_checker_more_cond_n_items: {is: axis_value, val: {text: n_items}}
+  e44b_verdict_by_checker_more_cond_acc_decoy: {is: axis_value, val: {text: acc_decoy}}
+  e44b_verdict_by_checker_more_cond_acc_decoy_closure: {is: axis_value, val: {text: acc_decoy_closure}}
+  e44b_verdict_by_checker_more_cond_acc_gain: {is: axis_value, val: {text: acc_gain}}
+  e44b_verdict_by_checker_more_cond_n_up: {is: axis_value, val: {text: n_up}}
+  e44b_verdict_by_checker_more_cond_n_nonzero: {is: axis_value, val: {text: n_nonzero}}
+  e44b_verdict_by_checker_more_cond_sign_p: {is: axis_value, val: {text: sign_p}}
+  o_e44b_decoy: {is: observation}
+  o_e44b_decoy_closure: {is: observation}
+  o_e44b_gain: {is: observation}
+  o_e44b_sign_p: {is: observation}
   e54b_q15: {is: measurement_family}
   e54b_q15_cond: {is: family_axis, val: {text: cond}}
   e54b_q15_cond_d_true: {is: axis_value, val: {text: d_true}}
@@ -5009,7 +5229,7 @@ individuals:
   h_chain_length_lowers_following: {is: hyp_mixed}
   h_scratchpad_raises_rule_following: {is: hyp_refuted}
   h_aid_used_with_example: {is: hyp_untested}
-  h_example_raises_redefinition_following: {is: hyp_untested}
+  h_example_raises_redefinition_following: {is: hyp_refuted}
   h_state_by_genus_display: {is: hyp_refuted}
   b_state_by_genus_display: {is: item_done}
   h_genus_region_immune_display: {is: hyp_refuted}
@@ -5377,6 +5597,35 @@ individuals:
   o_e68_15b_L20_spearman_usage: {is: observation}
   o_e68_15b_L8_region_above_line: {is: observation}
   o_e68_15b_L8_diff_below_line: {is: observation}
+  e72: {is: measurement_family}
+  e72_layer: {is: family_axis, val: {text: layer}}
+  e72_layer_L8: {is: axis_value, val: {text: '8'}}
+  e72_layer_L14: {is: axis_value, val: {text: '14'}}
+  e72_layer_L20: {is: axis_value, val: {text: '20'}}
+  e72_stat: {is: family_axis, val: {text: stat}}
+  e72_stat_auc: {is: axis_value, val: {text: 'auc'}}
+  e72_stat_perm_p: {is: axis_value, val: {text: 'perm_p'}}
+  e72_stat_auc_specific: {is: axis_value, val: {text: 'auc_specific'}}
+  e72_stat_spearman_concept: {is: axis_value, val: {text: 'spearman_concept'}}
+  e72_stat_mean_score: {is: axis_value, val: {text: 'mean_score'}}
+  o_e72_15b_L8_auc: {is: observation}
+  o_e72_15b_L8_perm_p: {is: observation}
+  o_e72_15b_L8_auc_specific: {is: observation}
+  o_e72_15b_L8_spearman_concept: {is: observation}
+  o_e72_15b_L8_mean_score: {is: observation}
+  o_e72_15b_L14_auc: {is: observation}
+  o_e72_15b_L14_perm_p: {is: observation}
+  o_e72_15b_L14_auc_specific: {is: observation}
+  o_e72_15b_L14_spearman_concept: {is: observation}
+  o_e72_15b_L14_mean_score: {is: observation}
+  o_e72_15b_L20_auc: {is: observation}
+  o_e72_15b_L20_perm_p: {is: observation}
+  o_e72_15b_L20_auc_specific: {is: observation}
+  o_e72_15b_L20_spearman_concept: {is: observation}
+  o_e72_15b_L20_mean_score: {is: observation}
+  o_e72_15b_L20_auc_above_support_line: {is: observation}
+  o_e72_15b_L20_perm_p_below_line: {is: observation}
+  o_e72_15b_L8_auc_below_refute_line: {is: observation}
   e68_4b: {is: measurement_family}
   e68_4b_layer: {is: family_axis, val: {text: layer}}
   e68_4b_layer_L8: {is: axis_value, val: {text: '8'}}
@@ -5452,6 +5701,87 @@ individuals:
   o_e69_4b_L20_perm_p: {is: observation}
   o_e69_4b_L20_spearman_usage: {is: observation}
   o_e69_4b_L20_shift_from_e68: {is: observation}
+  e70: {is: measurement_family}
+  e70_layer: {is: family_axis, val: {text: layer}}
+  e70_layer_L8: {is: axis_value, val: {text: '8'}}
+  e70_layer_L14: {is: axis_value, val: {text: '14'}}
+  e70_layer_L20: {is: axis_value, val: {text: '20'}}
+  e70_stat: {is: family_axis, val: {text: stat}}
+  e70_stat_auc: {is: axis_value, val: {text: 'auc'}}
+  e70_stat_perm_p: {is: axis_value, val: {text: 'perm_p'}}
+  e70_stat_auc_specific: {is: axis_value, val: {text: 'auc_specific'}}
+  e70_stat_spearman_concept: {is: axis_value, val: {text: 'spearman_concept'}}
+  e70_stat_mean_score: {is: axis_value, val: {text: 'mean_score'}}
+  o_e70_15b_L8_auc: {is: observation}
+  o_e70_15b_L8_perm_p: {is: observation}
+  o_e70_15b_L8_auc_specific: {is: observation}
+  o_e70_15b_L8_spearman_concept: {is: observation}
+  o_e70_15b_L8_mean_score: {is: observation}
+  o_e70_15b_L14_auc: {is: observation}
+  o_e70_15b_L14_perm_p: {is: observation}
+  o_e70_15b_L14_auc_specific: {is: observation}
+  o_e70_15b_L14_spearman_concept: {is: observation}
+  o_e70_15b_L14_mean_score: {is: observation}
+  o_e70_15b_L20_auc: {is: observation}
+  o_e70_15b_L20_perm_p: {is: observation}
+  o_e70_15b_L20_auc_specific: {is: observation}
+  o_e70_15b_L20_spearman_concept: {is: observation}
+  o_e70_15b_L20_mean_score: {is: observation}
+  o_e70_15b_L8_auc_above_refute_line: {is: observation}
+  o_e70_15b_L8_auc_below_support_line: {is: observation}
+  e70_4b: {is: measurement_family}
+  e70_4b_layer: {is: family_axis, val: {text: layer}}
+  e70_4b_layer_L8: {is: axis_value, val: {text: '8'}}
+  e70_4b_layer_L14: {is: axis_value, val: {text: '14'}}
+  e70_4b_layer_L20: {is: axis_value, val: {text: '20'}}
+  e70_4b_stat: {is: family_axis, val: {text: stat}}
+  e70_4b_stat_auc: {is: axis_value, val: {text: 'auc'}}
+  e70_4b_stat_perm_p: {is: axis_value, val: {text: 'perm_p'}}
+  e70_4b_stat_auc_specific: {is: axis_value, val: {text: 'auc_specific'}}
+  e70_4b_stat_spearman_concept: {is: axis_value, val: {text: 'spearman_concept'}}
+  e70_4b_stat_mean_score: {is: axis_value, val: {text: 'mean_score'}}
+  o_e70_4b_L8_auc: {is: observation}
+  o_e70_4b_L8_perm_p: {is: observation}
+  o_e70_4b_L8_auc_specific: {is: observation}
+  o_e70_4b_L8_spearman_concept: {is: observation}
+  o_e70_4b_L8_mean_score: {is: observation}
+  o_e70_4b_L14_auc: {is: observation}
+  o_e70_4b_L14_perm_p: {is: observation}
+  o_e70_4b_L14_auc_specific: {is: observation}
+  o_e70_4b_L14_spearman_concept: {is: observation}
+  o_e70_4b_L14_mean_score: {is: observation}
+  o_e70_4b_L20_auc: {is: observation}
+  o_e70_4b_L20_perm_p: {is: observation}
+  o_e70_4b_L20_auc_specific: {is: observation}
+  o_e70_4b_L20_spearman_concept: {is: observation}
+  o_e70_4b_L20_mean_score: {is: observation}
+  e71: {is: measurement_family}
+  e71_layer: {is: family_axis, val: {text: layer}}
+  e71_layer_L8: {is: axis_value, val: {text: '8'}}
+  e71_layer_L14: {is: axis_value, val: {text: '14'}}
+  e71_layer_L20: {is: axis_value, val: {text: '20'}}
+  e71_stat: {is: family_axis, val: {text: stat}}
+  e71_stat_auc: {is: axis_value, val: {text: 'auc'}}
+  e71_stat_perm_p: {is: axis_value, val: {text: 'perm_p'}}
+  e71_stat_auc_specific: {is: axis_value, val: {text: 'auc_specific'}}
+  e71_stat_spearman_concept: {is: axis_value, val: {text: 'spearman_concept'}}
+  e71_stat_mean_score: {is: axis_value, val: {text: 'mean_score'}}
+  o_e71_15b_L8_auc: {is: observation}
+  o_e71_15b_L8_perm_p: {is: observation}
+  o_e71_15b_L8_auc_specific: {is: observation}
+  o_e71_15b_L8_spearman_concept: {is: observation}
+  o_e71_15b_L8_mean_score: {is: observation}
+  o_e71_15b_L14_auc: {is: observation}
+  o_e71_15b_L14_perm_p: {is: observation}
+  o_e71_15b_L14_auc_specific: {is: observation}
+  o_e71_15b_L14_spearman_concept: {is: observation}
+  o_e71_15b_L14_mean_score: {is: observation}
+  o_e71_15b_L20_auc: {is: observation}
+  o_e71_15b_L20_perm_p: {is: observation}
+  o_e71_15b_L20_auc_specific: {is: observation}
+  o_e71_15b_L20_spearman_concept: {is: observation}
+  o_e71_15b_L20_mean_score: {is: observation}
+  o_e71_15b_L8_auc_below_refute_line: {is: observation}
   o_e62_15b_p_below_line: {is: observation}
   e62a_4b: {is: measurement_family}
   e62a_4b_cond: {is: family_axis, val: {text: cond}}
@@ -5573,6 +5903,12 @@ individuals:
   h_consistency_pairs_control: {is: hyp_untested}
   h_consistency_bound_by_apply: {is: hyp_supported}
   b_consistency_bound_by_apply: {is: item_done}
+  h_consistency_bound_by_apply_claude: {is: hyp_refuted}
+  b_consistency_bound_by_apply_claude: {is: item_done}
+  h_identifier_over_display_claude: {is: hyp_refuted}
+  h_chain_length_lowers_following_claude: {is: hyp_untested}
+  b_chain_length_lowers_following_claude: {is: item_queued}
+  b_identifier_over_display_claude: {is: item_done}
   h_consistency_bound_by_explain: {is: hyp_supported}
   b_consistency_bound_by_explain: {is: item_done}
   h_explain_lever_transfers_to_apply_15b: {is: hyp_supported}
@@ -5587,10 +5923,12 @@ individuals:
   b_consistency_beyond_accuracy: {is: item_done}
   b_consistency_pairs_control: {is: item_queued}
   b_aid_used_with_example: {is: item_queued}
-  b_example_raises_redefinition_following: {is: item_queued}
+  b_example_raises_redefinition_following: {is: item_done}
   h_number_comparison_lowers_rule_following: {is: hyp_untested}
   h_scratchpad_lowers_remap_following: {is: hyp_supported}
   h_scratchpad_raises_rule_following_4b: {is: hyp_supported}
+  h_scratchpad_raises_consistency_4b: {is: hyp_untested}
+  b_scratchpad_raises_consistency_4b: {is: item_queued}
   h_scratchpad_lowers_remap_following_4b: {is: hyp_refuted}
   h_length_does_not_lower: {is: hyp_supported}
   h_distance_does_not_lower: {is: hyp_supported}
@@ -5647,6 +5985,30 @@ individuals:
   h_single_layer_does_not_reach_shared: {is: hyp_supported}
   h_multi_layer_raises_consistency: {is: hyp_mixed}
   h_cscl_raises_following: {is: hyp_mixed}
+  h_cscl_raises_following_claude: {is: hyp_untested}
+  b_cscl_raises_following_claude: {is: item_queued}
+  h_context_length_lowers_consistency_claude: {is: hyp_untested}
+  b_context_length_lowers_consistency_claude: {is: item_queued}
+  h_context_length_lowers_judged_accuracy_claude: {is: hyp_untested}
+  b_context_length_lowers_judged_accuracy_claude: {is: item_queued}
+  h_context_length_raises_unbound_term_share_claude: {is: hyp_untested}
+  b_unbound_term_share_by_anchor_vector_claude: {is: item_queued}
+  b_unbound_term_share_known_cases_claude: {is: item_queued}
+  h_context_length_raises_synonym_term_share_claude: {is: hyp_untested}
+  b_synonym_term_share_by_anchor_vector_claude: {is: item_queued}
+  b_term_drift_in_session_log_claude: {is: item_queued}
+  h_summary_lowers_consistency_claude: {is: hyp_untested}
+  b_summary_lowers_consistency_claude: {is: item_queued}
+  h_cscl_raises_consistency_after_summary_claude: {is: hyp_untested}
+  b_cscl_raises_consistency_after_summary_claude: {is: item_queued}
+  h_related_summary_lowers_consistency_claude: {is: hyp_untested}
+  b_related_summary_lowers_consistency_claude: {is: item_queued}
+  h_checker_feedback_raises_consistency_after_summary_claude: {is: hyp_untested}
+  b_checker_feedback_raises_consistency_after_summary_claude: {is: item_queued}
+  h_checker_feedback_not_raise_consistency_after_summary_claude: {is: hyp_untested}
+  b_checker_feedback_not_raise_consistency_after_summary_claude: {is: item_queued}
+  h_glossary_raises_consistency_after_summary_claude: {is: hyp_untested}
+  b_glossary_raises_consistency_after_summary_claude: {is: item_queued}
   h_following_trades_control: {is: hyp_untested}
   b_following_trades_control: {is: item_queued}
   h_dedicated_key_raises_following: {is: hyp_refuted}
@@ -6230,6 +6592,12 @@ individuals:
   o_rps_held_chain_m1: {is: observation}
   o_rps_held_chain_m2: {is: observation}
   o_rps_chain_r: {is: observation}
+  o_rsf_k_n1: {is: observation}
+  o_rsf_k_auc: {is: observation}
+  o_rsf_k_p: {is: observation}
+  o_rsf_j_auc: {is: observation}
+  o_rsf_j_dev: {is: observation}
+  o_rsf_j_p: {is: observation}
   o_rar_n_t: {is: observation}
   o_rar_n_c: {is: observation}
   o_rar_agree_t: {is: observation}
@@ -6248,6 +6616,90 @@ individuals:
   o_rgz_auc: {is: observation}
   o_rgz_dev: {is: observation}
   o_rgz_p: {is: observation}
+  o_rqf_pre_m1: {is: observation}
+  o_rqf_m_mean_m1: {is: observation}
+  o_rqf_sib_win_m1: {is: observation}
+  o_rqf_auc_word_m1: {is: observation}
+  o_rqf_auc_stable_word_m1: {is: observation}
+  o_rqf_auc_genus_m1: {is: observation}
+  o_rqf_auc_stable_genus_m1: {is: observation}
+  o_rqf_auc_neighbors_m1: {is: observation}
+  o_rqf_auc_stable_neighbors_m1: {is: observation}
+  o_rqf_pre_m2: {is: observation}
+  o_rqf_m_mean_m2: {is: observation}
+  o_rqf_sib_win_m2: {is: observation}
+  o_rqf_auc_word_m2: {is: observation}
+  o_rqf_auc_stable_word_m2: {is: observation}
+  o_rqf_auc_genus_m2: {is: observation}
+  o_rqf_auc_stable_genus_m2: {is: observation}
+  o_rqf_auc_neighbors_m2: {is: observation}
+  o_rqf_auc_stable_neighbors_m2: {is: observation}
+  o_rqf_n_usable: {is: observation}
+  o_iod_joint_g2c_disp_m1: {is: observation}
+  o_iod_joint_g2c_id1_m1: {is: observation}
+  o_iod_joint_g2c_id2_m1: {is: observation}
+  o_iod_joint_g2c_id3_m1: {is: observation}
+  o_iod_joint_g2k_disp_m1: {is: observation}
+  o_iod_joint_g2k_id1_m1: {is: observation}
+  o_iod_joint_g2k_id2_m1: {is: observation}
+  o_iod_joint_g2k_id3_m1: {is: observation}
+  o_cab_acc_apply_disp: {is: observation}
+  o_cab_acc_para_disp: {is: observation}
+  o_cab_acc_explain_disp: {is: observation}
+  o_cab_joint3_disp: {is: observation}
+  o_cab_acc_apply_id1: {is: observation}
+  o_cab_acc_para_id1: {is: observation}
+  o_cab_acc_explain_id1: {is: observation}
+  o_cab_joint3_id1: {is: observation}
+  o_cab_d: {is: observation}
+  o_cab_p_d: {is: observation}
+  o_cab_invalid: {is: observation}
+  o_cab_acc_apply_m1: {is: observation}
+  o_cab_joint3_m1: {is: observation}
+  o_cab_acc_apply_m2: {is: observation}
+  o_cab_joint3_m2: {is: observation}
+  o_imc_joint_disp_m1: {is: observation}
+  o_imc_joint_id1_m1: {is: observation}
+  o_imc_joint_id2_m1: {is: observation}
+  o_imc_joint_id3_m1: {is: observation}
+  o_imc_d_m1: {is: observation}
+  o_imc_p_d_m1: {is: observation}
+  o_imc_d_g1_m1: {is: observation}
+  o_imc_d_g3_m1: {is: observation}
+  o_imc_d_pool_m1: {is: observation}
+  o_imc_p_pool_m1: {is: observation}
+  o_imc_joint_disp_m2: {is: observation}
+  o_imc_joint_id1_m2: {is: observation}
+  o_imc_joint_id2_m2: {is: observation}
+  o_imc_joint_id3_m2: {is: observation}
+  o_imc_d_m2: {is: observation}
+  o_imc_p_d_m2: {is: observation}
+  o_imc_d_g1_m2: {is: observation}
+  o_imc_d_g3_m2: {is: observation}
+  o_imc_d_pool_m2: {is: observation}
+  o_imc_p_pool_m2: {is: observation}
+  o_imc_verdict_support: {is: observation}
+  o_imc_verdict_refute: {is: observation}
+  o_iod_d_g2c_m1: {is: observation}
+  o_iod_d_g2k_m1: {is: observation}
+  o_iod_i_m1: {is: observation}
+  o_iod_p_d_m1: {is: observation}
+  o_iod_p_i_m1: {is: observation}
+  o_iod_disp_minus_e58_m1: {is: observation}
+  o_iod_joint_g2c_disp_m2: {is: observation}
+  o_iod_joint_g2c_id1_m2: {is: observation}
+  o_iod_joint_g2c_id2_m2: {is: observation}
+  o_iod_joint_g2c_id3_m2: {is: observation}
+  o_iod_joint_g2k_disp_m2: {is: observation}
+  o_iod_joint_g2k_id1_m2: {is: observation}
+  o_iod_joint_g2k_id2_m2: {is: observation}
+  o_iod_joint_g2k_id3_m2: {is: observation}
+  o_iod_d_g2c_m2: {is: observation}
+  o_iod_d_g2k_m2: {is: observation}
+  o_iod_i_m2: {is: observation}
+  o_iod_p_d_m2: {is: observation}
+  o_iod_p_i_m2: {is: observation}
+  o_iod_disp_minus_e58_m2: {is: observation}
   o_idp_joint_disp_m1: {is: observation}
   o_idp_joint_id_m1: {is: observation}
   o_idp_joint_id_disp_m1: {is: observation}
@@ -6296,6 +6748,23 @@ individuals:
   o_rsp_chain_q: {is: observation}
   o_rsp_gap: {is: observation}
   o_rsp_p: {is: observation}
+  o_rae_pre_m1: {is: observation}
+  o_rae_m_mean_m1: {is: observation}
+  o_rae_auc_word_m1: {is: observation}
+  o_rae_auc_stable_word_m1: {is: observation}
+  o_rae_auc_genus_m1: {is: observation}
+  o_rae_auc_stable_genus_m1: {is: observation}
+  o_rae_auc_neighbors_m1: {is: observation}
+  o_rae_auc_stable_neighbors_m1: {is: observation}
+  o_rae_pre_m2: {is: observation}
+  o_rae_m_mean_m2: {is: observation}
+  o_rae_auc_word_m2: {is: observation}
+  o_rae_auc_stable_word_m2: {is: observation}
+  o_rae_auc_genus_m2: {is: observation}
+  o_rae_auc_stable_genus_m2: {is: observation}
+  o_rae_auc_neighbors_m2: {is: observation}
+  o_rae_auc_stable_neighbors_m2: {is: observation}
+  o_rae_n_usable: {is: observation}
   o_rpx_n_p_d: {is: observation}
   o_rpx_state_p: {is: observation}
   o_rpx_state_q: {is: observation}
@@ -6718,12 +7187,24 @@ individuals:
   b_midpoint_depends_pretext: {is: item_done}
   h_roadmap_by_ground: {is: hyp_refuted}
   b_roadmap_by_ground: {is: item_done}
+  h_late_layer_shift_by_model: {is: hyp_untested}
+  b_late_layer_shift_by_model: {is: item_queued}
+  h_late_layer_shift_by_usage: {is: hyp_untested}
+  b_late_layer_shift_by_usage: {is: item_queued}
   h_ambiguity_is_region_choice: {is: hyp_refuted}
   b_ambiguity_is_region_choice: {is: item_done}
+  h_usage_following_by_late_layer_shift: {is: hyp_supported}
+  b_usage_following_by_late_layer_shift: {is: item_done}
   h_region_choice_under_definition: {is: hyp_untested}
   b_region_choice_under_definition: {is: item_queued}
+  b_region_choice_by_paraphrase_centroid: {is: item_queued}
+  h_definition_text_lowers_midpoint: {is: hyp_untested}
+  b_definition_text_lowers_midpoint: {is: item_queued}
   h_region_choice_by_model: {is: hyp_untested}
   b_region_choice_by_model: {is: item_queued}
+  h_usage_following_by_sense_shift: {is: hyp_refuted}
+  b_usage_following_by_sense_shift: {is: item_done}
+  b_usage_following_by_sense_shift_preceding: {is: item_done}
   h_convex_prior_resists_redefinition: {is: hyp_untested}
   h_state_by_prior_meaning: {is: hyp_refuted}
   b_state_by_prior_meaning: {is: item_done}
@@ -6771,8 +7252,8 @@ individuals:
   b_model_misses_extends: {is: item_done}
   h_verdict_by_question_format: {is: hyp_supported}
   b_verdict_by_question_format: {is: item_done}
-  h_verdict_by_checker: {is: hyp_untested}
-  b_verdict_by_checker: {is: item_queued}
+  h_verdict_by_checker: {is: hyp_refuted}
+  b_verdict_by_checker: {is: item_done}
   h_model_misses_mod: {is: hyp_supported}
   b_model_misses_mod: {is: item_done}
   h_verdict_by_option: {is: hyp_refuted}
@@ -6805,6 +7286,8 @@ individuals:
   b_consistency_by_formal_corpus: {is: item_queued}
   h_harness_raises_formalization: {is: hyp_untested}
   b_harness_raises_formalization: {is: item_queued}
+  h_option_raises_formalization: {is: hyp_untested}
+  b_option_raises_formalization: {is: item_queued}
   h_display_free_region_by_formal_teaching: {is: hyp_untested}
   b_display_free_region_by_formal_teaching: {is: item_queued}
   h_formal_taught_keeps_consistency: {is: hyp_untested}
@@ -6834,8 +7317,10 @@ individuals:
   b_region_by_expression: {is: item_done}
   h_region_by_opaque_expression: {is: hyp_supported}
   b_region_by_opaque_expression: {is: item_done}
-  h_identifier_over_display_on_conflict: {is: hyp_untested}
-  b_identifier_over_display_on_conflict: {is: item_queued}
+  h_identifier_over_display_on_conflict: {is: hyp_mixed}
+  b_identifier_over_display_on_conflict: {is: item_done}
+  b_identifier_raises_consistency_more_concepts: {is: item_done}
+  b_identifier_over_display_more_redefinitions: {is: item_queued}
   h_dedicated_token_raises_consistency: {is: hyp_untested}
   b_dedicated_token_raises_consistency: {is: item_queued}
   h_dedicated_token_anchors_region: {is: hyp_refuted}
@@ -6874,18 +7359,18 @@ individuals:
   b_partial_overlap_by_word_readout: {is: item_done}
   h_region_place_same_predicates: {is: hyp_refuted}
   b_region_place_same_predicates: {is: item_done}
-  h_readout_by_answer_effect: {is: hyp_untested}
-  b_readout_by_answer_effect: {is: item_queued}
-  h_readout_by_question_format: {is: hyp_untested}
-  b_readout_by_question_format: {is: item_queued}
+  h_readout_by_answer_effect: {is: hyp_mixed}
+  b_readout_by_answer_effect: {is: item_done}
+  h_readout_by_question_format: {is: hyp_mixed}
+  b_readout_by_question_format: {is: item_done}
   h_readout_by_shared_inference: {is: hyp_refuted}
   b_readout_by_shared_inference: {is: item_done}
   h_region_place_across_readouts: {is: hyp_refuted}
   b_region_place_across_readouts: {is: item_done}
   h_region_place_by_genus_size: {is: hyp_refuted}
   b_region_place_by_genus_size: {is: item_done}
-  h_region_place_by_state_fields: {is: hyp_untested}
-  b_region_place_by_state_fields: {is: item_queued}
+  h_region_place_by_state_fields: {is: hyp_mixed}
+  b_region_place_by_state_fields: {is: item_done}
   h_differentia_place_needs_pairs: {is: hyp_refuted}
   b_differentia_place_needs_pairs: {is: item_done}
   h_identifier_point_by_token_positions: {is: hyp_untested}
@@ -8573,6 +9058,25 @@ facts:
   - {is: v_metric_of, from: e44, to: accuracy}
   - {is: v_metric_of, from: e44, to: order_robust_accuracy}
   - {is: v_metric_of, from: e44, to: logit_margin}
+  - {is: v_file_of, from: 'e44b_Qwen3-4B.json', to: e44b_verdict_by_checker_more}
+  - {is: v_rows_of, from: [rows], to: e44b_verdict_by_checker_more}
+  - {is: v_axis_of, from: e44b_verdict_by_checker_more_cond, to: e44b_verdict_by_checker_more}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_n_items, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_n_items, to: n_items}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_acc_decoy, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_acc_decoy, to: acc_decoy}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_acc_decoy_closure, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_acc_decoy_closure, to: acc_decoy_closure}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_acc_gain, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_acc_gain, to: acc_gain}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_n_up, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_n_up, to: n_up}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_n_nonzero, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_n_nonzero, to: n_nonzero}
+  - {is: v_value_of, from: e44b_verdict_by_checker_more_cond_sign_p, to: e44b_verdict_by_checker_more_cond}
+  - {is: v_spell, from: e44b_verdict_by_checker_more_cond_sign_p, to: sign_p}
+  - {is: v_entry_of, from: '{cond}', to: e44b_verdict_by_checker_more}
+  - {is: v_metric_of, from: e44b_verdict_by_checker_more, to: mean_value}
   - {is: v_file_of, from: 'e54b_Qwen2.5-1.5B-Instruct.json', to: e54b_q15}
   - {is: v_rows_of, from: [rows], to: e54b_q15}
   - {is: v_axis_of, from: e54b_q15_cond, to: e54b_q15}
@@ -10521,6 +11025,40 @@ facts:
   - {is: v_spell, from: sys_differentia_place_pairs_cond_n_pairs, to: n_pairs}
   - {is: v_entry_of, from: '{cond}', to: sys_differentia_place_pairs}
   - {is: v_metric_of, from: sys_differentia_place_pairs, to: mean_value}
+  - {is: v_file_of, from: sys_layer_by_formula.json, to: sys_layer_by_formula}
+  - {is: v_rows_of, from: [rows], to: sys_layer_by_formula}
+  - {is: v_axis_of, from: sys_layer_by_formula_cond, to: sys_layer_by_formula}
+  - {is: v_value_of, from: sys_layer_by_formula_cond_n_base, to: sys_layer_by_formula_cond}
+  - {is: v_spell, from: sys_layer_by_formula_cond_n_base, to: n_base}
+  - {is: v_value_of, from: sys_layer_by_formula_cond_n_unresolved, to: sys_layer_by_formula_cond}
+  - {is: v_spell, from: sys_layer_by_formula_cond_n_unresolved, to: n_unresolved}
+  - {is: v_value_of, from: sys_layer_by_formula_cond_n_base_domain_main, to: sys_layer_by_formula_cond}
+  - {is: v_spell, from: sys_layer_by_formula_cond_n_base_domain_main, to: n_base_domain_main}
+  - {is: v_value_of, from: sys_layer_by_formula_cond_n_uses, to: sys_layer_by_formula_cond}
+  - {is: v_spell, from: sys_layer_by_formula_cond_n_uses, to: n_uses}
+  - {is: v_value_of, from: sys_layer_by_formula_cond_n_new_layered, to: sys_layer_by_formula_cond}
+  - {is: v_spell, from: sys_layer_by_formula_cond_n_new_layered, to: n_new_layered}
+  - {is: v_value_of, from: sys_layer_by_formula_cond_n_new_other, to: sys_layer_by_formula_cond}
+  - {is: v_spell, from: sys_layer_by_formula_cond_n_new_other, to: n_new_other}
+  - {is: v_entry_of, from: '{cond}', to: sys_layer_by_formula}
+  - {is: v_metric_of, from: sys_layer_by_formula, to: mean_value}
+  - {is: v_file_of, from: sys_layer_by_formula_library.json, to: sys_layer_by_formula_library}
+  - {is: v_rows_of, from: [rows], to: sys_layer_by_formula_library}
+  - {is: v_axis_of, from: sys_layer_by_formula_library_cond, to: sys_layer_by_formula_library}
+  - {is: v_value_of, from: sys_layer_by_formula_library_cond_n_base, to: sys_layer_by_formula_library_cond}
+  - {is: v_spell, from: sys_layer_by_formula_library_cond_n_base, to: n_base}
+  - {is: v_value_of, from: sys_layer_by_formula_library_cond_n_unresolved, to: sys_layer_by_formula_library_cond}
+  - {is: v_spell, from: sys_layer_by_formula_library_cond_n_unresolved, to: n_unresolved}
+  - {is: v_value_of, from: sys_layer_by_formula_library_cond_n_base_domain_main, to: sys_layer_by_formula_library_cond}
+  - {is: v_spell, from: sys_layer_by_formula_library_cond_n_base_domain_main, to: n_base_domain_main}
+  - {is: v_value_of, from: sys_layer_by_formula_library_cond_n_uses, to: sys_layer_by_formula_library_cond}
+  - {is: v_spell, from: sys_layer_by_formula_library_cond_n_uses, to: n_uses}
+  - {is: v_value_of, from: sys_layer_by_formula_library_cond_n_new_layered, to: sys_layer_by_formula_library_cond}
+  - {is: v_spell, from: sys_layer_by_formula_library_cond_n_new_layered, to: n_new_layered}
+  - {is: v_value_of, from: sys_layer_by_formula_library_cond_n_new_other, to: sys_layer_by_formula_library_cond}
+  - {is: v_spell, from: sys_layer_by_formula_library_cond_n_new_other, to: n_new_other}
+  - {is: v_entry_of, from: '{cond}', to: sys_layer_by_formula_library}
+  - {is: v_metric_of, from: sys_layer_by_formula_library, to: mean_value}
   - {is: v_file_of, from: sys_differentia_pairs_written.json, to: sys_differentia_pairs_written}
   - {is: v_rows_of, from: [rows], to: sys_differentia_pairs_written}
   - {is: v_axis_of, from: sys_differentia_pairs_written_cond, to: sys_differentia_pairs_written}
@@ -10823,6 +11361,41 @@ facts:
   - {is: v_spell, from: geo_region_place_split_cond_chain_P, to: chain_P}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_split}
   - {is: v_metric_of, from: geo_region_place_split, to: mean_value}
+  - {is: v_file_of, from: geo_region_place_by_state_fields.json, to: geo_region_place_by_state_fields}
+  - {is: v_rows_of, from: [rows], to: geo_region_place_by_state_fields}
+  - {is: v_axis_of, from: geo_region_place_by_state_fields_cond, to: geo_region_place_by_state_fields}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_C, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_C, to: n_C}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_chain, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_chain, to: n_chain}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_state, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_state, to: n_state}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_n1, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_n1, to: K_n1}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_n0, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_n0, to: K_n0}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_median, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_median, to: J_median}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_n_low, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_n_low, to: J_n_low}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_n_high, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_n_high, to: J_n_high}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_auc, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_auc, to: K_auc}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_dev, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_dev, to: K_dev}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_K_perm_p, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_K_perm_p, to: K_perm_p}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_auc, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_auc, to: J_auc}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_dev, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_dev, to: J_dev}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_J_perm_p, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_J_perm_p, to: J_perm_p}
+  - {is: v_value_of, from: geo_region_place_by_state_fields_cond_n_usable, to: geo_region_place_by_state_fields_cond}
+  - {is: v_spell, from: geo_region_place_by_state_fields_cond_n_usable, to: n_usable}
+  - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_state_fields}
+  - {is: v_metric_of, from: geo_region_place_by_state_fields, to: mean_value}
   - {is: v_file_of, from: geo_region_place_across_readouts.json, to: geo_region_place_across_readouts}
   - {is: v_rows_of, from: [rows], to: geo_region_place_across_readouts}
   - {is: v_axis_of, from: geo_region_place_across_readouts_cond, to: geo_region_place_across_readouts}
@@ -10906,6 +11479,246 @@ facts:
   - {is: v_spell, from: geo_region_place_by_genus_size_cond_n_T, to: n_T}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_by_genus_size}
   - {is: v_metric_of, from: geo_region_place_by_genus_size, to: mean_value}
+  - {is: v_file_of, from: geo_readout_by_question_format.json, to: geo_readout_by_question_format}
+  - {is: v_rows_of, from: [rows], to: geo_readout_by_question_format}
+  - {is: v_axis_of, from: geo_readout_by_question_format_cond, to: geo_readout_by_question_format}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_pairs, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_pairs, to: n_pairs}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_items, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_items, to: n_items}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_cond, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_cond, to: n_cond}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_neutral, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_neutral, to: n_neutral}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_pre_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_pre_M1, to: pre_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_m_mean_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_m_mean_M1, to: m_mean_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_sib_win_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_sib_win_M1, to: sib_win_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_usable_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_usable_M1, to: usable_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_word_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_word_M1, to: auc_word_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_p_word_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_p_word_M1, to: p_word_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_chain_word_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_chain_word_M1, to: n_chain_word_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_stable_word_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_stable_word_M1, to: auc_stable_word_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_stable_word_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_stable_word_M1, to: n_stable_word_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_genus_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_genus_M1, to: auc_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_p_genus_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_p_genus_M1, to: p_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_chain_genus_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_chain_genus_M1, to: n_chain_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_stable_genus_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_stable_genus_M1, to: auc_stable_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_stable_genus_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_stable_genus_M1, to: n_stable_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_neighbors_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_neighbors_M1, to: auc_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_p_neighbors_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_p_neighbors_M1, to: p_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_chain_neighbors_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_chain_neighbors_M1, to: n_chain_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_stable_neighbors_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_stable_neighbors_M1, to: auc_stable_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_stable_neighbors_M1, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_stable_neighbors_M1, to: n_stable_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_pre_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_pre_M2, to: pre_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_m_mean_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_m_mean_M2, to: m_mean_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_sib_win_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_sib_win_M2, to: sib_win_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_usable_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_usable_M2, to: usable_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_word_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_word_M2, to: auc_word_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_p_word_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_p_word_M2, to: p_word_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_chain_word_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_chain_word_M2, to: n_chain_word_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_stable_word_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_stable_word_M2, to: auc_stable_word_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_stable_word_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_stable_word_M2, to: n_stable_word_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_genus_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_genus_M2, to: auc_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_p_genus_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_p_genus_M2, to: p_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_chain_genus_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_chain_genus_M2, to: n_chain_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_stable_genus_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_stable_genus_M2, to: auc_stable_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_stable_genus_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_stable_genus_M2, to: n_stable_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_neighbors_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_neighbors_M2, to: auc_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_p_neighbors_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_p_neighbors_M2, to: p_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_chain_neighbors_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_chain_neighbors_M2, to: n_chain_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_auc_stable_neighbors_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_auc_stable_neighbors_M2, to: auc_stable_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_stable_neighbors_M2, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_stable_neighbors_M2, to: n_stable_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_question_format_cond_n_usable, to: geo_readout_by_question_format_cond}
+  - {is: v_spell, from: geo_readout_by_question_format_cond_n_usable, to: n_usable}
+  - {is: v_entry_of, from: '{cond}', to: geo_readout_by_question_format}
+  - {is: v_metric_of, from: geo_readout_by_question_format, to: mean_value}
+  - {is: v_file_of, from: e_claude_apply_bound.json, to: e_claude_apply_bound}
+  - {is: v_rows_of, from: [rows], to: e_claude_apply_bound}
+  - {is: v_axis_of, from: e_claude_apply_bound_cond, to: e_claude_apply_bound}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_apply_disp, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_apply_disp, to: acc_apply_disp}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_para_disp, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_para_disp, to: acc_para_disp}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_explain_disp, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_explain_disp, to: acc_explain_disp}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_joint3_disp, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_joint3_disp, to: joint3_disp}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_apply_id1, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_apply_id1, to: acc_apply_id1}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_para_id1, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_para_id1, to: acc_para_id1}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_explain_id1, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_explain_id1, to: acc_explain_id1}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_joint3_id1, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_joint3_id1, to: joint3_id1}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_D, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_D, to: D}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_p_D, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_p_D, to: p_D}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_invalid, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_invalid, to: invalid}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_apply_M1, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_apply_M1, to: acc_apply_M1}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_joint3_M1, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_joint3_M1, to: joint3_M1}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_acc_apply_M2, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_acc_apply_M2, to: acc_apply_M2}
+  - {is: v_value_of, from: e_claude_apply_bound_cond_joint3_M2, to: e_claude_apply_bound_cond}
+  - {is: v_spell, from: e_claude_apply_bound_cond_joint3_M2, to: joint3_M2}
+  - {is: v_entry_of, from: '{cond}', to: e_claude_apply_bound}
+  - {is: v_metric_of, from: e_claude_apply_bound, to: mean_value}
+  - {is: v_file_of, from: e_identifier_more_concepts.json, to: e_identifier_more_concepts}
+  - {is: v_rows_of, from: [rows], to: e_identifier_more_concepts}
+  - {is: v_axis_of, from: e_identifier_more_concepts_cond, to: e_identifier_more_concepts}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_disp_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_disp_M1, to: joint_disp_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_id1_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_id1_M1, to: joint_id1_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_id2_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_id2_M1, to: joint_id2_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_id3_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_id3_M1, to: joint_id3_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_M1, to: D_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_p_D_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_p_D_M1, to: p_D_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_G1_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_G1_M1, to: D_G1_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_G3_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_G3_M1, to: D_G3_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_pool_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_pool_M1, to: D_pool_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_p_pool_M1, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_p_pool_M1, to: p_pool_M1}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_disp_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_disp_M2, to: joint_disp_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_id1_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_id1_M2, to: joint_id1_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_id2_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_id2_M2, to: joint_id2_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_joint_id3_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_joint_id3_M2, to: joint_id3_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_M2, to: D_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_p_D_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_p_D_M2, to: p_D_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_G1_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_G1_M2, to: D_G1_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_G3_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_G3_M2, to: D_G3_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_D_pool_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_D_pool_M2, to: D_pool_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_p_pool_M2, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_p_pool_M2, to: p_pool_M2}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_verdict_support, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_verdict_support, to: verdict_support}
+  - {is: v_value_of, from: e_identifier_more_concepts_cond_verdict_refute, to: e_identifier_more_concepts_cond}
+  - {is: v_spell, from: e_identifier_more_concepts_cond_verdict_refute, to: verdict_refute}
+  - {is: v_entry_of, from: '{cond}', to: e_identifier_more_concepts}
+  - {is: v_metric_of, from: e_identifier_more_concepts, to: mean_value}
+  - {is: v_file_of, from: e_identifier_over_display_on_conflict.json, to: e_identifier_over_display_on_conflict}
+  - {is: v_rows_of, from: [rows], to: e_identifier_over_display_on_conflict}
+  - {is: v_axis_of, from: e_identifier_over_display_on_conflict_cond, to: e_identifier_over_display_on_conflict}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_disp_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_disp_M1, to: joint_G2c_disp_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id1_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id1_M1, to: joint_G2c_id1_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id2_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id2_M1, to: joint_G2c_id2_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id3_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id3_M1, to: joint_G2c_id3_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_disp_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_disp_M1, to: joint_G2k_disp_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id1_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id1_M1, to: joint_G2k_id1_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id2_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id2_M1, to: joint_G2k_id2_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id3_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id3_M1, to: joint_G2k_id3_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_D_G2c_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_D_G2c_M1, to: D_G2c_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_D_G2k_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_D_G2k_M1, to: D_G2k_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_I_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_I_M1, to: I_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_p_D_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_p_D_M1, to: p_D_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_p_I_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_p_I_M1, to: p_I_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_disp_minus_e58_M1, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_disp_minus_e58_M1, to: disp_minus_e58_M1}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_disp_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_disp_M2, to: joint_G2c_disp_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id1_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id1_M2, to: joint_G2c_id1_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id2_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id2_M2, to: joint_G2c_id2_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id3_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2c_id3_M2, to: joint_G2c_id3_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_disp_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_disp_M2, to: joint_G2k_disp_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id1_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id1_M2, to: joint_G2k_id1_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id2_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id2_M2, to: joint_G2k_id2_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id3_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_joint_G2k_id3_M2, to: joint_G2k_id3_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_D_G2c_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_D_G2c_M2, to: D_G2c_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_D_G2k_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_D_G2k_M2, to: D_G2k_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_I_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_I_M2, to: I_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_p_D_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_p_D_M2, to: p_D_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_p_I_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_p_I_M2, to: p_I_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_disp_minus_e58_M2, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_disp_minus_e58_M2, to: disp_minus_e58_M2}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_verdict_support, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_verdict_support, to: verdict_support}
+  - {is: v_value_of, from: e_identifier_over_display_on_conflict_cond_verdict_refute, to: e_identifier_over_display_on_conflict_cond}
+  - {is: v_spell, from: e_identifier_over_display_on_conflict_cond_verdict_refute, to: verdict_refute}
+  - {is: v_entry_of, from: '{cond}', to: e_identifier_over_display_on_conflict}
+  - {is: v_metric_of, from: e_identifier_over_display_on_conflict, to: mean_value}
   - {is: v_file_of, from: e_identifier_display_prosody.json, to: e_identifier_display_prosody}
   - {is: v_rows_of, from: [rows], to: e_identifier_display_prosody}
   - {is: v_axis_of, from: e_identifier_display_prosody_cond, to: e_identifier_display_prosody}
@@ -11075,6 +11888,91 @@ facts:
   - {is: v_spell, from: geo_region_place_same_predicates_cond_perm_p, to: perm_p}
   - {is: v_entry_of, from: '{cond}', to: geo_region_place_same_predicates}
   - {is: v_metric_of, from: geo_region_place_same_predicates, to: mean_value}
+  - {is: v_file_of, from: geo_readout_by_answer_effect.json, to: geo_readout_by_answer_effect}
+  - {is: v_rows_of, from: [rows], to: geo_readout_by_answer_effect}
+  - {is: v_axis_of, from: geo_readout_by_answer_effect_cond, to: geo_readout_by_answer_effect}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_pairs, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_pairs, to: n_pairs}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_items, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_items, to: n_items}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_prompts, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_prompts, to: n_prompts}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_pre_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_pre_M1, to: pre_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_m_mean_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_m_mean_M1, to: m_mean_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_usable_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_usable_M1, to: usable_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_word_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_word_M1, to: auc_word_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_p_word_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_p_word_M1, to: p_word_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_chain_word_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_chain_word_M1, to: n_chain_word_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_stable_word_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_stable_word_M1, to: auc_stable_word_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_stable_word_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_stable_word_M1, to: n_stable_word_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_genus_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_genus_M1, to: auc_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_p_genus_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_p_genus_M1, to: p_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_chain_genus_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_chain_genus_M1, to: n_chain_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_stable_genus_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_stable_genus_M1, to: auc_stable_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_stable_genus_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_stable_genus_M1, to: n_stable_genus_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_neighbors_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_neighbors_M1, to: auc_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_p_neighbors_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_p_neighbors_M1, to: p_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_chain_neighbors_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_chain_neighbors_M1, to: n_chain_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_stable_neighbors_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_stable_neighbors_M1, to: auc_stable_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_stable_neighbors_M1, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_stable_neighbors_M1, to: n_stable_neighbors_M1}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_pre_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_pre_M2, to: pre_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_m_mean_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_m_mean_M2, to: m_mean_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_usable_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_usable_M2, to: usable_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_word_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_word_M2, to: auc_word_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_p_word_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_p_word_M2, to: p_word_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_chain_word_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_chain_word_M2, to: n_chain_word_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_stable_word_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_stable_word_M2, to: auc_stable_word_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_stable_word_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_stable_word_M2, to: n_stable_word_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_genus_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_genus_M2, to: auc_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_p_genus_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_p_genus_M2, to: p_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_chain_genus_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_chain_genus_M2, to: n_chain_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_stable_genus_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_stable_genus_M2, to: auc_stable_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_stable_genus_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_stable_genus_M2, to: n_stable_genus_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_neighbors_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_neighbors_M2, to: auc_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_p_neighbors_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_p_neighbors_M2, to: p_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_chain_neighbors_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_chain_neighbors_M2, to: n_chain_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_auc_stable_neighbors_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_auc_stable_neighbors_M2, to: auc_stable_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_stable_neighbors_M2, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_stable_neighbors_M2, to: n_stable_neighbors_M2}
+  - {is: v_value_of, from: geo_readout_by_answer_effect_cond_n_usable, to: geo_readout_by_answer_effect_cond}
+  - {is: v_spell, from: geo_readout_by_answer_effect_cond_n_usable, to: n_usable}
+  - {is: v_entry_of, from: '{cond}', to: geo_readout_by_answer_effect}
+  - {is: v_metric_of, from: geo_readout_by_answer_effect, to: mean_value}
   - {is: v_file_of, from: geo_region_place_by_partial_overlap.json, to: geo_region_place_by_partial_overlap}
   - {is: v_rows_of, from: [rows], to: geo_region_place_by_partial_overlap}
   - {is: v_axis_of, from: geo_region_place_by_partial_overlap_cond, to: geo_region_place_by_partial_overlap}
@@ -11125,6 +12023,21 @@ facts:
   - {is: v_spell, from: sys_base_layer_by_use_cond_moved_rule_differs, to: moved_rule_differs}
   - {is: v_entry_of, from: '{cond}', to: sys_base_layer_by_use}
   - {is: v_metric_of, from: sys_base_layer_by_use, to: mean_value}
+  - {is: v_file_of, from: sys_base_layer_in_checker.json, to: sys_base_layer_in_checker}
+  - {is: v_rows_of, from: [rows], to: sys_base_layer_in_checker}
+  - {is: v_axis_of, from: sys_base_layer_in_checker_cond, to: sys_base_layer_in_checker}
+  - {is: v_value_of, from: sys_base_layer_in_checker_cond_n_errors, to: sys_base_layer_in_checker_cond}
+  - {is: v_spell, from: sys_base_layer_in_checker_cond_n_errors, to: n_errors}
+  - {is: v_value_of, from: sys_base_layer_in_checker_cond_n_base_words, to: sys_base_layer_in_checker_cond}
+  - {is: v_spell, from: sys_base_layer_in_checker_cond_n_base_words, to: n_base_words}
+  - {is: v_value_of, from: sys_base_layer_in_checker_cond_n_base_domain, to: sys_base_layer_in_checker_cond}
+  - {is: v_spell, from: sys_base_layer_in_checker_cond_n_base_domain, to: n_base_domain}
+  - {is: v_value_of, from: sys_base_layer_in_checker_cond_n_base_refer, to: sys_base_layer_in_checker_cond}
+  - {is: v_spell, from: sys_base_layer_in_checker_cond_n_base_refer, to: n_base_refer}
+  - {is: v_value_of, from: sys_base_layer_in_checker_cond_n_base_violations, to: sys_base_layer_in_checker_cond}
+  - {is: v_spell, from: sys_base_layer_in_checker_cond_n_base_violations, to: n_base_violations}
+  - {is: v_entry_of, from: '{cond}', to: sys_base_layer_in_checker}
+  - {is: v_metric_of, from: sys_base_layer_in_checker, to: mean_value}
   - {is: v_file_of, from: sys_same_by_structure_d0.json, to: sys_same_by_structure_d0}
   - {is: v_rows_of, from: [rows], to: sys_same_by_structure_d0}
   - {is: v_axis_of, from: sys_same_by_structure_d0_cond, to: sys_same_by_structure_d0}
@@ -17499,6 +18412,10 @@ facts:
   - {is: v_scope, from: rule_redefinition, to: h_scratchpad_raises_rule_following_4b}
   - {is: v_scope, from: text_injection, to: h_scratchpad_raises_rule_following_4b}
   - {is: v_support, from: o_e9_scratchpad_above_direct_rule_4b, to: h_scratchpad_raises_rule_following_4b}
+  - {is: v_refer, from: h_scratchpad_raises_consistency_4b, to: {is: v_raise, from: scratchpad, to: cross_usage_consistency}}
+  - {is: v_scope, from: model_4b, to: h_scratchpad_raises_consistency_4b}
+  - {is: v_check, from: b_scratchpad_raises_consistency_4b, to: h_scratchpad_raises_consistency_4b}
+  - {is: v_ground, from: d_metric, to: h_scratchpad_raises_consistency_4b}
   - {is: v_refer, from: h_scratchpad_lowers_remap_following_4b, to: {is: v_lower, from: scratchpad, to: redefinition_following}}
   - {is: v_scope, from: model_4b, to: h_scratchpad_lowers_remap_following_4b}
   - {is: v_scope, from: remap_redefinition, to: h_scratchpad_lowers_remap_following_4b}
@@ -17756,6 +18673,58 @@ facts:
   - {is: v_check, from: b_following_trades_control, to: h_following_trades_control}
   - {is: v_ground, from: d_metric, to: h_following_trades_control}
   - {is: v_scope, from: text_injection, to: h_cscl_raises_following}
+  - {is: v_refer, from: h_cscl_raises_following_claude, to: {is: v_raise, from: cscl, to: redefinition_following}}
+  - {is: v_scope, from: text_injection, to: h_cscl_raises_following_claude}
+  - {is: v_scope, from: model_claude, to: h_cscl_raises_following_claude}
+  - {is: v_check, from: b_cscl_raises_following_claude, to: h_cscl_raises_following_claude}
+  - {is: v_ground, from: d_text_for_api_models, to: h_cscl_raises_following_claude}
+  - {is: v_refer, from: h_context_length_lowers_consistency_claude, to: {is: v_lower, from: context_length, to: cross_usage_consistency}}
+  - {is: v_scope, from: model_claude, to: h_context_length_lowers_consistency_claude}
+  - {is: v_check, from: b_context_length_lowers_consistency_claude, to: h_context_length_lowers_consistency_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_lowers_consistency_claude}
+  - {is: v_refer, from: h_context_length_lowers_judged_accuracy_claude, to: {is: v_lower, from: context_length, to: judged_accuracy}}
+  - {is: v_scope, from: model_claude, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_check, from: b_context_length_lowers_judged_accuracy_claude, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_check, from: b_term_drift_in_session_log_claude, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_refer, from: h_context_length_raises_unbound_term_share_claude, to: {is: v_raise, from: context_length, to: unbound_term_share}}
+  - {is: v_scope, from: model_claude, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_check, from: b_unbound_term_share_by_anchor_vector_claude, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_check, from: b_unbound_term_share_known_cases_claude, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_refer, from: h_context_length_raises_synonym_term_share_claude, to: {is: v_raise, from: context_length, to: synonym_term_share}}
+  - {is: v_scope, from: model_claude, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_check, from: b_synonym_term_share_by_anchor_vector_claude, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_refer, from: h_summary_lowers_consistency_claude, to: {is: v_lower, from: derived_passage_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: model_claude, to: h_summary_lowers_consistency_claude}
+  - {is: v_check, from: b_summary_lowers_consistency_claude, to: h_summary_lowers_consistency_claude}
+  - {is: v_ground, from: d_metric, to: h_summary_lowers_consistency_claude}
+  - {is: v_refer, from: h_cscl_raises_consistency_after_summary_claude, to: {is: v_raise, from: cscl, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_cscl_raises_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_cscl_raises_consistency_after_summary_claude}
+  - {is: v_check, from: b_cscl_raises_consistency_after_summary_claude, to: h_cscl_raises_consistency_after_summary_claude}
+  - {is: v_ground, from: d_source_of_truth_in_cscl, to: h_cscl_raises_consistency_after_summary_claude}
+  - {is: v_refer, from: h_related_summary_lowers_consistency_claude, to: {is: v_lower, from: derived_passage_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: definition_referring_context, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_scope, from: model_claude, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_check, from: b_related_summary_lowers_consistency_claude, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_ground, from: d_metric, to: h_related_summary_lowers_consistency_claude}
+  - {is: v_refer, from: h_checker_feedback_raises_consistency_after_summary_claude, to: {is: v_raise, from: checker_feedback_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_check, from: b_checker_feedback_raises_consistency_after_summary_claude, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_ground, from: d_road_checker, to: h_checker_feedback_raises_consistency_after_summary_claude}
+  - {is: v_refer, from: h_checker_feedback_not_raise_consistency_after_summary_claude, to: {is: v_not_raise, from: checker_feedback_injection, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_check, from: b_checker_feedback_not_raise_consistency_after_summary_claude, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_ground, from: d_road_checker, to: h_checker_feedback_not_raise_consistency_after_summary_claude}
+  - {is: v_refer, from: h_glossary_raises_consistency_after_summary_claude, to: {is: v_raise, from: glossary, to: cross_usage_consistency}}
+  - {is: v_scope, from: derived_passage_injection, to: h_glossary_raises_consistency_after_summary_claude}
+  - {is: v_scope, from: model_claude, to: h_glossary_raises_consistency_after_summary_claude}
+  - {is: v_check, from: b_glossary_raises_consistency_after_summary_claude, to: h_glossary_raises_consistency_after_summary_claude}
+  - {is: v_ground, from: d_source_of_truth_in_cscl, to: h_glossary_raises_consistency_after_summary_claude}
   - {is: v_refer, from: h_model_can_write_cscl, to: {is: v_speak, from: model, to: concept_expression}}
   - {is: v_refer, from: h_typecheck_feedback_raises_writing, to: {is: v_raise, from: type_check_result, to: formalization_accuracy}}
   - {is: v_refer, from: h_glossary_raises_writing, to: {is: v_raise, from: glossary, to: formalization_accuracy}}
@@ -17805,9 +18774,26 @@ facts:
   - {is: v_refer, from: h_region_choice_under_definition, to: {is: v_depend, from: cross_usage_consistency, to: [midpoint_membership, definition_text]}}
   - {is: v_check, from: b_region_choice_under_definition, to: h_region_choice_under_definition}
   - {is: v_ground, from: d_road_region, to: h_region_choice_under_definition}
+  - {is: v_check, from: b_region_choice_by_paraphrase_centroid, to: h_region_choice_under_definition}
+  - {is: v_refer, from: h_definition_text_lowers_midpoint, to: {is: v_lower, from: definition_text, to: midpoint_membership}}
+  - {is: v_check, from: b_definition_text_lowers_midpoint, to: h_definition_text_lowers_midpoint}
+  - {is: v_ground, from: d_road_region, to: h_definition_text_lowers_midpoint}
   - {is: v_refer, from: h_region_choice_by_model, to: {is: v_depend, from: cross_usage_consistency, to: [midpoint_membership, model]}}
+  - {is: v_refer, from: h_usage_following_by_late_layer_shift, to: {is: v_depend, from: redefinition_following, to: [hidden_state, sense_difference_vector, layer_choice]}}
+  - {is: v_check, from: b_usage_following_by_late_layer_shift, to: h_usage_following_by_late_layer_shift}
+  - {is: v_ground, from: d_road_region, to: h_usage_following_by_late_layer_shift}
+  - {is: v_refer, from: h_late_layer_shift_by_model, to: {is: v_depend, from: redefinition_following, to: [hidden_state, sense_difference_vector, layer_choice, model]}}
+  - {is: v_check, from: b_late_layer_shift_by_model, to: h_late_layer_shift_by_model}
+  - {is: v_ground, from: d_road_region, to: h_late_layer_shift_by_model}
+  - {is: v_refer, from: h_late_layer_shift_by_usage, to: {is: v_depend, from: redefinition_following, to: [hidden_state, sense_difference_vector, layer_choice, question_format]}}
+  - {is: v_check, from: b_late_layer_shift_by_usage, to: h_late_layer_shift_by_usage}
+  - {is: v_ground, from: d_road_region, to: h_late_layer_shift_by_usage}
   - {is: v_check, from: b_region_choice_by_model, to: h_region_choice_by_model}
   - {is: v_ground, from: d_road_region, to: h_region_choice_by_model}
+  - {is: v_refer, from: h_usage_following_by_sense_shift, to: {is: v_depend, from: redefinition_following, to: [hidden_state, sense_difference_vector]}}
+  - {is: v_check, from: b_usage_following_by_sense_shift, to: h_usage_following_by_sense_shift}
+  - {is: v_check, from: b_usage_following_by_sense_shift_preceding, to: h_usage_following_by_sense_shift}
+  - {is: v_ground, from: d_road_region, to: h_usage_following_by_sense_shift}
   - {is: v_depend, from: d_road_region, to: lang.d_cscl_display_derived}
   - {is: v_refer, from: d_road_checker, to: {is: v_depend, from: formalization_accuracy, to: lang.type_checker}}
   - {is: v_ground, from: d_road_checker, to: h_writing_depends_checker}
@@ -18005,6 +18991,8 @@ facts:
   - {is: v_ground, from: d_road_japanese, to: h_identifier_read_with_display_and_prosody}
   - {is: v_refer, from: h_identifier_over_display_on_conflict, to: {is: v_raise, from: syntax.identifier, to: cross_usage_consistency}}
   - {is: v_check, from: b_identifier_over_display_on_conflict, to: h_identifier_over_display_on_conflict}
+  - {is: v_check, from: b_identifier_raises_consistency_more_concepts, to: h_identifier_over_display_on_conflict}
+  - {is: v_check, from: b_identifier_over_display_more_redefinitions, to: h_identifier_over_display_on_conflict}
   - {is: v_ground, from: d_road_japanese, to: h_identifier_over_display_on_conflict}
   - {is: v_check, from: b_ja_text_needs_prosody, to: h_ja_text_needs_prosody}
   - {is: v_refer, from: h_ja_text_needs_naturalness, to: {is: v_depend, from: lang.ja_text, to: naturalness}}
@@ -18254,6 +19242,8 @@ facts:
   - {is: v_refer, from: h_example_raises_redefinition_following, to: {is: v_raise, from: application_example, to: redefinition_following}}
   - {is: v_check, from: b_example_raises_redefinition_following, to: h_example_raises_redefinition_following}
   - {is: v_ground, from: d_road_checker, to: h_example_raises_redefinition_following}
+  - {is: v_contradict, from: o_e60_15b_pos_not_above_neg, to: h_example_raises_redefinition_following}
+  - {is: v_contradict, from: o_e60_4b_pos_not_above_neg, to: h_example_raises_redefinition_following}
   - {is: v_refer, from: h_state_by_genus_display, to: {is: v_depend, from: hidden_state, to: [syntax.extends, syntax.display]}}
   - {is: v_check, from: b_state_by_genus_display, to: h_state_by_genus_display}
   - {is: v_ground, from: d_road_region, to: h_state_by_genus_display}
@@ -18451,6 +19441,14 @@ facts:
   - {is: v_contradict, from: o_rps_acc_p_m1, to: h_region_place_split}
   - {is: v_contradict, from: o_rps_acc_p_m2, to: h_region_place_split}
   - {is: v_refer, from: o_rar_n_t, to: {is: v_level, from: geo_region_place_across_readouts.n_T.mean_value, to: 53.0}}
+  - {is: v_refer, from: o_rsf_k_n1, to: {is: v_level, from: geo_region_place_by_state_fields.K_n1.mean_value, to: 10.0}}
+  - {is: v_refer, from: o_rsf_k_auc, to: {is: v_level, from: geo_region_place_by_state_fields.K_auc.mean_value, to: 0.3937908496732026}}
+  - {is: v_refer, from: o_rsf_k_p, to: {is: v_level, from: geo_region_place_by_state_fields.K_perm_p.mean_value, to: 0.2613}}
+  - {is: v_refer, from: o_rsf_j_auc, to: {is: v_level, from: geo_region_place_by_state_fields.J_auc.mean_value, to: 0.32189542483660133}}
+  - {is: v_refer, from: o_rsf_j_dev, to: {is: v_level, from: geo_region_place_by_state_fields.J_dev.mean_value, to: 0.17810457516339867}}
+  - {is: v_refer, from: o_rsf_j_p, to: {is: v_level, from: geo_region_place_by_state_fields.J_perm_p.mean_value, to: 0.0412}}
+  - {is: v_support, from: o_rsf_j_auc, to: h_region_place_by_state_fields}
+  - {is: v_contradict, from: o_rsf_k_p, to: h_region_place_by_state_fields}
   - {is: v_refer, from: o_rar_n_c, to: {is: v_level, from: geo_region_place_across_readouts.n_C.mean_value, to: 35.0}}
   - {is: v_refer, from: o_rar_agree_t, to: {is: v_level, from: geo_region_place_across_readouts.agree_T.mean_value, to: 0.660377358490566}}
   - {is: v_refer, from: o_rar_p, to: {is: v_level, from: geo_region_place_across_readouts.perm_p.mean_value, to: 0.0}}
@@ -18471,6 +19469,27 @@ facts:
   - {is: v_refer, from: o_rgz_dev, to: {is: v_level, from: geo_region_place_by_genus_size.dev.mean_value, to: 0.02941176470588236}}
   - {is: v_refer, from: o_rgz_p, to: {is: v_level, from: geo_region_place_by_genus_size.perm_p.mean_value, to: 0.4814}}
   - {is: v_contradict, from: o_rgz_dev, to: h_region_place_by_genus_size}
+  - {is: v_refer, from: o_rqf_pre_m1, to: {is: v_level, from: geo_readout_by_question_format.pre_M1.mean_value, to: 0.8345498783454988}}
+  - {is: v_refer, from: o_rqf_m_mean_m1, to: {is: v_level, from: geo_readout_by_question_format.m_mean_M1.mean_value, to: 0.40090187347138306}}
+  - {is: v_refer, from: o_rqf_sib_win_m1, to: {is: v_level, from: geo_readout_by_question_format.sib_win_M1.mean_value, to: 0.5170316301703163}}
+  - {is: v_refer, from: o_rqf_auc_word_m1, to: {is: v_level, from: geo_readout_by_question_format.auc_word_M1.mean_value, to: 0.4471963221963222}}
+  - {is: v_refer, from: o_rqf_auc_stable_word_m1, to: {is: v_level, from: geo_readout_by_question_format.auc_stable_word_M1.mean_value, to: 0.34978070175438597}}
+  - {is: v_refer, from: o_rqf_auc_genus_m1, to: {is: v_level, from: geo_readout_by_question_format.auc_genus_M1.mean_value, to: 0.553584135869823}}
+  - {is: v_refer, from: o_rqf_auc_stable_genus_m1, to: {is: v_level, from: geo_readout_by_question_format.auc_stable_genus_M1.mean_value, to: 0.5926027397260274}}
+  - {is: v_refer, from: o_rqf_auc_neighbors_m1, to: {is: v_level, from: geo_readout_by_question_format.auc_neighbors_M1.mean_value, to: 0.47709090909090907}}
+  - {is: v_refer, from: o_rqf_auc_stable_neighbors_m1, to: {is: v_level, from: geo_readout_by_question_format.auc_stable_neighbors_M1.mean_value, to: 0.5332535885167464}}
+  - {is: v_refer, from: o_rqf_pre_m2, to: {is: v_level, from: geo_readout_by_question_format.pre_M2.mean_value, to: 0.8126520681265207}}
+  - {is: v_refer, from: o_rqf_m_mean_m2, to: {is: v_level, from: geo_readout_by_question_format.m_mean_M2.mean_value, to: 0.21534761558048918}}
+  - {is: v_refer, from: o_rqf_sib_win_m2, to: {is: v_level, from: geo_readout_by_question_format.sib_win_M2.mean_value, to: 0.510036496350365}}
+  - {is: v_refer, from: o_rqf_auc_word_m2, to: {is: v_level, from: geo_readout_by_question_format.auc_word_M2.mean_value, to: 0.3816823202788115}}
+  - {is: v_refer, from: o_rqf_auc_stable_word_m2, to: {is: v_level, from: geo_readout_by_question_format.auc_stable_word_M2.mean_value, to: 0.3586436170212766}}
+  - {is: v_refer, from: o_rqf_auc_genus_m2, to: {is: v_level, from: geo_readout_by_question_format.auc_genus_M2.mean_value, to: 0.5160215266120273}}
+  - {is: v_refer, from: o_rqf_auc_stable_genus_m2, to: {is: v_level, from: geo_readout_by_question_format.auc_stable_genus_M2.mean_value, to: 0.5383597883597884}}
+  - {is: v_refer, from: o_rqf_auc_neighbors_m2, to: {is: v_level, from: geo_readout_by_question_format.auc_neighbors_M2.mean_value, to: 0.46353910477127397}}
+  - {is: v_refer, from: o_rqf_auc_stable_neighbors_m2, to: {is: v_level, from: geo_readout_by_question_format.auc_stable_neighbors_M2.mean_value, to: 0.5324235692372792}}
+  - {is: v_refer, from: o_rqf_n_usable, to: {is: v_level, from: geo_readout_by_question_format.n_usable.mean_value, to: 2.0}}
+  - {is: v_support, from: o_rqf_pre_m1, to: h_readout_by_question_format}
+  - {is: v_contradict, from: o_rqf_auc_genus_m1, to: h_readout_by_question_format}
   - {is: v_refer, from: o_rsh_pre_m1, to: {is: v_level, from: geo_readout_by_shared_inference.pre_M1.mean_value, to: 0.6715328467153284}}
   - {is: v_refer, from: o_rsh_m_mean_m1, to: {is: v_level, from: geo_readout_by_shared_inference.m_mean_M1.mean_value, to: -0.6631921932848811}}
   - {is: v_refer, from: o_rsh_e2_sib_mean_m1, to: {is: v_level, from: geo_readout_by_shared_inference.e2_sib_mean_M1.mean_value, to: 1.4070931467030279}}
@@ -18518,6 +19537,82 @@ facts:
   - {is: v_contradict, from: o_idp_b_m1, to: h_identifier_read_with_display_and_prosody}
   - {is: v_contradict, from: o_idp_a_m2, to: h_identifier_read_with_display_and_prosody}
   - {is: v_contradict, from: o_idp_b_m2, to: h_identifier_read_with_display_and_prosody}
+  - {is: v_refer, from: o_iod_joint_g2c_disp_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_disp_M1.mean_value, to: 0.4583333333333333}}
+  - {is: v_refer, from: o_iod_joint_g2c_id1_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_id1_M1.mean_value, to: 0.5}}
+  - {is: v_refer, from: o_iod_joint_g2c_id2_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_id2_M1.mean_value, to: 0.5}}
+  - {is: v_refer, from: o_iod_joint_g2c_id3_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_id3_M1.mean_value, to: 0.5416666666666666}}
+  - {is: v_refer, from: o_iod_joint_g2k_disp_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_disp_M1.mean_value, to: 0.625}}
+  - {is: v_refer, from: o_iod_joint_g2k_id1_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_id1_M1.mean_value, to: 0.7083333333333334}}
+  - {is: v_refer, from: o_iod_joint_g2k_id2_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_id2_M1.mean_value, to: 0.75}}
+  - {is: v_refer, from: o_iod_joint_g2k_id3_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_id3_M1.mean_value, to: 0.7083333333333334}}
+  - {is: v_refer, from: o_iod_d_g2c_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.D_G2c_M1.mean_value, to: 0.05555555555555555}}
+  - {is: v_refer, from: o_iod_d_g2k_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.D_G2k_M1.mean_value, to: 0.09722222222222221}}
+  - {is: v_refer, from: o_iod_i_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.I_M1.mean_value, to: -0.04166666666666666}}
+  - {is: v_refer, from: o_iod_p_d_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.p_D_M1.mean_value, to: 0.3117688231176882}}
+  - {is: v_refer, from: o_iod_p_i_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.p_I_M1.mean_value, to: 0.6548345165483451}}
+  - {is: v_refer, from: o_iod_disp_minus_e58_m1, to: {is: v_level, from: e_identifier_over_display_on_conflict.disp_minus_e58_M1.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_iod_joint_g2c_disp_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_disp_M2.mean_value, to: 0.7083333333333334}}
+  - {is: v_refer, from: o_iod_joint_g2c_id1_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_id1_M2.mean_value, to: 0.7916666666666666}}
+  - {is: v_refer, from: o_iod_joint_g2c_id2_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_id2_M2.mean_value, to: 0.9166666666666666}}
+  - {is: v_refer, from: o_iod_joint_g2c_id3_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2c_id3_M2.mean_value, to: 0.8333333333333334}}
+  - {is: v_refer, from: o_iod_joint_g2k_disp_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_disp_M2.mean_value, to: 0.7916666666666666}}
+  - {is: v_refer, from: o_iod_joint_g2k_id1_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_id1_M2.mean_value, to: 0.8333333333333334}}
+  - {is: v_refer, from: o_iod_joint_g2k_id2_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_id2_M2.mean_value, to: 0.75}}
+  - {is: v_refer, from: o_iod_joint_g2k_id3_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.joint_G2k_id3_M2.mean_value, to: 0.875}}
+  - {is: v_refer, from: o_iod_d_g2c_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.D_G2c_M2.mean_value, to: 0.13888888888888887}}
+  - {is: v_refer, from: o_iod_d_g2k_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.D_G2k_M2.mean_value, to: 0.027777777777777773}}
+  - {is: v_refer, from: o_iod_i_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.I_M2.mean_value, to: 0.11111111111111109}}
+  - {is: v_refer, from: o_iod_p_d_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.p_D_M2.mean_value, to: 0.031196880311968805}}
+  - {is: v_refer, from: o_iod_p_i_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.p_I_M2.mean_value, to: 0.1361863813618638}}
+  - {is: v_refer, from: o_iod_disp_minus_e58_m2, to: {is: v_level, from: e_identifier_over_display_on_conflict.disp_minus_e58_M2.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_cab_acc_apply_disp, to: {is: v_level, from: e_claude_apply_bound.acc_apply_disp.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_acc_para_disp, to: {is: v_level, from: e_claude_apply_bound.acc_para_disp.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_acc_explain_disp, to: {is: v_level, from: e_claude_apply_bound.acc_explain_disp.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_joint3_disp, to: {is: v_level, from: e_claude_apply_bound.joint3_disp.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_acc_apply_id1, to: {is: v_level, from: e_claude_apply_bound.acc_apply_id1.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_acc_para_id1, to: {is: v_level, from: e_claude_apply_bound.acc_para_id1.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_acc_explain_id1, to: {is: v_level, from: e_claude_apply_bound.acc_explain_id1.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_joint3_id1, to: {is: v_level, from: e_claude_apply_bound.joint3_id1.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_d, to: {is: v_level, from: e_claude_apply_bound.D.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_cab_p_d, to: {is: v_level, from: e_claude_apply_bound.p_D.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_cab_invalid, to: {is: v_level, from: e_claude_apply_bound.invalid.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_cab_acc_apply_m1, to: {is: v_level, from: e_claude_apply_bound.acc_apply_M1.mean_value, to: 0.5833333333333334}}
+  - {is: v_refer, from: o_cab_joint3_m1, to: {is: v_level, from: e_claude_apply_bound.joint3_M1.mean_value, to: 0.4583333333333333}}
+  - {is: v_refer, from: o_cab_acc_apply_m2, to: {is: v_level, from: e_claude_apply_bound.acc_apply_M2.mean_value, to: 0.75}}
+  - {is: v_refer, from: o_cab_joint3_m2, to: {is: v_level, from: e_claude_apply_bound.joint3_M2.mean_value, to: 0.75}}
+  - {is: v_contradict, from: o_cab_acc_apply_disp, to: h_consistency_bound_by_apply_claude}
+  - {is: v_contradict, from: o_cab_joint3_disp, to: h_consistency_bound_by_apply_claude}
+  - {is: v_contradict, from: o_cab_d, to: h_identifier_over_display_claude}
+  - {is: v_contradict, from: o_cab_joint3_disp, to: h_identifier_over_display_claude}
+  - {is: v_refer, from: o_imc_joint_disp_m1, to: {is: v_level, from: e_identifier_more_concepts.joint_disp_M1.mean_value, to: 0.8888888888888888}}
+  - {is: v_refer, from: o_imc_joint_id1_m1, to: {is: v_level, from: e_identifier_more_concepts.joint_id1_M1.mean_value, to: 0.7777777777777778}}
+  - {is: v_refer, from: o_imc_joint_id2_m1, to: {is: v_level, from: e_identifier_more_concepts.joint_id2_M1.mean_value, to: 0.7777777777777778}}
+  - {is: v_refer, from: o_imc_joint_id3_m1, to: {is: v_level, from: e_identifier_more_concepts.joint_id3_M1.mean_value, to: 0.8148148148148148}}
+  - {is: v_refer, from: o_imc_d_m1, to: {is: v_level, from: e_identifier_more_concepts.D_M1.mean_value, to: -0.09876543209876544}}
+  - {is: v_refer, from: o_imc_p_d_m1, to: {is: v_level, from: e_identifier_more_concepts.p_D_M1.mean_value, to: 0.9917008299170083}}
+  - {is: v_refer, from: o_imc_d_g1_m1, to: {is: v_level, from: e_identifier_more_concepts.D_G1_M1.mean_value, to: -0.08771929824561404}}
+  - {is: v_refer, from: o_imc_d_g3_m1, to: {is: v_level, from: e_identifier_more_concepts.D_G3_M1.mean_value, to: -0.125}}
+  - {is: v_refer, from: o_imc_d_pool_m1, to: {is: v_level, from: e_identifier_more_concepts.D_pool_M1.mean_value, to: -0.02614379084967321}}
+  - {is: v_refer, from: o_imc_p_pool_m1, to: {is: v_level, from: e_identifier_more_concepts.p_pool_M1.mean_value, to: 0.7482251774822518}}
+  - {is: v_refer, from: o_imc_joint_disp_m2, to: {is: v_level, from: e_identifier_more_concepts.joint_disp_M2.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_imc_joint_id1_m2, to: {is: v_level, from: e_identifier_more_concepts.joint_id1_M2.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_imc_joint_id2_m2, to: {is: v_level, from: e_identifier_more_concepts.joint_id2_M2.mean_value, to: 0.9629629629629629}}
+  - {is: v_refer, from: o_imc_joint_id3_m2, to: {is: v_level, from: e_identifier_more_concepts.joint_id3_M2.mean_value, to: 0.8888888888888888}}
+  - {is: v_refer, from: o_imc_d_m2, to: {is: v_level, from: e_identifier_more_concepts.D_M2.mean_value, to: -0.04938271604938272}}
+  - {is: v_refer, from: o_imc_p_d_m2, to: {is: v_level, from: e_identifier_more_concepts.p_D_M2.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_imc_d_g1_m2, to: {is: v_level, from: e_identifier_more_concepts.D_G1_M2.mean_value, to: -0.07017543859649124}}
+  - {is: v_refer, from: o_imc_d_g3_m2, to: {is: v_level, from: e_identifier_more_concepts.D_G3_M2.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_imc_d_pool_m2, to: {is: v_level, from: e_identifier_more_concepts.D_pool_M2.mean_value, to: 0.039215686274509796}}
+  - {is: v_refer, from: o_imc_p_pool_m2, to: {is: v_level, from: e_identifier_more_concepts.p_pool_M2.mean_value, to: 0.19488051194880512}}
+  - {is: v_refer, from: o_imc_verdict_support, to: {is: v_level, from: e_identifier_more_concepts.verdict_support.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_imc_verdict_refute, to: {is: v_level, from: e_identifier_more_concepts.verdict_refute.mean_value, to: 1.0}}
+  - {is: v_contradict, from: o_imc_d_m1, to: h_identifier_over_display_on_conflict}
+  - {is: v_contradict, from: o_imc_d_m2, to: h_identifier_over_display_on_conflict}
+  - {is: v_support, from: o_iod_d_g2c_m2, to: h_identifier_over_display_on_conflict}
+  - {is: v_support, from: o_iod_p_d_m2, to: h_identifier_over_display_on_conflict}
+  - {is: v_support, from: o_iod_i_m2, to: h_identifier_over_display_on_conflict}
+  - {is: v_contradict, from: o_iod_p_d_m1, to: h_identifier_over_display_on_conflict}
+  - {is: v_contradict, from: o_iod_i_m1, to: h_identifier_over_display_on_conflict}
   - {is: v_refer, from: o_rsp_n_r, to: {is: v_level, from: geo_region_place_same_predicates.n_R.mean_value, to: 283.0}}
   - {is: v_refer, from: o_rsp_n_s_r, to: {is: v_level, from: geo_region_place_same_predicates.n_S_R.mean_value, to: 24.0}}
   - {is: v_refer, from: o_rsp_n_partial_c, to: {is: v_level, from: geo_region_place_same_predicates.n_partial_C.mean_value, to: 8.0}}
@@ -18526,6 +19621,25 @@ facts:
   - {is: v_refer, from: o_rsp_gap, to: {is: v_level, from: geo_region_place_same_predicates.gap.mean_value, to: -0.08944658944658945}}
   - {is: v_refer, from: o_rsp_p, to: {is: v_level, from: geo_region_place_same_predicates.perm_p.mean_value, to: 0.9206}}
   - {is: v_contradict, from: o_rsp_chain_s, to: h_region_place_same_predicates}
+  - {is: v_refer, from: o_rae_pre_m1, to: {is: v_level, from: geo_readout_by_answer_effect.pre_M1.mean_value, to: 0.3588807785888078}}
+  - {is: v_refer, from: o_rae_m_mean_m1, to: {is: v_level, from: geo_readout_by_answer_effect.m_mean_M1.mean_value, to: 0.03676716896304249}}
+  - {is: v_refer, from: o_rae_auc_word_m1, to: {is: v_level, from: geo_readout_by_answer_effect.auc_word_M1.mean_value, to: 0.5767288267288267}}
+  - {is: v_refer, from: o_rae_auc_stable_word_m1, to: {is: v_level, from: geo_readout_by_answer_effect.auc_stable_word_M1.mean_value, to: 0.6191520467836257}}
+  - {is: v_refer, from: o_rae_auc_genus_m1, to: {is: v_level, from: geo_readout_by_answer_effect.auc_genus_M1.mean_value, to: 0.6751031832629631}}
+  - {is: v_refer, from: o_rae_auc_stable_genus_m1, to: {is: v_level, from: geo_readout_by_answer_effect.auc_stable_genus_M1.mean_value, to: 0.7317260273972602}}
+  - {is: v_refer, from: o_rae_auc_neighbors_m1, to: {is: v_level, from: geo_readout_by_answer_effect.auc_neighbors_M1.mean_value, to: 0.6458181818181818}}
+  - {is: v_refer, from: o_rae_auc_stable_neighbors_m1, to: {is: v_level, from: geo_readout_by_answer_effect.auc_stable_neighbors_M1.mean_value, to: 0.7169059011164274}}
+  - {is: v_refer, from: o_rae_pre_m2, to: {is: v_level, from: geo_readout_by_answer_effect.pre_M2.mean_value, to: 0.5121654501216545}}
+  - {is: v_refer, from: o_rae_m_mean_m2, to: {is: v_level, from: geo_readout_by_answer_effect.m_mean_M2.mean_value, to: 0.018808926689073698}}
+  - {is: v_refer, from: o_rae_auc_word_m2, to: {is: v_level, from: geo_readout_by_answer_effect.auc_word_M2.mean_value, to: 0.5489544568491936}}
+  - {is: v_refer, from: o_rae_auc_stable_word_m2, to: {is: v_level, from: geo_readout_by_answer_effect.auc_stable_word_M2.mean_value, to: 0.5762632978723404}}
+  - {is: v_refer, from: o_rae_auc_genus_m2, to: {is: v_level, from: geo_readout_by_answer_effect.auc_genus_M2.mean_value, to: 0.6500567789078701}}
+  - {is: v_refer, from: o_rae_auc_stable_genus_m2, to: {is: v_level, from: geo_readout_by_answer_effect.auc_stable_genus_M2.mean_value, to: 0.7399591149591149}}
+  - {is: v_refer, from: o_rae_auc_neighbors_m2, to: {is: v_level, from: geo_readout_by_answer_effect.auc_neighbors_M2.mean_value, to: 0.6604156419085095}}
+  - {is: v_refer, from: o_rae_auc_stable_neighbors_m2, to: {is: v_level, from: geo_readout_by_answer_effect.auc_stable_neighbors_M2.mean_value, to: 0.7281286364117211}}
+  - {is: v_refer, from: o_rae_n_usable, to: {is: v_level, from: geo_readout_by_answer_effect.n_usable.mean_value, to: 0.0}}
+  - {is: v_contradict, from: o_rae_pre_m1, to: h_readout_by_answer_effect}
+  - {is: v_support, from: o_rae_auc_neighbors_m2, to: h_readout_by_answer_effect}
   - {is: v_refer, from: o_rpx_n_p_d, to: {is: v_level, from: geo_region_place_by_partial_overlap.n_P_D.mean_value, to: 50.0}}
   - {is: v_refer, from: o_rpx_state_p, to: {is: v_level, from: geo_region_place_by_partial_overlap.state_P.mean_value, to: 0.98}}
   - {is: v_refer, from: o_rpx_state_q, to: {is: v_level, from: geo_region_place_by_partial_overlap.state_Q.mean_value, to: 0.6046511627906976}}
@@ -19006,6 +20120,11 @@ facts:
   - {is: v_refer, from: o_e44_decoy_edges, to: {is: v_level, from: e44.decoy_edges.accuracy, to: 0.2083333}}
   - {is: v_refer, from: o_e44_control_edges, to: {is: v_level, from: e44.control_edges.accuracy, to: 0.2916667}}
   - {is: v_refer, from: o_e44_decoy_closure_below_support, to: {is: v_come_before, from: e44.decoy_closure.accuracy, to: 0.75}}
+  - {is: v_refer, from: o_e44b_decoy, to: {is: v_level, from: e44b_verdict_by_checker_more.acc_decoy.mean_value, to: 0.20833333333333334}}
+  - {is: v_refer, from: o_e44b_decoy_closure, to: {is: v_level, from: e44b_verdict_by_checker_more.acc_decoy_closure.mean_value, to: 0.4270833333333333}}
+  - {is: v_refer, from: o_e44b_gain, to: {is: v_level, from: e44b_verdict_by_checker_more.acc_gain.mean_value, to: 0.21874999999999997}}
+  - {is: v_refer, from: o_e44b_sign_p, to: {is: v_level, from: e44b_verdict_by_checker_more.sign_p.mean_value, to: 1.0372054571978036e-11}}
+  - {is: v_contradict, from: o_e44b_decoy_closure, to: h_verdict_by_checker}
   - {is: v_refer, from: o_e54b_q15_d_true, to: {is: v_level, from: e54b_q15.d_true.mean_value, to: 0.0625}}
   - {is: v_refer, from: o_e54b_q15_d_fake, to: {is: v_level, from: e54b_q15.d_fake.mean_value, to: -0.03125}}
   - {is: v_contradict, from: o_e54b_q15_d_true, to: h_pair_by_checker_output}
@@ -20050,6 +21169,18 @@ facts:
   - {is: v_refer, from: h_consistency_bound_by_apply, to: {is: ontology.v_rely, from: cross_usage_consistency, to: usage_apply}}
   - {is: v_check, from: b_consistency_bound_by_apply, to: h_consistency_bound_by_apply}
   - {is: v_ground, from: d_metric, to: h_consistency_bound_by_apply}
+  - {is: v_refer, from: h_consistency_bound_by_apply_claude, to: {is: ontology.v_rely, from: cross_usage_consistency, to: usage_apply}}
+  - {is: v_scope, from: model_claude, to: h_consistency_bound_by_apply_claude}
+  - {is: v_check, from: b_consistency_bound_by_apply_claude, to: h_consistency_bound_by_apply_claude}
+  - {is: v_ground, from: d_metric, to: h_consistency_bound_by_apply_claude}
+  - {is: v_refer, from: h_identifier_over_display_claude, to: {is: v_raise, from: syntax.identifier, to: cross_usage_consistency}}
+  - {is: v_scope, from: model_claude, to: h_identifier_over_display_claude}
+  - {is: v_check, from: b_identifier_over_display_claude, to: h_identifier_over_display_claude}
+  - {is: v_ground, from: d_road_japanese, to: h_identifier_over_display_claude}
+  - {is: v_refer, from: h_chain_length_lowers_following_claude, to: {is: v_lower, from: chain_length, to: redefinition_following}}
+  - {is: v_scope, from: model_claude, to: h_chain_length_lowers_following_claude}
+  - {is: v_check, from: b_chain_length_lowers_following_claude, to: h_chain_length_lowers_following_claude}
+  - {is: v_ground, from: d_metric, to: h_chain_length_lowers_following_claude}
   - {is: v_refer, from: h_consistency_bound_by_explain, to: {is: ontology.v_rely, from: cross_usage_consistency, to: usage_explain}}
   - {is: v_scope, from: model_15b, to: h_consistency_bound_by_explain}
   - {is: v_check, from: b_consistency_bound_by_explain, to: h_consistency_bound_by_explain}
@@ -20072,6 +21203,9 @@ facts:
   - {is: v_refer, from: h_harness_raises_formalization, to: {is: v_raise, from: checker_feedback_injection, to: formalization_accuracy}}
   - {is: v_check, from: b_harness_raises_formalization, to: h_harness_raises_formalization}
   - {is: v_ground, from: d_road_checker, to: h_harness_raises_formalization}
+  - {is: v_refer, from: h_option_raises_formalization, to: {is: v_raise, from: option_injection, to: formalization_accuracy}}
+  - {is: v_check, from: b_option_raises_formalization, to: h_option_raises_formalization}
+  - {is: v_ground, from: d_road_checker, to: h_option_raises_formalization}
   - {is: v_refer, from: h_display_free_region_by_formal_teaching, to: {is: v_immune, from: midpoint_membership, to: syntax.display}}
   - {is: v_scope, from: formal_taught_model, to: h_display_free_region_by_formal_teaching}
   - {is: v_check, from: b_display_free_region_by_formal_teaching, to: h_display_free_region_by_formal_teaching}
@@ -20646,6 +21780,45 @@ facts:
   - {is: v_refer, from: o_e68_15b_L8_region_above_line, to: {is: v_come_after, from: e68.8.mean_region.mean_value, to: 0.4}}
   - {is: v_refer, from: o_e68_15b_L8_diff_below_line, to: {is: v_come_before, from: e68.8.diff.mean_value, to: 0.05}}
   - {is: v_contradict, from: o_e68_15b_L8_diff_below_line, to: h_ambiguity_is_region_choice}
+  - {is: v_file_of, from: e72_Qwen2.5-1.5B-Instruct.json, to: e72}
+  - {is: v_rows_of, from: [layers], to: e72}
+  - {is: v_axis_of, from: e72_layer, to: e72}
+  - {is: v_keys_of, from: '#', to: e72_layer}
+  - {is: v_value_of, from: e72_layer_L8, to: e72_layer}
+  - {is: v_spell, from: e72_layer_L8, to: ['8']}
+  - {is: v_value_of, from: e72_layer_L14, to: e72_layer}
+  - {is: v_spell, from: e72_layer_L14, to: ['14']}
+  - {is: v_value_of, from: e72_layer_L20, to: e72_layer}
+  - {is: v_spell, from: e72_layer_L20, to: ['20']}
+  - {is: v_axis_of, from: e72_stat, to: e72}
+  - {is: v_value_of, from: e72_stat_auc, to: e72_stat}
+  - {is: v_value_of, from: e72_stat_perm_p, to: e72_stat}
+  - {is: v_value_of, from: e72_stat_auc_specific, to: e72_stat}
+  - {is: v_value_of, from: e72_stat_spearman_concept, to: e72_stat}
+  - {is: v_value_of, from: e72_stat_mean_score, to: e72_stat}
+  - {is: v_entry_of, from: '{stat}', to: e72}
+  - {is: v_metric_of, from: e72, to: mean_value}
+  - {is: v_refer, from: o_e72_15b_L8_auc, to: {is: v_level, from: e72.8.auc.mean_value, to: 0.4955570745044429}}
+  - {is: v_refer, from: o_e72_15b_L8_perm_p, to: {is: v_level, from: e72.8.perm_p.mean_value, to: 0.4593}}
+  - {is: v_refer, from: o_e72_15b_L8_auc_specific, to: {is: v_level, from: e72.8.auc_specific.mean_value, to: 0.4969241285030759}}
+  - {is: v_refer, from: o_e72_15b_L8_spearman_concept, to: {is: v_level, from: e72.8.spearman_concept.mean_value, to: 0.20351339081443437}}
+  - {is: v_refer, from: o_e72_15b_L8_mean_score, to: {is: v_level, from: e72.8.mean_score.mean_value, to: 0.009582336163778868}}
+  - {is: v_refer, from: o_e72_15b_L14_auc, to: {is: v_level, from: e72.14.auc.mean_value, to: 0.48462064251537934}}
+  - {is: v_refer, from: o_e72_15b_L14_perm_p, to: {is: v_level, from: e72.14.perm_p.mean_value, to: 0.7718}}
+  - {is: v_refer, from: o_e72_15b_L14_auc_specific, to: {is: v_level, from: e72.14.auc_specific.mean_value, to: 0.49213943950786054}}
+  - {is: v_refer, from: o_e72_15b_L14_spearman_concept, to: {is: v_level, from: e72.14.spearman_concept.mean_value, to: 0.008579018816533534}}
+  - {is: v_refer, from: o_e72_15b_L14_mean_score, to: {is: v_level, from: e72.14.mean_score.mean_value, to: 0.003696103051576453}}
+  - {is: v_refer, from: o_e72_15b_L20_auc, to: {is: v_level, from: e72.20.auc.mean_value, to: 0.7088174982911825}}
+  - {is: v_refer, from: o_e72_15b_L20_perm_p, to: {is: v_level, from: e72.20.perm_p.mean_value, to: 0.0145}}
+  - {is: v_refer, from: o_e72_15b_L20_auc_specific, to: {is: v_level, from: e72.20.auc_specific.mean_value, to: 0.7101845522898155}}
+  - {is: v_refer, from: o_e72_15b_L20_spearman_concept, to: {is: v_level, from: e72.20.spearman_concept.mean_value, to: 0.07959423013117223}}
+  - {is: v_refer, from: o_e72_15b_L20_mean_score, to: {is: v_level, from: e72.20.mean_score.mean_value, to: 0.014424666531946665}}
+  - {is: v_refer, from: o_e72_15b_L20_auc_above_support_line, to: {is: v_come_after, from: e72.20.auc.mean_value, to: 0.65}}
+  - {is: v_refer, from: o_e72_15b_L20_perm_p_below_line, to: {is: v_come_before, from: e72.20.perm_p.mean_value, to: 0.05}}
+  - {is: v_refer, from: o_e72_15b_L8_auc_below_refute_line, to: {is: v_come_before, from: e72.8.auc.mean_value, to: 0.55}}
+  - {is: v_support, from: o_e72_15b_L20_auc_above_support_line, to: h_usage_following_by_late_layer_shift}
+  - {is: v_support, from: o_e72_15b_L20_perm_p_below_line, to: h_usage_following_by_late_layer_shift}
+  - {is: v_support, from: o_e72_15b_L8_auc_below_refute_line, to: h_usage_following_by_late_layer_shift}
   - {is: v_file_of, from: e68_Qwen3-4B.json, to: e68_4b}
   - {is: v_rows_of, from: [layers], to: e68_4b}
   - {is: v_axis_of, from: e68_4b_layer, to: e68_4b}
@@ -20742,6 +21915,109 @@ facts:
   - {is: v_refer, from: o_e69_4b_L20_perm_p, to: {is: v_level, from: e69_4b.20.perm_p.mean_value, to: 0.1954}}
   - {is: v_refer, from: o_e69_4b_L20_spearman_usage, to: {is: v_level, from: e69_4b.20.spearman_usage.mean_value, to: 0.25055683341385987}}
   - {is: v_refer, from: o_e69_4b_L20_shift_from_e68, to: {is: v_level, from: e69_4b.20.shift_from_e68.mean_value, to: 0.034722222222222154}}
+  - {is: v_file_of, from: e70_Qwen2.5-1.5B-Instruct.json, to: e70}
+  - {is: v_rows_of, from: [layers], to: e70}
+  - {is: v_axis_of, from: e70_layer, to: e70}
+  - {is: v_keys_of, from: '#', to: e70_layer}
+  - {is: v_value_of, from: e70_layer_L8, to: e70_layer}
+  - {is: v_spell, from: e70_layer_L8, to: ['8']}
+  - {is: v_value_of, from: e70_layer_L14, to: e70_layer}
+  - {is: v_spell, from: e70_layer_L14, to: ['14']}
+  - {is: v_value_of, from: e70_layer_L20, to: e70_layer}
+  - {is: v_spell, from: e70_layer_L20, to: ['20']}
+  - {is: v_axis_of, from: e70_stat, to: e70}
+  - {is: v_value_of, from: e70_stat_auc, to: e70_stat}
+  - {is: v_value_of, from: e70_stat_perm_p, to: e70_stat}
+  - {is: v_value_of, from: e70_stat_auc_specific, to: e70_stat}
+  - {is: v_value_of, from: e70_stat_spearman_concept, to: e70_stat}
+  - {is: v_value_of, from: e70_stat_mean_score, to: e70_stat}
+  - {is: v_entry_of, from: '{stat}', to: e70}
+  - {is: v_metric_of, from: e70, to: mean_value}
+  - {is: v_refer, from: o_e70_15b_L8_auc, to: {is: v_level, from: e70.8.auc.mean_value, to: 0.61953125}}
+  - {is: v_refer, from: o_e70_15b_L8_perm_p, to: {is: v_level, from: e70.8.perm_p.mean_value, to: 0.0952}}
+  - {is: v_refer, from: o_e70_15b_L8_auc_specific, to: {is: v_level, from: e70.8.auc_specific.mean_value, to: 0.6234375}}
+  - {is: v_refer, from: o_e70_15b_L8_spearman_concept, to: {is: v_level, from: e70.8.spearman_concept.mean_value, to: 0.15568095304109925}}
+  - {is: v_refer, from: o_e70_15b_L8_mean_score, to: {is: v_level, from: e70.8.mean_score.mean_value, to: 0.011468759141280316}}
+  - {is: v_refer, from: o_e70_15b_L14_auc, to: {is: v_level, from: e70.14.auc.mean_value, to: 0.6078125}}
+  - {is: v_refer, from: o_e70_15b_L14_perm_p, to: {is: v_level, from: e70.14.perm_p.mean_value, to: 0.2623}}
+  - {is: v_refer, from: o_e70_15b_L14_auc_specific, to: {is: v_level, from: e70.14.auc_specific.mean_value, to: 0.6109375}}
+  - {is: v_refer, from: o_e70_15b_L14_spearman_concept, to: {is: v_level, from: e70.14.spearman_concept.mean_value, to: 0.07155522065243071}}
+  - {is: v_refer, from: o_e70_15b_L14_mean_score, to: {is: v_level, from: e70.14.mean_score.mean_value, to: 0.001623146371760716}}
+  - {is: v_refer, from: o_e70_15b_L20_auc, to: {is: v_level, from: e70.20.auc.mean_value, to: 0.6578125}}
+  - {is: v_refer, from: o_e70_15b_L20_perm_p, to: {is: v_level, from: e70.20.perm_p.mean_value, to: 0.169}}
+  - {is: v_refer, from: o_e70_15b_L20_auc_specific, to: {is: v_level, from: e70.20.auc_specific.mean_value, to: 0.66171875}}
+  - {is: v_refer, from: o_e70_15b_L20_spearman_concept, to: {is: v_level, from: e70.20.spearman_concept.mean_value, to: 0.12860600468612546}}
+  - {is: v_refer, from: o_e70_15b_L20_mean_score, to: {is: v_level, from: e70.20.mean_score.mean_value, to: 0.021629049001300398}}
+  - {is: v_refer, from: o_e70_15b_L8_auc_above_refute_line, to: {is: v_come_after, from: e70.8.auc.mean_value, to: 0.55}}
+  - {is: v_refer, from: o_e70_15b_L8_auc_below_support_line, to: {is: v_come_before, from: e70.8.auc.mean_value, to: 0.65}}
+  - {is: v_file_of, from: e70_Qwen3-4B.json, to: e70_4b}
+  - {is: v_rows_of, from: [layers], to: e70_4b}
+  - {is: v_axis_of, from: e70_4b_layer, to: e70_4b}
+  - {is: v_keys_of, from: '#', to: e70_4b_layer}
+  - {is: v_value_of, from: e70_4b_layer_L8, to: e70_4b_layer}
+  - {is: v_spell, from: e70_4b_layer_L8, to: ['8']}
+  - {is: v_value_of, from: e70_4b_layer_L14, to: e70_4b_layer}
+  - {is: v_spell, from: e70_4b_layer_L14, to: ['14']}
+  - {is: v_value_of, from: e70_4b_layer_L20, to: e70_4b_layer}
+  - {is: v_spell, from: e70_4b_layer_L20, to: ['20']}
+  - {is: v_axis_of, from: e70_4b_stat, to: e70_4b}
+  - {is: v_value_of, from: e70_4b_stat_auc, to: e70_4b_stat}
+  - {is: v_value_of, from: e70_4b_stat_perm_p, to: e70_4b_stat}
+  - {is: v_value_of, from: e70_4b_stat_auc_specific, to: e70_4b_stat}
+  - {is: v_value_of, from: e70_4b_stat_spearman_concept, to: e70_4b_stat}
+  - {is: v_value_of, from: e70_4b_stat_mean_score, to: e70_4b_stat}
+  - {is: v_entry_of, from: '{stat}', to: e70_4b}
+  - {is: v_metric_of, from: e70_4b, to: mean_value}
+  - {is: v_refer, from: o_e70_4b_L8_auc, to: {is: v_level, from: e70_4b.8.auc.mean_value, to: 0.7062600321027287}}
+  - {is: v_refer, from: o_e70_4b_L8_perm_p, to: {is: v_level, from: e70_4b.8.perm_p.mean_value, to: 0.0753}}
+  - {is: v_refer, from: o_e70_4b_L8_auc_specific, to: {is: v_level, from: e70_4b.8.auc_specific.mean_value, to: 0.7030497592295345}}
+  - {is: v_refer, from: o_e70_4b_L8_spearman_concept, to: {is: v_level, from: e70_4b.8.spearman_concept.mean_value, to: 0.4436372729604784}}
+  - {is: v_refer, from: o_e70_4b_L8_mean_score, to: {is: v_level, from: e70_4b.8.mean_score.mean_value, to: 0.007698811482744834}}
+  - {is: v_refer, from: o_e70_4b_L14_auc, to: {is: v_level, from: e70_4b.14.auc.mean_value, to: 0.6725521669341894}}
+  - {is: v_refer, from: o_e70_4b_L14_perm_p, to: {is: v_level, from: e70_4b.14.perm_p.mean_value, to: 0.0767}}
+  - {is: v_refer, from: o_e70_4b_L14_auc_specific, to: {is: v_level, from: e70_4b.14.auc_specific.mean_value, to: 0.6693418940609952}}
+  - {is: v_refer, from: o_e70_4b_L14_spearman_concept, to: {is: v_level, from: e70_4b.14.spearman_concept.mean_value, to: 0.36417985093770616}}
+  - {is: v_refer, from: o_e70_4b_L14_mean_score, to: {is: v_level, from: e70_4b.14.mean_score.mean_value, to: 0.016526178939481422}}
+  - {is: v_refer, from: o_e70_4b_L20_auc, to: {is: v_level, from: e70_4b.20.auc.mean_value, to: 0.4751203852327448}}
+  - {is: v_refer, from: o_e70_4b_L20_perm_p, to: {is: v_level, from: e70_4b.20.perm_p.mean_value, to: 0.7468}}
+  - {is: v_refer, from: o_e70_4b_L20_auc_specific, to: {is: v_level, from: e70_4b.20.auc_specific.mean_value, to: 0.47351524879614765}}
+  - {is: v_refer, from: o_e70_4b_L20_spearman_concept, to: {is: v_level, from: e70_4b.20.spearman_concept.mean_value, to: 0.006621451835231021}}
+  - {is: v_refer, from: o_e70_4b_L20_mean_score, to: {is: v_level, from: e70_4b.20.mean_score.mean_value, to: 0.024147852243913803}}
+  - {is: v_file_of, from: e71_Qwen2.5-1.5B-Instruct.json, to: e71}
+  - {is: v_rows_of, from: [layers], to: e71}
+  - {is: v_axis_of, from: e71_layer, to: e71}
+  - {is: v_keys_of, from: '#', to: e71_layer}
+  - {is: v_value_of, from: e71_layer_L8, to: e71_layer}
+  - {is: v_spell, from: e71_layer_L8, to: ['8']}
+  - {is: v_value_of, from: e71_layer_L14, to: e71_layer}
+  - {is: v_spell, from: e71_layer_L14, to: ['14']}
+  - {is: v_value_of, from: e71_layer_L20, to: e71_layer}
+  - {is: v_spell, from: e71_layer_L20, to: ['20']}
+  - {is: v_axis_of, from: e71_stat, to: e71}
+  - {is: v_value_of, from: e71_stat_auc, to: e71_stat}
+  - {is: v_value_of, from: e71_stat_perm_p, to: e71_stat}
+  - {is: v_value_of, from: e71_stat_auc_specific, to: e71_stat}
+  - {is: v_value_of, from: e71_stat_spearman_concept, to: e71_stat}
+  - {is: v_value_of, from: e71_stat_mean_score, to: e71_stat}
+  - {is: v_entry_of, from: '{stat}', to: e71}
+  - {is: v_metric_of, from: e71, to: mean_value}
+  - {is: v_refer, from: o_e71_15b_L8_auc, to: {is: v_level, from: e71.8.auc.mean_value, to: 0.48872180451127817}}
+  - {is: v_refer, from: o_e71_15b_L8_perm_p, to: {is: v_level, from: e71.8.perm_p.mean_value, to: 0.5295}}
+  - {is: v_refer, from: o_e71_15b_L8_auc_specific, to: {is: v_level, from: e71.8.auc_specific.mean_value, to: 0.4825700615174299}}
+  - {is: v_refer, from: o_e71_15b_L8_spearman_concept, to: {is: v_level, from: e71.8.spearman_concept.mean_value, to: 0.3422075283483932}}
+  - {is: v_refer, from: o_e71_15b_L8_mean_score, to: {is: v_level, from: e71.8.mean_score.mean_value, to: 0.012428262987668859}}
+  - {is: v_refer, from: o_e71_15b_L14_auc, to: {is: v_level, from: e71.14.auc.mean_value, to: 0.5222146274777854}}
+  - {is: v_refer, from: o_e71_15b_L14_perm_p, to: {is: v_level, from: e71.14.perm_p.mean_value, to: 0.5838}}
+  - {is: v_refer, from: o_e71_15b_L14_auc_specific, to: {is: v_level, from: e71.14.auc_specific.mean_value, to: 0.5153793574846206}}
+  - {is: v_refer, from: o_e71_15b_L14_spearman_concept, to: {is: v_level, from: e71.14.spearman_concept.mean_value, to: 0.20637306375327888}}
+  - {is: v_refer, from: o_e71_15b_L14_mean_score, to: {is: v_level, from: e71.14.mean_score.mean_value, to: 0.0029407076217466965}}
+  - {is: v_refer, from: o_e71_15b_L20_auc, to: {is: v_level, from: e71.20.auc.mean_value, to: 0.7170198222829802}}
+  - {is: v_refer, from: o_e71_15b_L20_perm_p, to: {is: v_level, from: e71.20.perm_p.mean_value, to: 0.0056}}
+  - {is: v_refer, from: o_e71_15b_L20_auc_specific, to: {is: v_level, from: e71.20.auc_specific.mean_value, to: 0.706766917293233}}
+  - {is: v_refer, from: o_e71_15b_L20_spearman_concept, to: {is: v_level, from: e71.20.spearman_concept.mean_value, to: 0.36556152401562336}}
+  - {is: v_refer, from: o_e71_15b_L20_mean_score, to: {is: v_level, from: e71.20.mean_score.mean_value, to: 0.011618059116396276}}
+  - {is: v_refer, from: o_e71_15b_L8_auc_below_refute_line, to: {is: v_come_before, from: e71.8.auc.mean_value, to: 0.55}}
+  - {is: v_contradict, from: o_e71_15b_L8_auc_below_refute_line, to: h_usage_following_by_sense_shift}
   - {is: v_file_of, from: e59_Qwen2.5-1.5B-Instruct.json, to: e59s_15b}
   - {is: v_rows_of, from: [summary], to: e59s_15b}
   - {is: v_axis_of, from: e59s_15b_cond, to: e59s_15b}

@@ -677,14 +677,16 @@ individuals:
   b_signature_holds_underivable: {is: exp.item_done}
   h_differentia_pairs_by_written_pairs: {is: exp.hyp_refuted}
   b_differentia_pairs_by_written_pairs: {is: exp.item_done}
-  h_layer_by_formula: {is: exp.hyp_untested}
-  b_layer_by_formula: {is: exp.item_queued}
+  h_layer_by_formula: {is: exp.hyp_refuted}
+  b_layer_by_formula: {is: exp.item_done}
   h_base_layer_by_use: {is: exp.hyp_supported}
   b_base_layer_by_use: {is: exp.item_done}
-  h_base_layer_in_checker: {is: exp.hyp_untested}
-  b_base_layer_in_checker: {is: exp.item_queued}
+  h_base_layer_in_checker: {is: exp.hyp_supported}
+  b_base_layer_in_checker: {is: exp.item_done}
   h_twins_flag_synonyms: {is: exp.hyp_untested}
   b_twins_flag_synonyms: {is: exp.item_queued}
+  h_ja_text_groups_by_above: {is: exp.hyp_untested}
+  b_ja_text_groups_by_above: {is: exp.item_queued}
   h_after_from_shared: {is: exp.hyp_untested}
   b_after_from_shared: {is: exp.item_queued}
   h_after_two_orders: {is: exp.hyp_supported}
@@ -923,6 +925,14 @@ individuals:
   o_sys_pwd_fix_other: {is: exp.observation}
   o_sys_pwd_fix_agree: {is: exp.observation}
   o_sys_pwd_fix_base_clean: {is: exp.observation}
+  o_lbf_unres: {is: exp.observation}
+  o_lbf_layered: {is: exp.observation}
+  o_lbf_lib_base: {is: exp.observation}
+  o_lbf_lib_unres: {is: exp.observation}
+  o_lbf_lib_main: {is: exp.observation}
+  o_lbf_lib_uses: {is: exp.observation}
+  o_lbf_lib_layered: {is: exp.observation}
+  o_lbf_lib_other: {is: exp.observation}
   o_blu_base_layered: {is: exp.observation}
   o_blu_moved_errors: {is: exp.observation}
   o_blu_moved_uses: {is: exp.observation}
@@ -937,6 +947,10 @@ individuals:
   o_dpw_sites_written: {is: exp.observation}
   o_blu_moved_other: {is: exp.observation}
   o_blu_rule_differs: {is: exp.observation}
+  o_blc_errors: {is: exp.observation}
+  o_blc_domain: {is: exp.observation}
+  o_blc_refer: {is: exp.observation}
+  o_blc_violations: {is: exp.observation}
   o_sys_csh_given: {is: exp.observation}
   o_sys_csh_unnamed: {is: exp.observation}
   o_sys_lgr_mixed_flagged: {is: exp.observation}
@@ -1286,6 +1300,9 @@ facts:
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_negation_formula}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_law_given_as_rule}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_named_mod_by_writer}
+  - {is: v_refer, from: h_ja_text_groups_by_above, to: {is: v_depend, from: ja_text, to: above_order}}
+  - {is: exp.v_check, from: b_ja_text_groups_by_above, to: h_ja_text_groups_by_above}
+  - {is: exp.v_ground, from: d_cscl_display_derived, to: h_ja_text_groups_by_above}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_named_mod_is_spelling}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_placement_in_laws}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_placement_without_domain}
@@ -2582,6 +2599,16 @@ facts:
   - {is: v_refer, from: h_layer_by_formula, to: {is: v_depend, from: syntax.base, to: syntax.domain}}
   - {is: exp.v_check, from: b_layer_by_formula, to: h_layer_by_formula}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_layer_by_formula}
+  - {is: v_refer, from: o_lbf_unres, to: {is: v_level, from: sys_layer_by_formula.n_unresolved.mean_value, to: 6.0}}
+  - {is: v_refer, from: o_lbf_layered, to: {is: v_level, from: sys_layer_by_formula.n_new_layered.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_lbf_lib_base, to: {is: v_level, from: sys_layer_by_formula_library.n_base.mean_value, to: 8.0}}
+  - {is: v_refer, from: o_lbf_lib_unres, to: {is: v_level, from: sys_layer_by_formula_library.n_unresolved.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_lbf_lib_main, to: {is: v_level, from: sys_layer_by_formula_library.n_base_domain_main.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_lbf_lib_uses, to: {is: v_level, from: sys_layer_by_formula_library.n_uses.mean_value, to: 101.0}}
+  - {is: v_refer, from: o_lbf_lib_layered, to: {is: v_level, from: sys_layer_by_formula_library.n_new_layered.mean_value, to: 1.0}}
+  - {is: v_refer, from: o_lbf_lib_other, to: {is: v_level, from: sys_layer_by_formula_library.n_new_other.mean_value, to: 0.0}}
+  - {is: exp.v_contradict, from: o_lbf_layered, to: h_layer_by_formula}
+  - {is: exp.v_contradict, from: o_lbf_lib_layered, to: h_layer_by_formula}
   - {is: v_refer, from: h_base_layer_by_use, to: {is: v_depend, from: syntax.base, to: [syntax.domain, syntax.use_word]}}
   - {is: exp.v_check, from: b_base_layer_by_use, to: h_base_layer_by_use}
   - {is: exp.v_ground, from: d_cscl_std_on_axiom, to: h_base_layer_by_use}
@@ -2592,6 +2619,11 @@ facts:
   - {is: v_refer, from: o_blu_moved_other, to: {is: v_level, from: sys_base_layer_by_use.moved_new_other.mean_value, to: 0.0}}
   - {is: v_refer, from: o_blu_rule_differs, to: {is: v_level, from: sys_base_layer_by_use.moved_rule_differs.mean_value, to: 7.0}}
   - {is: exp.v_support, from: o_blu_moved_layered, to: h_base_layer_by_use}
+  - {is: v_refer, from: o_blc_errors, to: {is: v_level, from: sys_base_layer_in_checker.n_errors.mean_value, to: 0.0}}
+  - {is: v_refer, from: o_blc_domain, to: {is: v_level, from: sys_base_layer_in_checker.n_base_domain.mean_value, to: 8.0}}
+  - {is: v_refer, from: o_blc_refer, to: {is: v_level, from: sys_base_layer_in_checker.n_base_refer.mean_value, to: 138.0}}
+  - {is: v_refer, from: o_blc_violations, to: {is: v_level, from: sys_base_layer_in_checker.n_base_violations.mean_value, to: 0.0}}
+  - {is: exp.v_support, from: o_blc_errors, to: h_base_layer_in_checker}
   - {is: v_refer, from: o_dpw_holders, to: {is: v_level, from: sys_differentia_pairs_written.n_holders.mean_value, to: 63.0}}
   - {is: v_refer, from: o_dpw_single, to: {is: v_level, from: sys_differentia_pairs_written.n_single_sites.mean_value, to: 1.0}}
   - {is: v_refer, from: o_dpw_joint, to: {is: v_level, from: sys_differentia_pairs_written.n_joint_sites.mean_value, to: 411.0}}
