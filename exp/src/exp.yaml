@@ -3451,6 +3451,18 @@ individuals:
   sys_error_kind_is_law_now_m_n_rejected: {is: axis_value, val: {text: n_rejected}}
   sys_error_kind_is_law_now_m_n_crashed: {is: axis_value, val: {text: n_crashed}}
   sys_error_kind_is_law_now_m_attributable_rate: {is: axis_value, val: {text: attributable_rate}}
+  sys_reference_checks_as_law: {is: measurement_family}
+  sys_reference_checks_as_law_c: {is: family_axis, val: {text: c}}
+  sys_reference_checks_as_law_c_summary: {is: axis_value, val: {text: summary}}
+  sys_reference_checks_as_law_m: {is: family_axis, val: {text: m}}
+  sys_reference_checks_as_law_m_n_units: {is: axis_value, val: {text: n_units}}
+  sys_reference_checks_as_law_m_n_covered: {is: axis_value, val: {text: n_covered}}
+  sys_reference_checks_as_law_m_coverage: {is: axis_value, val: {text: coverage}}
+  sys_reference_checks_as_law_m_n_over: {is: axis_value, val: {text: n_over}}
+  sys_reference_checks_as_law_m_base_new: {is: axis_value, val: {text: base_new}}
+  sys_reference_checks_as_law_m_n_verb_covered: {is: axis_value, val: {text: n_verb_covered}}
+  sys_reference_checks_as_law_m_n_parent_covered: {is: axis_value, val: {text: n_parent_covered}}
+  sys_reference_checks_as_law_m_n_other_covered: {is: axis_value, val: {text: n_other_covered}}
   sys_check_free_of_dictionary: {is: measurement_family}
   sys_check_free_of_dictionary_c: {is: family_axis, val: {text: c}}
   sys_check_free_of_dictionary_c_summary: {is: axis_value, val: {text: summary}}
@@ -7039,6 +7051,14 @@ individuals:
   o_ekn_attributable: {is: observation}
   o_ekn_unnamed: {is: observation}
   o_ekn_rate: {is: observation}
+  o_rcl_units: {is: observation}
+  o_rcl_covered: {is: observation}
+  o_rcl_over: {is: observation}
+  o_rcl_base_new: {is: observation}
+  o_rcl_verb_covered: {is: observation}
+  o_rcl_parent_covered: {is: observation}
+  o_rcl_other_covered: {is: observation}
+  o_rcl_coverage: {is: observation}
   o_cfd_base: {is: observation}
   o_cfd_no_display: {is: observation}
   o_cfd_opaque: {is: observation}
@@ -16380,6 +16400,30 @@ facts:
   - {is: v_spell, from: sys_error_kind_is_law_now_m_attributable_rate, to: attributable_rate}
   - {is: v_entry_of, from: '{m}', to: sys_error_kind_is_law_now}
   - {is: v_metric_of, from: sys_error_kind_is_law_now, to: mean_value}
+  - {is: v_file_of, from: sys_reference_checks_as_law.json, to: sys_reference_checks_as_law}
+  - {is: v_axis_of, from: sys_reference_checks_as_law_c, to: sys_reference_checks_as_law}
+  - {is: v_keys_of, from: '#', to: sys_reference_checks_as_law_c}
+  - {is: v_value_of, from: sys_reference_checks_as_law_c_summary, to: sys_reference_checks_as_law_c}
+  - {is: v_spell, from: sys_reference_checks_as_law_c_summary, to: ['summary']}
+  - {is: v_axis_of, from: sys_reference_checks_as_law_m, to: sys_reference_checks_as_law}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_n_units, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_n_units, to: n_units}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_n_covered, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_n_covered, to: n_covered}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_coverage, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_coverage, to: coverage}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_n_over, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_n_over, to: n_over}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_base_new, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_base_new, to: base_new}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_n_verb_covered, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_n_verb_covered, to: n_verb_covered}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_n_parent_covered, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_n_parent_covered, to: n_parent_covered}
+  - {is: v_value_of, from: sys_reference_checks_as_law_m_n_other_covered, to: sys_reference_checks_as_law_m}
+  - {is: v_spell, from: sys_reference_checks_as_law_m_n_other_covered, to: n_other_covered}
+  - {is: v_entry_of, from: '{m}', to: sys_reference_checks_as_law}
+  - {is: v_metric_of, from: sys_reference_checks_as_law, to: mean_value}
   - {is: v_file_of, from: sys_check_free_of_dictionary.json, to: sys_check_free_of_dictionary}
   - {is: v_axis_of, from: sys_check_free_of_dictionary_c, to: sys_check_free_of_dictionary}
   - {is: v_keys_of, from: '#', to: sys_check_free_of_dictionary_c}
@@ -18996,6 +19040,14 @@ facts:
   - {is: v_refer, from: o_ekn_rate, to: {is: v_near, from: sys_error_kind_is_law_now.summary.attributable_rate.mean_value, to: 0.918, new: 0.001}}
   - {is: v_support, from: o_ekn_rate, to: h_error_kind_is_law}
   - {is: v_support, from: o_ekn_attributable, to: h_error_kind_is_law}
+  - {is: v_refer, from: o_rcl_units, to: {is: v_level, from: sys_reference_checks_as_law.summary.n_units.mean_value, to: 15}}
+  - {is: v_refer, from: o_rcl_covered, to: {is: v_level, from: sys_reference_checks_as_law.summary.n_covered.mean_value, to: 11}}
+  - {is: v_refer, from: o_rcl_over, to: {is: v_level, from: sys_reference_checks_as_law.summary.n_over.mean_value, to: 0}}
+  - {is: v_refer, from: o_rcl_base_new, to: {is: v_level, from: sys_reference_checks_as_law.summary.base_new.mean_value, to: 0}}
+  - {is: v_refer, from: o_rcl_verb_covered, to: {is: v_level, from: sys_reference_checks_as_law.summary.n_verb_covered.mean_value, to: 7}}
+  - {is: v_refer, from: o_rcl_parent_covered, to: {is: v_level, from: sys_reference_checks_as_law.summary.n_parent_covered.mean_value, to: 4}}
+  - {is: v_refer, from: o_rcl_other_covered, to: {is: v_level, from: sys_reference_checks_as_law.summary.n_other_covered.mean_value, to: 0}}
+  - {is: v_refer, from: o_rcl_coverage, to: {is: v_near, from: sys_reference_checks_as_law.summary.coverage.mean_value, to: 0.733, new: 0.001}}
   - {is: v_refer, from: o_cfd_base, to: {is: v_level, from: sys_check_free_of_dictionary.summary.base_errors.mean_value, to: 0}}
   - {is: v_refer, from: o_cfd_no_display, to: {is: v_level, from: sys_check_free_of_dictionary.summary.no_display_errors.mean_value, to: 804}}
   - {is: v_refer, from: o_cfd_opaque, to: {is: v_level, from: sys_check_free_of_dictionary.summary.opaque_names_errors.mean_value, to: 10}}
