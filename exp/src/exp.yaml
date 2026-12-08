@@ -5998,6 +5998,10 @@ individuals:
   h_context_length_raises_unbound_term_share_claude: {is: hyp_untested}
   b_unbound_term_share_by_anchor_vector_claude: {is: item_queued}
   b_unbound_term_share_known_cases_claude: {is: item_queued}
+  h_synonym_share_depends_on_identifier: {is: hyp_untested}
+  b_synonym_share_agrees_with_user_labels: {is: item_queued}
+  b_synonym_share_stable_across_models: {is: item_queued}
+  b_synonym_share_by_masked_position_state: {is: item_queued}
   e_claude_synonym_share_vector: {is: measurement_family}
   e_claude_synonym_share_vector_cond: {is: family_axis, val: {text: cond}}
   e_claude_synonym_share_vector_cond_D: {is: axis_value, val: {text: D}}
@@ -18851,6 +18855,11 @@ facts:
   - {is: v_scope, from: model_claude, to: h_context_length_raises_synonym_term_share_claude}
   - {is: v_check, from: b_synonym_term_share_by_anchor_vector_claude, to: h_context_length_raises_synonym_term_share_claude}
   - {is: v_ground, from: d_metric, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_refer, from: h_synonym_share_depends_on_identifier, to: {is: v_depend, from: synonym_term_share, to: identifier}}
+  - {is: v_check, from: b_synonym_share_agrees_with_user_labels, to: h_synonym_share_depends_on_identifier}
+  - {is: v_check, from: b_synonym_share_stable_across_models, to: h_synonym_share_depends_on_identifier}
+  - {is: v_check, from: b_synonym_share_by_masked_position_state, to: h_synonym_share_depends_on_identifier}
+  - {is: v_ground, from: d_metric, to: h_synonym_share_depends_on_identifier}
   - {is: v_file_of, from: e_claude_synonym_share_vector.json, to: e_claude_synonym_share_vector}
   - {is: v_rows_of, from: [rows], to: e_claude_synonym_share_vector}
   - {is: v_axis_of, from: e_claude_synonym_share_vector_cond, to: e_claude_synonym_share_vector}
