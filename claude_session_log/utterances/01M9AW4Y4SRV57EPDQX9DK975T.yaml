@@ -1,0 +1,20 @@
+# 領域 claude_session_log の部分。記録の時刻 2026-12-08T13:05:37.945Z（UTC）
+individuals:
+  01M9AW4Y4SRV57EPDQX9DK975T:
+    is: model_utterance
+    display: 発言 7775
+    val:
+      order: 7775
+      text: |
+        前の返事で「確かめていない」と書いた runtime の作りを読みました。
+
+        - 状態は、「述べた文 → 真か偽か」の辞書一つ（self.facts）です。
+        - 一歩進むと、後の状態（post）に合わせて辞書の中身を取り消すか上書きします（runtime.py の 171・173 行）。
+        - 前の値の履歴は残りません。
+
+        なので、変数の値の変化と、実行の記録を仕様の高さで読み戻すことを両立させるには、事実にどの一歩かを付けるか、一歩ごとの差分を残す必要がありそうです。この点を、#1249 に確かめの項目として足しました（b_execution_trace_needs_step_indexed_facts、9a6fe85）。
+
+        変数は概念ではなく個体として扱う、別名は個体の側の話として分ける、という見立ては確かめていません。後回しの扱いのまま、commit のメッセージに残しました。
+facts:
+- {is: v_say, from: session_model, to: 01M9AW4Y4SRV57EPDQX9DK975T}
+- {is: exp.v_answer, from: 01M9AW4Y4SRV57EPDQX9DK975T, to: 01M9AW3RTJJVBXZHT4BJ6A0DBG}
