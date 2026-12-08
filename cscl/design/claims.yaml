@@ -138,6 +138,10 @@ individuals:
   b_cscl_needs_translation: {is: exp.item_queued}
   h_small_translation: {is: exp.hyp_untested}
   b_small_translation: {is: exp.item_queued}
+  b_spec_runs_by_descending_to_instructions: {is: exp.item_queued}
+  b_lower_verb_choice_needs_search: {is: exp.item_queued}
+  b_refinement_needs_gluing_relation: {is: exp.item_queued}
+  b_checker_proved_in_host_prover: {is: exp.item_queued}
   h_optimization_in_system: {is: exp.hyp_untested}
   b_optimization_in_system: {is: exp.item_queued}
   h_meaning_preserving_rewrite: {is: exp.hyp_untested}
@@ -689,6 +693,11 @@ individuals:
   b_ja_text_groups_by_above: {is: exp.item_queued}
   b_execution_trace_read_by_above: {is: exp.item_queued}
   b_execution_trace_needs_step_indexed_facts: {is: exp.item_queued}
+  h_holds_inherited_by_lower_verb: {is: exp.hyp_untested}
+  b_holds_inherited_by_lower_verb: {is: exp.item_queued}
+  b_spec_by_one_above_concept: {is: exp.item_queued}
+  b_conflicting_above_concepts_detected: {is: exp.item_queued}
+  b_mod_target_invariants_inherited: {is: exp.item_queued}
   h_after_from_shared: {is: exp.hyp_untested}
   b_after_from_shared: {is: exp.item_queued}
   h_after_two_orders: {is: exp.hyp_supported}
@@ -1307,6 +1316,12 @@ facts:
   - {is: exp.v_check, from: b_execution_trace_read_by_above, to: h_ja_text_groups_by_above}
   - {is: exp.v_check, from: b_execution_trace_needs_step_indexed_facts, to: h_ja_text_groups_by_above}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_ja_text_groups_by_above}
+  - {is: v_refer, from: h_holds_inherited_by_lower_verb, to: {is: v_depend, from: holds, to: above_order}}
+  - {is: exp.v_check, from: b_holds_inherited_by_lower_verb, to: h_holds_inherited_by_lower_verb}
+  - {is: exp.v_check, from: b_spec_by_one_above_concept, to: h_holds_inherited_by_lower_verb}
+  - {is: exp.v_check, from: b_conflicting_above_concepts_detected, to: h_holds_inherited_by_lower_verb}
+  - {is: exp.v_check, from: b_mod_target_invariants_inherited, to: h_holds_inherited_by_lower_verb}
+  - {is: exp.v_ground, from: d_cscl_laws_in_cscl, to: h_holds_inherited_by_lower_verb}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_named_mod_is_spelling}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_placement_in_laws}
   - {is: exp.v_ground, from: d_cscl_display_derived, to: h_placement_without_domain}
@@ -1834,6 +1849,10 @@ facts:
   - {is: exp.v_check, from: b_cscl_needs_translation, to: h_cscl_needs_translation}
   - {is: v_refer, from: h_small_translation, to: {is: v_not_depend, from: type_checker, to: executed_language}}
   - {is: exp.v_check, from: b_small_translation, to: h_small_translation}
+  - {is: exp.v_check, from: b_spec_runs_by_descending_to_instructions, to: h_small_translation}
+  - {is: exp.v_check, from: b_lower_verb_choice_needs_search, to: h_small_translation}
+  - {is: exp.v_check, from: b_refinement_needs_gluing_relation, to: h_small_translation}
+  - {is: exp.v_check, from: b_checker_proved_in_host_prover, to: h_small_translation}
   - {is: v_refer, from: h_optimization_in_system, to: {is: v_not_depend, from: steps_definition, to: executed_language}}
   - {is: exp.v_check, from: b_optimization_in_system, to: h_optimization_in_system}
   - {is: v_refer, from: h_meaning_preserving_rewrite, to: {is: v_depend, from: steps_definition, to: runtime.halted}}
