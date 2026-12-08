@@ -340,6 +340,8 @@ nodes:
   row_collection: {display: 行の集まり, extends: information_entity_compose_from_result_file, mod: {of: [v_compose, to], with: result_row, at: {count: {gt: 1}}}, verbatim: true}
   logit_margin: {display: ロジット差の平均, extends: metric, mod: measure_from_verdict, axis: order}
   judged_accuracy: {display: 自由生成での正答率, extends: accuracy, mod: {of: [v_depend, from], with: fmt_free}, axis: ratio}
+  unbound_term_share: {display: 体系に結びつかない語の使用の割合, extends: metric, mod: {of: [v_measure, from], with: identifier, neg: true}, axis: ratio}
+  synonym_term_share: {display: 一つの識別子を別の語で指す使用の割合, extends: metric, mod: {of: [v_measure, from], with: word, at: {count: {ge: 2}}}, axis: ratio}
   family_axis: {display: 測定の族の軸, extends: axis, mod: {of: [v_compose, from], with: measurement_family}}
   axis_value: {display: 軸の値, extends: value, mod: {of: [v_compose, from], with: family_axis}}
   measurement_family: {display: 測定値の族, extends: information_entity, mod: {of: [v_refer, from], with: measured_value, at: {count: {gt: 1}}}}
@@ -5974,6 +5976,14 @@ individuals:
   o_css_invalid: {is: observation}
   o_css_len_summary_rel: {is: observation}
   o_css_labels_in_summary_rel: {is: observation}
+  h_context_length_lowers_judged_accuracy_claude: {is: hyp_untested}
+  b_context_length_lowers_judged_accuracy_claude: {is: item_queued}
+  h_context_length_raises_unbound_term_share_claude: {is: hyp_untested}
+  b_unbound_term_share_by_anchor_vector_claude: {is: item_queued}
+  b_unbound_term_share_known_cases_claude: {is: item_queued}
+  h_context_length_raises_synonym_term_share_claude: {is: hyp_untested}
+  b_synonym_term_share_by_anchor_vector_claude: {is: item_queued}
+  b_term_drift_in_session_log_claude: {is: item_queued}
   h_summary_lowers_consistency_claude: {is: hyp_untested}
   b_summary_lowers_consistency_claude: {is: item_queued}
   h_cscl_raises_consistency_after_summary_claude: {is: hyp_untested}
@@ -18659,6 +18669,20 @@ facts:
   - {is: v_scope, from: model_claude, to: h_context_length_lowers_consistency_claude}
   - {is: v_check, from: b_context_length_lowers_consistency_claude, to: h_context_length_lowers_consistency_claude}
   - {is: v_ground, from: d_metric, to: h_context_length_lowers_consistency_claude}
+  - {is: v_refer, from: h_context_length_lowers_judged_accuracy_claude, to: {is: v_lower, from: context_length, to: judged_accuracy}}
+  - {is: v_scope, from: model_claude, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_check, from: b_context_length_lowers_judged_accuracy_claude, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_check, from: b_term_drift_in_session_log_claude, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_lowers_judged_accuracy_claude}
+  - {is: v_refer, from: h_context_length_raises_unbound_term_share_claude, to: {is: v_raise, from: context_length, to: unbound_term_share}}
+  - {is: v_scope, from: model_claude, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_check, from: b_unbound_term_share_by_anchor_vector_claude, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_check, from: b_unbound_term_share_known_cases_claude, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_raises_unbound_term_share_claude}
+  - {is: v_refer, from: h_context_length_raises_synonym_term_share_claude, to: {is: v_raise, from: context_length, to: synonym_term_share}}
+  - {is: v_scope, from: model_claude, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_check, from: b_synonym_term_share_by_anchor_vector_claude, to: h_context_length_raises_synonym_term_share_claude}
+  - {is: v_ground, from: d_metric, to: h_context_length_raises_synonym_term_share_claude}
   - {is: v_refer, from: h_summary_lowers_consistency_claude, to: {is: v_lower, from: derived_passage_injection, to: cross_usage_consistency}}
   - {is: v_scope, from: model_claude, to: h_summary_lowers_consistency_claude}
   - {is: v_check, from: b_summary_lowers_consistency_claude, to: h_summary_lowers_consistency_claude}
